@@ -20,3 +20,9 @@ Proyecto fan no oficial inspirado en el autobattler de Supercell. Implementació
 - Cada nueva partida permite llevar cinco minis elegidos de los nueve. La tienda y sus rerolls solo ofrecen esos cinco; cada jugador local puede editar su escuadrón. Tres presets ilustrativos: equilibrado, asalto y control; cambios persistentes. Los guardados previos sin deck continúan con sus nueve posibles minis, sin forzar reinicio.
 - Se redujo el daño básico de Scyther de 4 a 3 tras detectar que el preset de asalto dominaba a las demás composiciones. Presets ajustados con simulaciones; los cruces tienen contrapartidas y aún habrá combinaciones humanas distintas.
 - 1.800 partidas de prueba entre presets y 1.950 regresiones, más auditoría de 99 combates fotograma a fotograma.
+
+## 4.0 — Copa y palmarés
+- Copa de cinco rivales con escuadrones y arenas diferenciadas, dificultad ascendente. Fácil ofrece dos revanchas, Normal una y Difícil ninguna. Las cinco victorias dan una copa; se conservan resultados y rival siguiente aunque se cierre el navegador.
+- Historial de las últimas veinte partidas, victorias ante IA, copas y duelos locales. Un mismo encuentro solo se cuenta una vez, aunque se recargue. No hay moneda real ni bonus de fuerza acumulada.
+- Animación de desplazamiento entre casillas interpolada, respetando movimiento reducido del sistema. Paleta individual por escenario.
+- 360 copas completas de simulación, con una IA Normal actuando como jugador: 48/120 títulos en Fácil, 17/120 Normal, 3/120 Difícil. No son resultados humanos. Pruebas de derrota, revancha, reanudación, cinco rivales y registro idempotente.

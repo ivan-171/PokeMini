@@ -67,5 +67,16 @@ for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,f
 if(level===2&&op){let best=battle([op,p],seed,false).ratio;let val=best[1]-best[0];let bp=clone(p);for(let i=0;i<18;i++){let c=clone(p),u=c.team[Math.floor(rnd()*c.team.length)];move(c,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));let a=battle([op,c],seed,false).ratio;let v=a[1]-a[0];if(v>val){val=v;bp=c}}p.team=bp.team}
 }
 function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';if(g.score[0]>=3||g.score[1]>=3||g.round>=9)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
-return {units,heroes,minis,decks,validDeck,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+const rivals=[
+ {name:'Mina',hero:'Gardevoir',deck:'control',arena:'Pradera',theme:'meadow'},
+ {name:'Roco',hero:'Swampert',deck:'balanced',arena:'Cantera',theme:'stone'},
+ {name:'Ámbar',hero:'Lucario',deck:'assault',arena:'Volcán',theme:'ember'},
+ {name:'Nerea',hero:'Gardevoir',deck:'balanced',arena:'Cala',theme:'reef'},
+ {name:'Kai',hero:'Swampert',deck:'control',arena:'Final nocturna',theme:'night'}];
+function newCup(seed,hero,deck,level){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2-level,results:[],state:'active'}}
+function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=rivals[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=Math.min(2,Math.max(0,c.level+(c.stage<2?-1:c.stage===4?1:0)));g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0};g.arena=r.theme;g.rival=r.name;return g}
+function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
+function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
+function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
+return {units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
