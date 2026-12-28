@@ -3,7 +3,7 @@ const units={
 Lucario:{id:448,cost:0,hp:30,atk:5,range:1,rate:2,role:'Capitán · luchador',power:'Esfera aural',desc:'Cada tres golpes, 6 de daño adicional al objetivo.'},
 Gardevoir:{id:282,cost:0,hp:27,atk:3,range:3,rate:2,role:'Capitana · apoyo',power:'Pulso sanador',desc:'Cada tres ataques, cura 5 PS al aliado más herido.'},
 Swampert:{id:260,cost:0,hp:40,atk:4,range:1,rate:3,role:'Capitán · tanque',power:'Terremoto',desc:'Cada tres ataques, causa 5 de daño a enemigos adyacentes.'},
-Scyther:{id:123,cost:3,hp:17,atk:4,range:1,rate:1,role:'Asalto',power:'Tajo doble',desc:'Ataca más rápido; cada cuarto golpe inflige 3 extra.'},
+Scyther:{id:123,cost:3,hp:17,atk:3,range:1,rate:1,role:'Asalto',power:'Tajo doble',desc:'Ataca más rápido; cada cuarto golpe inflige 3 extra.'},
 Snorlax:{id:143,cost:4,hp:37,atk:4,range:1,rate:3,role:'Tanque',power:'Descanso',desc:'Cada dos ataques, recupera 6 PS.'},
 Greninja:{id:658,cost:3,hp:15,atk:4,range:3,rate:2,role:'Tirador',power:'Shuriken',desc:'Cada tercer ataque, alcanza también a un segundo rival.'},
 Ampharos:{id:181,cost:3,hp:19,atk:4,range:3,rate:3,role:'Control',power:'Onda trueno',desc:'Cada segundo ataque retrasa un turno al objetivo.'},
@@ -15,15 +15,17 @@ Absol:{id:359,cost:3,hp:14,atk:5,range:1,rate:2,role:'Asesino',power:'Golpe bajo
 };
 const heroes=Object.keys(units).filter(n=>!units[n].cost), minis=Object.keys(units).filter(n=>units[n].cost);
 const clone=o=>JSON.parse(JSON.stringify(o));function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
-function offer(seed){let r=rng(seed),list=[...minis];for(let i=list.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,4)}
+function offer(seed,deck=minis){let r=rng(seed),list=[...deck];for(let i=list.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,4)}
 const maxEnergy=12,price=(p,n)=>{let u=p.team.find(x=>x.name===n);return u?units[n].cost:units[n].cost};
-function side(hero,seed){return {hero,energy:6,team:[{name:hero,star:0,x:2,y:1}],offers:offer(seed),rerolls:0,seed}}
-function fresh(a,b,seed){return {round:1,score:[0,0],seed,teams:[side(a,seed),side(b,seed)],phase:'prep',mode:'ai',difficulty:1,active:0,winner:null,last:null,history:[]}}
+function validDeck(deck){return Array.isArray(deck)&&deck.length===5&&new Set(deck).size===5&&deck.every(n=>minis.includes(n))}
+const decks={balanced:['Snorlax','Greninja','Ampharos','Breloom','Magneton'],assault:['Scyther','Absol','Mamoswine','Breloom','Greninja'],control:['Mamoswine','Ampharos','Sylveon','Magneton','Snorlax']};
+function side(hero,seed,deck){let d=validDeck(deck)?[...deck]:null;return {hero,energy:6,team:[{name:hero,star:0,x:2,y:1}],offers:offer(seed,d||minis),rerolls:0,seed,...(d?{deck:d}:{})}}
+function fresh(a,b,seed,deckA,deckB){return {round:1,score:[0,0],seed,teams:[side(a,seed,deckA),side(b,seed,deckB)],phase:'prep',mode:'ai',difficulty:1,active:0,winner:null,last:null,history:[]}}
 function canBuy(p,n){let u=p.team.find(x=>x.name===n);return minis.includes(n)&&p.offers.includes(n)&&p.energy>=price(p,n)&&(!u?p.team.length<6:u.star<2)}
 function buy(p,n){if(!canBuy(p,n))return false;let u=p.team.find(x=>x.name===n);p.energy-=price(p,n);p.offers=p.offers.filter(x=>x!==n);if(u){u.star++;return true}let cells=[];for(let y of [0,1,2])for(let x of [2,1,3,0,4])if(!p.team.some(t=>t.x===x&&t.y===y))cells.push({x,y});let ranged=units[n].range>1;let candidates=cells.sort((a,b)=>(ranged?b.y-a.y:a.y-b.y)||Math.abs(a.x-2)-Math.abs(b.x-2));p.team.push({name:n,star:0,...candidates[0]});return true}
 function move(p,n,x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>4||y<0||y>2)return false;let a=p.team.find(t=>t.name===n);if(!a)return false;let b=p.team.find(t=>t.x===x&&t.y===y);if(b){b.x=a.x;b.y=a.y}a.x=x;a.y=y;return true}
-function reroll(p){if(p.rerolls>=2||p.energy<1)return false;p.energy--;p.rerolls++;p.offers=offer((p.seed+Math.imul(p.rerolls,137))>>>0);return true}
-function nextRound(g){if(g.winner!==null)return false;g.round++;g.active=0;g.phase='prep';for(let p of g.teams){p.energy=Math.min(maxEnergy,p.energy+6);p.seed=(g.seed+Math.imul(g.round,83492791))>>>0;p.offers=offer(p.seed);p.rerolls=0}return true}
+function reroll(p){if(p.rerolls>=2||p.energy<1)return false;p.energy--;p.rerolls++;p.offers=offer((p.seed+Math.imul(p.rerolls,137))>>>0,p.deck||minis);return true}
+function nextRound(g){if(g.winner!==null)return false;g.round++;g.active=0;g.phase='prep';for(let p of g.teams){p.energy=Math.min(maxEnergy,p.energy+6);p.seed=(g.seed+Math.imul(g.round,83492791))>>>0;p.offers=offer(p.seed,p.deck||minis);p.rerolls=0}return true}
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 const coords=(x,y,s)=>s===0?{x,y:3+y}:{x:4-x,y:2-y}; // front row y=0, center territory mirrored
 function battle(teams,seed,record=true){let r=rng(seed),a=[];for(let s=0;s<2;s++)for(let u of teams[s].team){let d=units[u.name];a.push({...u,...coords(u.x,u.y,s),side:s,uid:s+u.name,hp:d.hp+u.star*5,max:d.hp+u.star*5,atk:d.atk+u.star,cd:0,hits:0,priority:r()})}
@@ -65,5 +67,5 @@ for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,f
 if(level===2&&op){let best=battle([op,p],seed,false).ratio;let val=best[1]-best[0];let bp=clone(p);for(let i=0;i<18;i++){let c=clone(p),u=c.team[Math.floor(rnd()*c.team.length)];move(c,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));let a=battle([op,c],seed,false).ratio;let v=a[1]-a[0];if(v>val){val=v;bp=c}}p.team=bp.team}
 }
 function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';if(g.score[0]>=3||g.score[1]>=3||g.round>=9)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
-return {units,heroes,minis,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {units,heroes,minis,decks,validDeck,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

@@ -15,3 +15,8 @@ Proyecto fan no oficial inspirado en el autobattler de Supercell. Implementació
 - Guía visual de 12 Pokémon, filtros, fichas individuales con vida/daño/alcance/rapidez y representación del intervalo de la habilidad. Información disponible incluso antes de comprar, sin modificar cristales. Tutorial reducido a tres pasos.
 - Sprites recortados de su lienzo transparente para que las criaturas sean más legibles. Se preserva imagen original/pixel art.
 - Motor intacto y clave de guardado v1 intacta.
+
+## 3.0 — Estrategias
+- Cada nueva partida permite llevar cinco minis elegidos de los nueve. La tienda y sus rerolls solo ofrecen esos cinco; cada jugador local puede editar su escuadrón. Tres presets ilustrativos: equilibrado, asalto y control; cambios persistentes. Los guardados previos sin deck continúan con sus nueve posibles minis, sin forzar reinicio.
+- Se redujo el daño básico de Scyther de 4 a 3 tras detectar que el preset de asalto dominaba a las demás composiciones. Presets ajustados con simulaciones; los cruces tienen contrapartidas y aún habrá combinaciones humanas distintas.
+- 1.800 partidas de prueba entre presets y 1.950 regresiones, más auditoría de 99 combates fotograma a fotograma.
