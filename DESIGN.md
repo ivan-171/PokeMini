@@ -10,3 +10,8 @@ Proyecto fan no oficial inspirado en el autobattler de Supercell. Implementació
 - Primera prueba matemática: 1.950 partidas completas y 99 auditorías de fotogramas. No son resultados humanos ni garantía de balance óptimo.
 - En parejas de héroes IA normal: Lucario/Gardevoir 197/203, Gardevoir/Swampert 204/196, Swampert/Lucario 201/199. En espejo normal 187/189/24. Normal contra fácil 204/46; difícil frente a normal 63/37.
 - Fuente de inspiración de mecánicas generales: https://supercell.com/en/news/clash-mini-reaches-beta-more-clash-news/7563/
+
+## 2.0 — Pokédex de arena
+- Guía visual de 12 Pokémon, filtros, fichas individuales con vida/daño/alcance/rapidez y representación del intervalo de la habilidad. Información disponible incluso antes de comprar, sin modificar cristales. Tutorial reducido a tres pasos.
+- Sprites recortados de su lienzo transparente para que las criaturas sean más legibles. Se preserva imagen original/pixel art.
+- Motor intacto y clave de guardado v1 intacta.
