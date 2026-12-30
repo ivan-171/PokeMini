@@ -142,3 +142,6 @@ Tienda con capacidad total 1–6, faltantes de cristales y motivos de bloqueo. C
 
 ### 11.5 — Progreso competitivo transparente
 Resultado de rápida: cambios efectivamente registrados con valor anterior → posterior; ascenso/descenso cuando se cruza umbral de arena, racha y cinco resultados recientes. Historial conserva hasta 20 registros y revela más bajo demanda. Si la copia recuperada es parcial, la racha es un mínimo y no se inventan registros ni cambios. Elo y copas mantienen exactamente el motor y las claves anteriores.
+
+### 11.6 — Seis paisajes de arena
+Seis escenarios originales SVG integrados: Pradera, Cantera, Volcán, Cala, Noche y Maestros. La arena actual cambia la portada, fondo y casillas de preparación y combate; seis temas visuales, sin alterar la lógica de terreno de cinco variantes. Mantiene el color de PS por bando, el alcance, las 30 casillas y los sprites. Pruebas: seis temas y asociaciones, regresión previa completa, motor idéntico byte a byte y persistencia validada. Chrome: seis portadas y seis rondas con compra, preparación de 30 casillas, inicio, PS y KO; 320×568, 393×852 y escritorio 900×850. Inspección visual de portada/combate; sin iPhone físico.
