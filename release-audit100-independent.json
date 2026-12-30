@@ -1,0 +1,91 @@
+{
+  "base": 2773390851,
+  "count": 240,
+  "matches": 2400,
+  "allRounds": 6653,
+  "allFrames": 146480,
+  "events": 355277,
+  "legacyCompared": 845,
+  "report": [
+    {
+      "kind": "classic-ai",
+      "count": 240,
+      "won": 144,
+      "lost": 96,
+      "ties": 0,
+      "totalRounds": 916
+    },
+    {
+      "kind": "classic-local",
+      "count": 240,
+      "won": 144,
+      "lost": 96,
+      "ties": 0,
+      "totalRounds": 916
+    },
+    {
+      "kind": "quick-local",
+      "count": 240,
+      "won": 142,
+      "lost": 98,
+      "ties": 0,
+      "totalRounds": 244
+    },
+    {
+      "kind": "budget-ai",
+      "count": 240,
+      "won": 103,
+      "lost": 126,
+      "ties": 11,
+      "totalRounds": 694
+    },
+    {
+      "kind": "budget-local",
+      "count": 240,
+      "won": 103,
+      "lost": 126,
+      "ties": 11,
+      "totalRounds": 694
+    },
+    {
+      "kind": "ranked-own",
+      "count": 240,
+      "won": 187,
+      "lost": 53,
+      "ties": 0,
+      "totalRounds": 556
+    },
+    {
+      "kind": "ranked-random",
+      "count": 240,
+      "won": 187,
+      "lost": 53,
+      "ties": 0,
+      "totalRounds": 574
+    },
+    {
+      "kind": "cup",
+      "count": 240,
+      "won": 172,
+      "lost": 68,
+      "ties": 0,
+      "totalRounds": 900
+    },
+    {
+      "kind": "daily",
+      "count": 240,
+      "won": 133,
+      "lost": 103,
+      "ties": 4,
+      "totalRounds": 240
+    },
+    {
+      "kind": "league",
+      "count": 240,
+      "won": 147,
+      "lost": 92,
+      "ties": 1,
+      "totalRounds": 919
+    }
+  ]
+}
