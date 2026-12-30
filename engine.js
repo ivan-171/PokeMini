@@ -322,7 +322,8 @@ function aiBudget(p,op,level,seed){
  if(candidate){p.team=clone(candidate.team);delete p.deck;refreshBudget(p)}
  return p;
 }
-function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';let wins=g.daily?1:g.cup?3:g.matchType==='quick'?1:g.matchType==='budget'?2:3,limit=g.daily?1:g.cup?9:g.matchType==='quick'?3:g.matchType==='budget'?5:9;if(g.score[0]>=wins||g.score[1]>=wins||g.round>=limit)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
+function matchLimits(g){if(g.daily)return {wins:1,limit:1};if(g.ranked?.format==='bo3')return {wins:2,limit:5};if(g.cup||g.league)return {wins:3,limit:9};if(g.matchType==='quick')return {wins:1,limit:3};if(g.matchType==='budget')return {wins:2,limit:5};return {wins:3,limit:9}}
+function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';let {wins,limit}=matchLimits(g);if(g.score[0]>=wins||g.score[1]>=wins||g.round>=limit)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
 // A daily arena is a public tactical puzzle, not a random reward: same
 // date, team, opponent and battle seed on every attempt. No streak penalty.
 function dailyKey(date=new Date()){
@@ -423,6 +424,21 @@ function newRanked(p,seed,hero,deck){
  g.mode='ai';g.matchType='classic';g.difficulty=Math.min(2,r.style);g.rival=r.name;g.arena=a.theme;
  g.ranked={seq:q.matches+1,rating:q.rating,trophies:q.trophies,opponent:r,arena:a.name};return g
 }
+// Shuffle among legal, varied decks: at least two frontline and two ranged,
+// at least one durable mini, one affordable cost-2 mini, no duplicates.
+// The random draw is exclusively for this match and never replaces a saved deck.
+const randomDeckPool=[];
+(function build(i,chosen){
+ if(chosen.length===5){const stats=chosen.map(n=>units[n]),front=stats.filter(u=>u.range===1).length,cost=stats.reduce((v,u)=>v+u.cost,0);
+  if(front>=2&&front<=3&&stats.some(u=>u.hp>=25&&u.range===1)&&stats.some(u=>u.cost===2)&&cost>=13&&cost<=16)randomDeckPool.push([...chosen]);return}
+ for(let k=i;k<minis.length;k++)build(k+1,[...chosen,minis[k]])
+})(0,[]);
+function randomDeck(seed){const r=rng((seed^0x9ca02c31)>>>0),pool=randomDeckPool.length?randomDeckPool:Object.values(decks);return [...pool[Math.floor(r()*pool.length)]]}
+function newRankedQuick(p,seed,hero,deck,source='own'){
+ if(!['own','random'].includes(source))return null;
+ const chosen=source==='random'?randomDeck(seed):deck;
+ const g=newRanked(p,seed,hero,chosen);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return g
+}
 function rankedAI(p,op,style,seed){
  if(style<=2)return ai(p,op,style,seed);
  return hardAI(p,op,seed,style===3?7:12)
@@ -442,7 +458,7 @@ function recordRanked(p,g){
  const d=rankedDelta(q.rating,q.trophies,a.opponent.rating,g.winner);
  Object.assign(q,{rating:d.rating,trophies:d.trophies,bestTrophies:Math.max(q.bestTrophies||0,d.trophies),matches:q.matches+1});
  if(g.winner===0)q.wins++;else if(g.winner===1)q.losses++;else q.draws++;
- q.history.unshift({seq:a.seq,rival:a.opponent.name,hero:a.opponent.hero,opponentRating:a.opponent.rating,style:a.opponent.style,eloDelta:d.eloDelta,trophyDelta:d.trophyDelta,score:[...g.score],winner:g.winner,rating:q.rating,trophies:q.trophies});
+ q.history.unshift({seq:a.seq,rival:a.opponent.name,hero:a.opponent.hero,opponentRating:a.opponent.rating,style:a.opponent.style,eloDelta:d.eloDelta,trophyDelta:d.trophyDelta,score:[...g.score],winner:g.winner,rating:q.rating,trophies:q.trophies,format:a.format==='bo3'?'bo3':'classic',source:a.source||'own'});
  q.history=q.history.slice(0,20);return true
 }
 // The league is an offline, deterministic round-robin season: ten entrants,
@@ -517,5 +533,5 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {matchLimits,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

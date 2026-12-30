@@ -1,0 +1,1846 @@
+{
+  "repeats": 80,
+  "base": 2991259939,
+  "sampleMatches": 4800,
+  "journeyMatches": 3600,
+  "samples": [
+    {
+      "policy": 0,
+      "style": 0,
+      "source": "own",
+      "quick": {
+        "wins": 55,
+        "losses": 25,
+        "draws": 0,
+        "rounds": 199
+      },
+      "classic": {
+        "wins": 58,
+        "losses": 22,
+        "draws": 0,
+        "rounds": 305
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 0,
+      "source": "random",
+      "quick": {
+        "wins": 55,
+        "losses": 25,
+        "draws": 0,
+        "rounds": 198
+      },
+      "classic": {
+        "wins": 59,
+        "losses": 21,
+        "draws": 0,
+        "rounds": 312
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 1,
+      "source": "own",
+      "quick": {
+        "wins": 40,
+        "losses": 40,
+        "draws": 0,
+        "rounds": 207
+      },
+      "classic": {
+        "wins": 34,
+        "losses": 46,
+        "draws": 0,
+        "rounds": 323
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 1,
+      "source": "random",
+      "quick": {
+        "wins": 40,
+        "losses": 40,
+        "draws": 0,
+        "rounds": 197
+      },
+      "classic": {
+        "wins": 36,
+        "losses": 44,
+        "draws": 0,
+        "rounds": 309
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 2,
+      "source": "own",
+      "quick": {
+        "wins": 21,
+        "losses": 59,
+        "draws": 0,
+        "rounds": 194
+      },
+      "classic": {
+        "wins": 23,
+        "losses": 57,
+        "draws": 0,
+        "rounds": 308
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 2,
+      "source": "random",
+      "quick": {
+        "wins": 24,
+        "losses": 56,
+        "draws": 0,
+        "rounds": 198
+      },
+      "classic": {
+        "wins": 21,
+        "losses": 59,
+        "draws": 0,
+        "rounds": 318
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 3,
+      "source": "own",
+      "quick": {
+        "wins": 12,
+        "losses": 68,
+        "draws": 0,
+        "rounds": 203
+      },
+      "classic": {
+        "wins": 8,
+        "losses": 72,
+        "draws": 0,
+        "rounds": 309
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 3,
+      "source": "random",
+      "quick": {
+        "wins": 16,
+        "losses": 64,
+        "draws": 0,
+        "rounds": 192
+      },
+      "classic": {
+        "wins": 9,
+        "losses": 71,
+        "draws": 0,
+        "rounds": 300
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 4,
+      "source": "own",
+      "quick": {
+        "wins": 8,
+        "losses": 72,
+        "draws": 0,
+        "rounds": 202
+      },
+      "classic": {
+        "wins": 7,
+        "losses": 73,
+        "draws": 0,
+        "rounds": 299
+      },
+      "count": 80
+    },
+    {
+      "policy": 0,
+      "style": 4,
+      "source": "random",
+      "quick": {
+        "wins": 16,
+        "losses": 64,
+        "draws": 0,
+        "rounds": 196
+      },
+      "classic": {
+        "wins": 7,
+        "losses": 73,
+        "draws": 0,
+        "rounds": 303
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 0,
+      "source": "own",
+      "quick": {
+        "wins": 60,
+        "losses": 20,
+        "draws": 0,
+        "rounds": 196
+      },
+      "classic": {
+        "wins": 64,
+        "losses": 16,
+        "draws": 0,
+        "rounds": 306
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 0,
+      "source": "random",
+      "quick": {
+        "wins": 58,
+        "losses": 22,
+        "draws": 0,
+        "rounds": 201
+      },
+      "classic": {
+        "wins": 62,
+        "losses": 18,
+        "draws": 0,
+        "rounds": 320
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 1,
+      "source": "own",
+      "quick": {
+        "wins": 45,
+        "losses": 35,
+        "draws": 0,
+        "rounds": 200
+      },
+      "classic": {
+        "wins": 43,
+        "losses": 37,
+        "draws": 0,
+        "rounds": 327
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 1,
+      "source": "random",
+      "quick": {
+        "wins": 39,
+        "losses": 41,
+        "draws": 0,
+        "rounds": 203
+      },
+      "classic": {
+        "wins": 33,
+        "losses": 47,
+        "draws": 0,
+        "rounds": 326
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 2,
+      "source": "own",
+      "quick": {
+        "wins": 20,
+        "losses": 59,
+        "draws": 1,
+        "rounds": 209
+      },
+      "classic": {
+        "wins": 28,
+        "losses": 52,
+        "draws": 0,
+        "rounds": 320
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 2,
+      "source": "random",
+      "quick": {
+        "wins": 24,
+        "losses": 56,
+        "draws": 0,
+        "rounds": 202
+      },
+      "classic": {
+        "wins": 19,
+        "losses": 61,
+        "draws": 0,
+        "rounds": 315
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 3,
+      "source": "own",
+      "quick": {
+        "wins": 11,
+        "losses": 69,
+        "draws": 0,
+        "rounds": 203
+      },
+      "classic": {
+        "wins": 7,
+        "losses": 73,
+        "draws": 0,
+        "rounds": 313
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 3,
+      "source": "random",
+      "quick": {
+        "wins": 14,
+        "losses": 66,
+        "draws": 0,
+        "rounds": 193
+      },
+      "classic": {
+        "wins": 8,
+        "losses": 72,
+        "draws": 0,
+        "rounds": 306
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 4,
+      "source": "own",
+      "quick": {
+        "wins": 10,
+        "losses": 70,
+        "draws": 0,
+        "rounds": 197
+      },
+      "classic": {
+        "wins": 5,
+        "losses": 75,
+        "draws": 0,
+        "rounds": 299
+      },
+      "count": 80
+    },
+    {
+      "policy": 1,
+      "style": 4,
+      "source": "random",
+      "quick": {
+        "wins": 13,
+        "losses": 67,
+        "draws": 0,
+        "rounds": 185
+      },
+      "classic": {
+        "wins": 9,
+        "losses": 71,
+        "draws": 0,
+        "rounds": 295
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 0,
+      "source": "own",
+      "quick": {
+        "wins": 74,
+        "losses": 6,
+        "draws": 0,
+        "rounds": 183
+      },
+      "classic": {
+        "wins": 77,
+        "losses": 3,
+        "draws": 0,
+        "rounds": 269
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 0,
+      "source": "random",
+      "quick": {
+        "wins": 70,
+        "losses": 10,
+        "draws": 0,
+        "rounds": 186
+      },
+      "classic": {
+        "wins": 74,
+        "losses": 6,
+        "draws": 0,
+        "rounds": 283
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 1,
+      "source": "own",
+      "quick": {
+        "wins": 66,
+        "losses": 14,
+        "draws": 0,
+        "rounds": 189
+      },
+      "classic": {
+        "wins": 67,
+        "losses": 13,
+        "draws": 0,
+        "rounds": 295
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 1,
+      "source": "random",
+      "quick": {
+        "wins": 61,
+        "losses": 19,
+        "draws": 0,
+        "rounds": 195
+      },
+      "classic": {
+        "wins": 61,
+        "losses": 19,
+        "draws": 0,
+        "rounds": 315
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 2,
+      "source": "own",
+      "quick": {
+        "wins": 58,
+        "losses": 22,
+        "draws": 0,
+        "rounds": 205
+      },
+      "classic": {
+        "wins": 63,
+        "losses": 17,
+        "draws": 0,
+        "rounds": 332
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 2,
+      "source": "random",
+      "quick": {
+        "wins": 50,
+        "losses": 30,
+        "draws": 0,
+        "rounds": 210
+      },
+      "classic": {
+        "wins": 50,
+        "losses": 30,
+        "draws": 0,
+        "rounds": 321
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 3,
+      "source": "own",
+      "quick": {
+        "wins": 42,
+        "losses": 38,
+        "draws": 0,
+        "rounds": 199
+      },
+      "classic": {
+        "wins": 43,
+        "losses": 37,
+        "draws": 0,
+        "rounds": 325
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 3,
+      "source": "random",
+      "quick": {
+        "wins": 35,
+        "losses": 45,
+        "draws": 0,
+        "rounds": 194
+      },
+      "classic": {
+        "wins": 37,
+        "losses": 43,
+        "draws": 0,
+        "rounds": 310
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 4,
+      "source": "own",
+      "quick": {
+        "wins": 36,
+        "losses": 44,
+        "draws": 0,
+        "rounds": 208
+      },
+      "classic": {
+        "wins": 33,
+        "losses": 47,
+        "draws": 0,
+        "rounds": 334
+      },
+      "count": 80
+    },
+    {
+      "policy": 2,
+      "style": 4,
+      "source": "random",
+      "quick": {
+        "wins": 30,
+        "losses": 50,
+        "draws": 0,
+        "rounds": 195
+      },
+      "classic": {
+        "wins": 29,
+        "losses": 51,
+        "draws": 0,
+        "rounds": 320
+      },
+      "count": 80
+    }
+  ],
+  "journeys": [
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 0,
+      "levels": [
+        5,
+        31,
+        14,
+        0,
+        0
+      ],
+      "best": 288,
+      "final": 250,
+      "rating": 1208,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 1,
+      "levels": [
+        17,
+        31,
+        2,
+        0,
+        0
+      ],
+      "best": 218,
+      "final": 190,
+      "rating": 1078,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 2,
+      "levels": [
+        8,
+        30,
+        12,
+        0,
+        0
+      ],
+      "best": 313,
+      "final": 300,
+      "rating": 1205,
+      "wins": 27,
+      "losses": 23,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 3,
+      "levels": [
+        6,
+        20,
+        23,
+        1,
+        0
+      ],
+      "best": 418,
+      "final": 388,
+      "rating": 1344,
+      "wins": 29,
+      "losses": 21,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 4,
+      "levels": [
+        12,
+        25,
+        13,
+        0,
+        0
+      ],
+      "best": 315,
+      "final": 199,
+      "rating": 1127,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 5,
+      "levels": [
+        13,
+        33,
+        4,
+        0,
+        0
+      ],
+      "best": 219,
+      "final": 132,
+      "rating": 1018,
+      "wins": 22,
+      "losses": 28,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 6,
+      "levels": [
+        5,
+        19,
+        25,
+        1,
+        0
+      ],
+      "best": 424,
+      "final": 424,
+      "rating": 1391,
+      "wins": 30,
+      "losses": 20,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 7,
+      "levels": [
+        8,
+        34,
+        8,
+        0,
+        0
+      ],
+      "best": 267,
+      "final": 206,
+      "rating": 1122,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 8,
+      "levels": [
+        9,
+        27,
+        14,
+        0,
+        0
+      ],
+      "best": 259,
+      "final": 182,
+      "rating": 1104,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 9,
+      "levels": [
+        12,
+        21,
+        17,
+        0,
+        0
+      ],
+      "best": 320,
+      "final": 285,
+      "rating": 1192,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 10,
+      "levels": [
+        6,
+        31,
+        13,
+        0,
+        0
+      ],
+      "best": 261,
+      "final": 159,
+      "rating": 1084,
+      "wins": 22,
+      "losses": 28,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "own",
+      "i": 11,
+      "levels": [
+        7,
+        30,
+        12,
+        1,
+        0
+      ],
+      "best": 368,
+      "final": 354,
+      "rating": 1274,
+      "wins": 28,
+      "losses": 22,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 0,
+      "levels": [
+        14,
+        30,
+        6,
+        0,
+        0
+      ],
+      "best": 226,
+      "final": 226,
+      "rating": 1126,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 1,
+      "levels": [
+        20,
+        30,
+        0,
+        0,
+        0
+      ],
+      "best": 141,
+      "final": 101,
+      "rating": 989,
+      "wins": 22,
+      "losses": 28,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 2,
+      "levels": [
+        8,
+        28,
+        14,
+        0,
+        0
+      ],
+      "best": 216,
+      "final": 216,
+      "rating": 1125,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 3,
+      "levels": [
+        5,
+        26,
+        19,
+        0,
+        0
+      ],
+      "best": 310,
+      "final": 297,
+      "rating": 1260,
+      "wins": 27,
+      "losses": 23,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 4,
+      "levels": [
+        26,
+        21,
+        3,
+        0,
+        0
+      ],
+      "best": 286,
+      "final": 241,
+      "rating": 1103,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 5,
+      "levels": [
+        8,
+        31,
+        11,
+        0,
+        0
+      ],
+      "best": 303,
+      "final": 124,
+      "rating": 1063,
+      "wins": 22,
+      "losses": 28,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 6,
+      "levels": [
+        3,
+        20,
+        26,
+        1,
+        0
+      ],
+      "best": 383,
+      "final": 357,
+      "rating": 1354,
+      "wins": 29,
+      "losses": 21,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 7,
+      "levels": [
+        14,
+        35,
+        1,
+        0,
+        0
+      ],
+      "best": 149,
+      "final": 116,
+      "rating": 1011,
+      "wins": 23,
+      "losses": 27,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 8,
+      "levels": [
+        13,
+        26,
+        11,
+        0,
+        0
+      ],
+      "best": 301,
+      "final": 261,
+      "rating": 1165,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 9,
+      "levels": [
+        10,
+        28,
+        12,
+        0,
+        0
+      ],
+      "best": 246,
+      "final": 212,
+      "rating": 1103,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 10,
+      "levels": [
+        11,
+        37,
+        2,
+        0,
+        0
+      ],
+      "best": 151,
+      "final": 49,
+      "rating": 950,
+      "wins": 20,
+      "losses": 30,
+      "draws": 0
+    },
+    {
+      "policy": 0,
+      "source": "random",
+      "i": 11,
+      "levels": [
+        7,
+        34,
+        9,
+        0,
+        0
+      ],
+      "best": 312,
+      "final": 221,
+      "rating": 1139,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 0,
+      "levels": [
+        18,
+        28,
+        4,
+        0,
+        0
+      ],
+      "best": 259,
+      "final": 243,
+      "rating": 1124,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 1,
+      "levels": [
+        5,
+        30,
+        14,
+        1,
+        0
+      ],
+      "best": 385,
+      "final": 310,
+      "rating": 1250,
+      "wins": 27,
+      "losses": 23,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 2,
+      "levels": [
+        8,
+        21,
+        21,
+        0,
+        0
+      ],
+      "best": 321,
+      "final": 260,
+      "rating": 1227,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 3,
+      "levels": [
+        5,
+        21,
+        24,
+        0,
+        0
+      ],
+      "best": 325,
+      "final": 246,
+      "rating": 1230,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 4,
+      "levels": [
+        5,
+        33,
+        12,
+        0,
+        0
+      ],
+      "best": 287,
+      "final": 223,
+      "rating": 1155,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 5,
+      "levels": [
+        29,
+        21,
+        0,
+        0,
+        0
+      ],
+      "best": 127,
+      "final": 89,
+      "rating": 963,
+      "wins": 22,
+      "losses": 28,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 6,
+      "levels": [
+        5,
+        29,
+        16,
+        0,
+        0
+      ],
+      "best": 331,
+      "final": 331,
+      "rating": 1276,
+      "wins": 28,
+      "losses": 22,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 7,
+      "levels": [
+        5,
+        32,
+        13,
+        0,
+        0
+      ],
+      "best": 286,
+      "final": 256,
+      "rating": 1188,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 8,
+      "levels": [
+        10,
+        24,
+        16,
+        0,
+        0
+      ],
+      "best": 286,
+      "final": 233,
+      "rating": 1161,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 9,
+      "levels": [
+        5,
+        28,
+        16,
+        1,
+        0
+      ],
+      "best": 371,
+      "final": 371,
+      "rating": 1292,
+      "wins": 29,
+      "losses": 21,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 10,
+      "levels": [
+        4,
+        14,
+        31,
+        1,
+        0
+      ],
+      "best": 348,
+      "final": 174,
+      "rating": 1189,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "own",
+      "i": 11,
+      "levels": [
+        8,
+        29,
+        13,
+        0,
+        0
+      ],
+      "best": 381,
+      "final": 381,
+      "rating": 1277,
+      "wins": 28,
+      "losses": 22,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 0,
+      "levels": [
+        17,
+        33,
+        0,
+        0,
+        0
+      ],
+      "best": 228,
+      "final": 228,
+      "rating": 1100,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 1,
+      "levels": [
+        5,
+        28,
+        16,
+        1,
+        0
+      ],
+      "best": 339,
+      "final": 251,
+      "rating": 1220,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 2,
+      "levels": [
+        14,
+        33,
+        3,
+        0,
+        0
+      ],
+      "best": 247,
+      "final": 223,
+      "rating": 1103,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 3,
+      "levels": [
+        7,
+        29,
+        14,
+        0,
+        0
+      ],
+      "best": 287,
+      "final": 218,
+      "rating": 1174,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 4,
+      "levels": [
+        23,
+        24,
+        3,
+        0,
+        0
+      ],
+      "best": 333,
+      "final": 333,
+      "rating": 1207,
+      "wins": 29,
+      "losses": 21,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 5,
+      "levels": [
+        9,
+        33,
+        8,
+        0,
+        0
+      ],
+      "best": 254,
+      "final": 150,
+      "rating": 1077,
+      "wins": 23,
+      "losses": 27,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 6,
+      "levels": [
+        3,
+        27,
+        19,
+        1,
+        0
+      ],
+      "best": 376,
+      "final": 297,
+      "rating": 1285,
+      "wins": 27,
+      "losses": 23,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 7,
+      "levels": [
+        5,
+        34,
+        11,
+        0,
+        0
+      ],
+      "best": 259,
+      "final": 216,
+      "rating": 1130,
+      "wins": 25,
+      "losses": 25,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 8,
+      "levels": [
+        13,
+        20,
+        17,
+        0,
+        0
+      ],
+      "best": 316,
+      "final": 279,
+      "rating": 1203,
+      "wins": 26,
+      "losses": 24,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 9,
+      "levels": [
+        12,
+        32,
+        6,
+        0,
+        0
+      ],
+      "best": 192,
+      "final": 171,
+      "rating": 1066,
+      "wins": 24,
+      "losses": 26,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 10,
+      "levels": [
+        8,
+        18,
+        24,
+        0,
+        0
+      ],
+      "best": 300,
+      "final": 228,
+      "rating": 1169,
+      "wins": 23,
+      "losses": 27,
+      "draws": 0
+    },
+    {
+      "policy": 1,
+      "source": "random",
+      "i": 11,
+      "levels": [
+        9,
+        32,
+        9,
+        0,
+        0
+      ],
+      "best": 315,
+      "final": 315,
+      "rating": 1232,
+      "wins": 28,
+      "losses": 22,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 0,
+      "levels": [
+        4,
+        14,
+        11,
+        15,
+        6
+      ],
+      "best": 693,
+      "final": 693,
+      "rating": 1668,
+      "wins": 35,
+      "losses": 15,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 1,
+      "levels": [
+        4,
+        18,
+        19,
+        9,
+        0
+      ],
+      "best": 489,
+      "final": 489,
+      "rating": 1465,
+      "wins": 31,
+      "losses": 19,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 2,
+      "levels": [
+        5,
+        5,
+        16,
+        6,
+        18
+      ],
+      "best": 852,
+      "final": 842,
+      "rating": 1828,
+      "wins": 38,
+      "losses": 12,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 3,
+      "levels": [
+        5,
+        6,
+        21,
+        12,
+        6
+      ],
+      "best": 686,
+      "final": 652,
+      "rating": 1663,
+      "wins": 34,
+      "losses": 15,
+      "draws": 1
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 4,
+      "levels": [
+        4,
+        12,
+        11,
+        21,
+        2
+      ],
+      "best": 575,
+      "final": 565,
+      "rating": 1573,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 5,
+      "levels": [
+        6,
+        22,
+        22,
+        0,
+        0
+      ],
+      "best": 355,
+      "final": 324,
+      "rating": 1290,
+      "wins": 28,
+      "losses": 22,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 6,
+      "levels": [
+        3,
+        8,
+        11,
+        8,
+        20
+      ],
+      "best": 1114,
+      "final": 1114,
+      "rating": 2040,
+      "wins": 45,
+      "losses": 5,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 7,
+      "levels": [
+        3,
+        13,
+        21,
+        13,
+        0
+      ],
+      "best": 513,
+      "final": 472,
+      "rating": 1484,
+      "wins": 31,
+      "losses": 19,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 8,
+      "levels": [
+        3,
+        10,
+        28,
+        9,
+        0
+      ],
+      "best": 541,
+      "final": 515,
+      "rating": 1511,
+      "wins": 32,
+      "losses": 17,
+      "draws": 1
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 9,
+      "levels": [
+        5,
+        16,
+        17,
+        12,
+        0
+      ],
+      "best": 519,
+      "final": 519,
+      "rating": 1480,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 10,
+      "levels": [
+        4,
+        7,
+        14,
+        22,
+        3
+      ],
+      "best": 629,
+      "final": 606,
+      "rating": 1616,
+      "wins": 33,
+      "losses": 17,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "own",
+      "i": 11,
+      "levels": [
+        7,
+        10,
+        23,
+        9,
+        1
+      ],
+      "best": 534,
+      "final": 534,
+      "rating": 1494,
+      "wins": 31,
+      "losses": 19,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 0,
+      "levels": [
+        4,
+        18,
+        20,
+        8,
+        0
+      ],
+      "best": 548,
+      "final": 523,
+      "rating": 1487,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 1,
+      "levels": [
+        5,
+        18,
+        13,
+        14,
+        0
+      ],
+      "best": 542,
+      "final": 542,
+      "rating": 1513,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 2,
+      "levels": [
+        5,
+        9,
+        31,
+        5,
+        0
+      ],
+      "best": 417,
+      "final": 376,
+      "rating": 1376,
+      "wins": 29,
+      "losses": 21,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 3,
+      "levels": [
+        5,
+        7,
+        30,
+        8,
+        0
+      ],
+      "best": 515,
+      "final": 515,
+      "rating": 1510,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 4,
+      "levels": [
+        7,
+        23,
+        15,
+        5,
+        0
+      ],
+      "best": 526,
+      "final": 514,
+      "rating": 1437,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 5,
+      "levels": [
+        6,
+        11,
+        12,
+        15,
+        6
+      ],
+      "best": 654,
+      "final": 565,
+      "rating": 1563,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 6,
+      "levels": [
+        3,
+        13,
+        15,
+        15,
+        4
+      ],
+      "best": 664,
+      "final": 654,
+      "rating": 1642,
+      "wins": 35,
+      "losses": 15,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 7,
+      "levels": [
+        5,
+        16,
+        23,
+        6,
+        0
+      ],
+      "best": 457,
+      "final": 425,
+      "rating": 1410,
+      "wins": 30,
+      "losses": 20,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 8,
+      "levels": [
+        5,
+        22,
+        19,
+        4,
+        0
+      ],
+      "best": 489,
+      "final": 489,
+      "rating": 1442,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 9,
+      "levels": [
+        3,
+        13,
+        9,
+        18,
+        7
+      ],
+      "best": 621,
+      "final": 566,
+      "rating": 1570,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 10,
+      "levels": [
+        4,
+        9,
+        20,
+        17,
+        0
+      ],
+      "best": 532,
+      "final": 458,
+      "rating": 1480,
+      "wins": 30,
+      "losses": 20,
+      "draws": 0
+    },
+    {
+      "policy": 2,
+      "source": "random",
+      "i": 11,
+      "levels": [
+        4,
+        17,
+        22,
+        7,
+        0
+      ],
+      "best": 490,
+      "final": 490,
+      "rating": 1463,
+      "wins": 32,
+      "losses": 18,
+      "draws": 0
+    }
+  ]
+}
