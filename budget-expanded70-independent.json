@@ -1,0 +1,164 @@
+{
+  "base": 1642035483,
+  "legalRosters": 118,
+  "pairedBattles": 16992,
+  "meanOrientationDifference": -0.0010004708097928437,
+  "swings": 241,
+  "scoreVsAi": {
+    "0": 0.68,
+    "1": 0.465,
+    "2": 0.17416666666666666
+  },
+  "top": [
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Breloom",
+        "Magneton",
+        "Arcanine",
+        "Umbreon"
+      ],
+      "score": 0.9583333333333334
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Mamoswine",
+        "Arcanine",
+        "Crobat"
+      ],
+      "score": 0.9375
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Snorlax",
+        "Sylveon",
+        "Arcanine"
+      ],
+      "score": 0.8958333333333334
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Greninja",
+        "Breloom",
+        "Magneton",
+        "Umbreon"
+      ],
+      "score": 0.8958333333333334
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Greninja",
+        "Breloom",
+        "Magneton",
+        "Umbreon"
+      ],
+      "score": 0.8958333333333334
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Scyther",
+        "Snorlax",
+        "Greninja"
+      ],
+      "score": 0.875
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Scyther",
+        "Breloom",
+        "Magneton",
+        "Arcanine"
+      ],
+      "score": 0.875
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Snorlax",
+        "Arcanine",
+        "Crobat"
+      ],
+      "score": 0.875
+    }
+  ],
+  "bottom": [
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Scyther",
+        "Mamoswine",
+        "Absol"
+      ],
+      "score": 0.10416666666666667
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Ampharos",
+        "Lapras",
+        "Umbreon"
+      ],
+      "score": 0.10416666666666667
+    },
+    {
+      "hero": "Gardevoir",
+      "roster": [
+        "Scyther",
+        "Snorlax",
+        "Ampharos"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Scyther",
+        "Snorlax",
+        "Sylveon"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Snorlax",
+        "Ampharos",
+        "Umbreon"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Gardevoir",
+      "roster": [
+        "Snorlax",
+        "Absol",
+        "Umbreon"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Mamoswine",
+        "Absol",
+        "Umbreon"
+      ],
+      "score": 0.0625
+    },
+    {
+      "hero": "Gardevoir",
+      "roster": [
+        "Snorlax",
+        "Ampharos",
+        "Umbreon"
+      ],
+      "score": 0.041666666666666664
+    }
+  ]
+}

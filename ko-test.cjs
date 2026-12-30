@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),E=require('./engine.js'),old=require('./engine-v46-reference.js');
 const result={matches:0,turns:0,events:0,casualties:0,multipleHits:0,simultaneousKOAttackers:0,priorDead:0};
 for(let k=1;k<=5000;k++){
- const seed=k*139,g=E.fresh(E.heroes[k%3],E.heroes[(k+1)%3],seed);
+ const seed=k*139,g=E.fresh(E.heroes[k%3],E.heroes[(k+1)%3],seed,E.decks[Object.keys(E.decks)[k%3]],E.decks[Object.keys(E.decks)[(k+1)%3]]);
  for(let t of g.teams){t.energy=12;E.ai(t,null,k%3,k+333)}
  const b=E.battle(g.teams,k*998,true),ref=old.battle(g.teams,k*998,true);
  assert.deepEqual(b,ref,'combat 4.6 unchanged');result.matches++;

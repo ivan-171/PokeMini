@@ -15,7 +15,7 @@ for(let level=0;level<3;level++){let points=0;for(let k=0;k<600;k++){
  let seed=(Math.imul(k+1,0x7f4a7c15)^base)>>>0,r=E.rng(seed),g=E.fresh(E.heroes[k%3],E.heroes[(k+1)%3],seed);g.matchType='budget';E.initBudgetGame(g);let prior=null;
  while(g.winner===null){
   let a=g.teams[0];if(a.team.length===1){const opts=E.budgetRosters.filter(z=>z.cost>=8);for(let n of opts[Math.floor(r()*opts.length)].names)E.budgetAdd(a,n);E.arrangeTeam(a)}
-  E.aiBudget(g.teams[1],prior,level,(seed+g.round*947)>>>0);valid(a);valid(g.teams[1]);let out=E.battle(g.teams,seed+g.round*41,true),ref=old.battle(g.teams,seed+g.round*41,true);assert.deepEqual(out,ref);E.settle(g,out);prior=E.clone(a);if(g.winner===null){let before=a.energy;E.nextRound(g);assert.equal(a.energy,before)}
+  E.aiBudget(g.teams[1],prior,level,(seed+g.round*947)>>>0);valid(a);valid(g.teams[1]);let out=E.battle(g.teams,seed+g.round*41,true);if(g.teams.every(p=>p.team.every(u=>old.units[u.name])))assert.deepEqual(out,old.battle(g.teams,seed+g.round*41,true));E.settle(g,out);prior=E.clone(a);if(g.winner===null){let before=a.energy;E.nextRound(g);assert.equal(a.energy,before)}
  }
  points+=g.winner===0?1:g.winner===1?0:.5
  }stats[level]=points/600}

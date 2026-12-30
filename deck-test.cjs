@@ -1,4 +1,4 @@
 const assert=require('node:assert/strict'),E=require('./engine.js');
 const names=Object.keys(E.decks);for(let n of names)assert(E.validDeck(E.decks[n]));assert(!E.validDeck(['Scyther','Scyther','Scyther','Scyther','Scyther']));let results={};
 for(let a of names)for(let b of names){let wins=[0,0,0];for(let i=0;i<200;i++){let seed=i*29791+15,g=E.fresh('Lucario','Lucario',seed,E.decks[a],E.decks[b]);while(g.winner===null){for(let s of [0,1]){let p=g.teams[s];assert(p.offers.every(x=>p.deck.includes(x)));E.ai(p,null,1,seed+g.round*(s?113:97));assert(p.team.every(u=>u.name==='Lucario'||p.deck.includes(u.name)));assert(p.offers.every(n=>p.deck.includes(n)));}E.settle(g,E.battle(g.teams,seed+g.round*133,false));if(g.winner===null)E.nextRound(g)}wins[g.winner<0?2:g.winner]++}results[a+'/'+b]=wins}
-console.log(results);console.log('PASS 1,800 deck matches; all shop/round/roster restrictions verified')
+console.log(results);console.log('PASS',names.length*names.length*200,'deck matches; all shop/round/roster restrictions verified')

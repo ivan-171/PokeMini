@@ -12,13 +12,18 @@ Sylveon:{id:700,cost:3,hp:18,atk:3,range:2,rate:2,role:'Apoyo',power:'Deseo',des
 Breloom:{id:286,cost:2,hp:15,atk:4,range:1,rate:2,role:'Luchador',power:'Espora',desc:'Cada tercer ataque retrasa un turno al objetivo.'},
 Magneton:{id:82,cost:2,hp:13,atk:3,range:3,rate:2,role:'Tirador',power:'Chispa',desc:'Cada tercer ataque asesta 3 de daño extra.'},
 Absol:{id:359,cost:3,hp:14,atk:5,range:1,rate:2,role:'Asesino',power:'Golpe bajo',desc:'Primer ataque: 8 extra y aprovecha la primera apertura.'},
+ Arcanine:{id:59,cost:3,hp:22,atk:4,range:2,rate:2,role:'Fuego',power:'Lanzallamas',desc:'Cada tres ataques, causa 3 de daño adicional.'},
+ Crobat:{id:169,cost:3,hp:15,atk:2,range:2,rate:1,role:'Veloz',power:'Tajo aéreo',desc:'Ataca en cada pulso y cada tercer ataque causa 3 extra.'},
+ Lapras:{id:131,cost:4,hp:30,atk:4,range:2,rate:2,role:'Control',power:'Rayo hielo',desc:'Cada tres ataques, causa 3 extra y retrasa un turno al objetivo.'},
+ Umbreon:{id:197,cost:3,hp:25,atk:3,range:1,rate:2,role:'Defensa',power:'Luz lunar',desc:'Cada tres ataques recupera 4 PS propios.'},
+
 };
 const heroes=Object.keys(units).filter(n=>!units[n].cost), minis=Object.keys(units).filter(n=>units[n].cost);
 const clone=o=>JSON.parse(JSON.stringify(o));function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function offer(seed,deck=minis){let r=rng(seed),list=[...deck];for(let i=list.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,4)}
 const maxEnergy=12,price=(p,n)=>{let u=p.team.find(x=>x.name===n);return u?units[n].cost:units[n].cost};
 function validDeck(deck){return Array.isArray(deck)&&deck.length===5&&new Set(deck).size===5&&deck.every(n=>minis.includes(n))}
-const decks={balanced:['Snorlax','Greninja','Ampharos','Breloom','Magneton'],assault:['Scyther','Absol','Mamoswine','Breloom','Greninja'],control:['Mamoswine','Ampharos','Sylveon','Magneton','Snorlax']};
+const decks={balanced:['Snorlax','Greninja','Ampharos','Breloom','Magneton'],assault:['Scyther','Absol','Mamoswine','Breloom','Greninja'],control:['Mamoswine','Ampharos','Sylveon','Magneton','Snorlax'],elemental:['Arcanine','Crobat','Lapras','Umbreon','Magneton']};
 function side(hero,seed,deck){let d=validDeck(deck)?[...deck]:null;return {hero,energy:6,team:[{name:hero,star:0,x:2,y:1}],offers:offer(seed,d||minis),rerolls:0,seed,...(d?{deck:d}:{})}}
 function fresh(a,b,seed,deckA,deckB){return {round:1,score:[0,0],seed,teams:[side(a,seed,deckA),side(b,seed,deckB)],phase:'prep',mode:'ai',difficulty:1,active:0,winner:null,last:null,history:[]}}
 function canBuy(p,n){let u=p.team.find(x=>x.name===n);return minis.includes(n)&&p.offers.includes(n)&&p.energy>=price(p,n)&&(!u?p.team.length<6:u.star<2)}
@@ -42,6 +47,10 @@ if(u.name==='Scyther'&&u.hits%4===0){hit+=3;label=d.power}
 if(u.name==='Magneton'&&u.hits%3===0){hit+=3;label=d.power}
 if(u.name==='Mamoswine'&&u.hits===1){hit+=7;stuns[target.uid]=1;label=d.power}
 if(u.name==='Absol'&&u.hits===1){hit+=8;label=d.power}
+if(u.name==='Arcanine'&&u.hits%3===0){hit+=3;label=d.power}
+if(u.name==='Crobat'&&u.hits%3===0){hit+=3;label=d.power}
+if(u.name==='Lapras'&&u.hits%3===0){hit+=3;stuns[target.uid]=1;label=d.power}
+if(u.name==='Umbreon'&&u.hits%3===0){heals[u.uid]=(heals[u.uid]||0)+4;evt(events,'heal',u,u,4,d.power)}
 if((u.name==='Ampharos'&&u.hits%2===0)||(u.name==='Breloom'&&u.hits%3===0)){stuns[target.uid]=1;label=d.power}
 if(u.name==='Greninja'&&u.hits%3===0&&enemy[1]){let v=enemy[1];damage[v.uid]=(damage[v.uid]||0)+u.atk;evt(events,'hit',u,v,u.atk,d.power)}
 if(u.name==='Swampert'&&u.hits%3===0){for(let v of enemy.filter(v=>dist(u,v)<=1)){damage[v.uid]=(damage[v.uid]||0)+5;evt(events,'hit',u,v,5,d.power)}}
@@ -73,7 +82,12 @@ const fxProfiles={
  Sylveon:{basic:['fairy','#ffb9e8','Pulso de hada'],special:['wish','#ffd3f1','Deseo']},
  Breloom:{basic:['punch','#f0d9a1','Golpe de lucha'],special:['spore','#c9ed97','Espora']},
  Magneton:{basic:['electric','#ffe370','Descarga'],special:['spark','#fff8b6','Chispa']},
- Absol:{basic:['shadowSlash','#c0a3ff','Corte oscuro'],special:['suckerPunch','#d3a6ff','Golpe Bajo']}
+ Absol:{basic:['shadowSlash','#c0a3ff','Corte oscuro'],special:['suckerPunch','#d3a6ff','Golpe Bajo']},
+ Arcanine:{basic:['fire','#ffb46a','Ascuas'],special:['flame','#ffb05a','Lanzallamas']},
+ Crobat:{basic:['wing','#a7d9f9','Ataque ala'],special:['airSlash','#b6f2ff','Tajo aéreo']},
+ Lapras:{basic:['water','#62caff','Agua'],special:['iceBeam','#a6eeff','Rayo Hielo']},
+ Umbreon:{basic:['shadowSlash','#c0a3ff','Golpe oscuro'],special:['moonHeal','#b6eeff','Luz Lunar']}
+
 };
 function moveStyle(c){
  const p=fxProfiles[c.name];const special=Array.isArray(c.labels)&&c.labels.length>0;
@@ -299,7 +313,7 @@ function aiBudget(p,op,level,seed){
  let candidate;
  if(level===0){const pool=options;candidate=buildBudget(p.hero,pool[Math.floor(r()*pool.length)].names,seed);for(let u of [...candidate.team])move(candidate,u.name,Math.floor(r()*5),Math.floor(r()*3))}
  else if(level===1){
-  const pool=ranked.slice(Math.min(4,ranked.length-1),Math.min(27,ranked.length));candidate=buildBudget(p.hero,pool[Math.floor(r()*pool.length)].z.names,seed)
+  const pool=ranked.slice(Math.min(Math.floor(ranked.length*.125),ranked.length-1),Math.max(1,Math.ceil(ranked.length*.84)));candidate=buildBudget(p.hero,pool[Math.floor(r()*pool.length)].z.names,seed)
  }else{
   const guessed=[...(op?.team?.length?[clone(op)]:[]),buildBudget(heroes[(seed+1)%3],options[Math.floor(r()*options.length)].names,seed+99),buildBudget(heroes[(seed+2)%3],options[Math.floor(r()*options.length)].names,seed+197)];
   let best=-Infinity;
