@@ -12,3 +12,5 @@ El ciclo de PokéMini hasta 10.0 queda terminado tras 20 suites y auditoría de 
 11.3: revisión después de la ronda, saltos a KO y primera habilidad por equipo; navegación por rango y registro de ataques, sin modificar reglas/guardado. Siguiente: auditar preparación y compras en móvil, reducir toques innecesarios y evitar errores de selección, mantener cap visible y guardado intacto. No acumular modos.
 
 11.4: compra/selección automática en tienda y presupuesto, capacidad explícita, motivos de bloqueo, intercambio y deshacer manual seguro; 4.800 ofertas, 2.399 colocaciones y pruebas de navegador. Siguiente: depurar transición entre rondas y progresión competitiva (qué se gana/pierde, siguiente arena, rachas medibles y acceso visible al historial), no modificar Elo ni copas sin prueba cuantitativa.
+
+11.5: ascensos y descensos, copas/Elo antes y después, racha y últimos cinco duelos, historial plegable de hasta veinte. Próxima revisión: identidad de arenas y transición visual según arena actual; aprovechar terreno y paletas con contraste, sin modificar geometría ni reglas competitivas. 

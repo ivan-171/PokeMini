@@ -139,3 +139,6 @@ Una vez resuelta una ronda (o saltada), se habilita la línea temporal con acces
 
 ### 11.4 — Preparación táctil
 Tienda con capacidad total 1–6, faltantes de cristales y motivos de bloqueo. Comprar o añadir en presupuesto selecciona inmediatamente el Pokémon: una pulsación para colocarlo, destinos libres y señal de intercambio. Deshacer restaura solo la última formación, no reembolsa compras; cambia al roster nuevo tras comprar. Preserva reglas, costes, energía y persistencia.
+
+### 11.5 — Progreso competitivo transparente
+Resultado de rápida: cambios efectivamente registrados con valor anterior → posterior; ascenso/descenso cuando se cruza umbral de arena, racha y cinco resultados recientes. Historial conserva hasta 20 registros y revela más bajo demanda. Si la copia recuperada es parcial, la racha es un mínimo y no se inventan registros ni cambios. Elo y copas mantienen exactamente el motor y las claves anteriores.
