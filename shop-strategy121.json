@@ -1,0 +1,45 @@
+{
+  "method": "2500 game seeds, generated legal states in rounds 2/3. One same-cost pair per eligible game; one purchase in either arm, same opponent and battle seed, arrangeTeam. Not a full-match comparison; no causal generalization beyond paired simulated setup.",
+  "out": {
+    "3_5": {
+      "n": 265,
+      "upgradeWin": 88,
+      "recruitWin": 198,
+      "uWinsVLoss": 3,
+      "vWinsULoss": 110,
+      "ties": 4
+    },
+    "2_3": {
+      "n": 661,
+      "upgradeWin": 17,
+      "recruitWin": 109,
+      "uWinsVLoss": 0,
+      "vWinsULoss": 88,
+      "ties": 16
+    },
+    "3_4": {
+      "n": 453,
+      "upgradeWin": 46,
+      "recruitWin": 141,
+      "uWinsVLoss": 3,
+      "vWinsULoss": 93,
+      "ties": 9
+    },
+    "3_3": {
+      "n": 57,
+      "upgradeWin": 0,
+      "recruitWin": 3,
+      "uWinsVLoss": 0,
+      "vWinsULoss": 3,
+      "ties": 0
+    },
+    "2_2": {
+      "n": 11,
+      "upgradeWin": 0,
+      "recruitWin": 1,
+      "uWinsVLoss": 0,
+      "vWinsULoss": 1,
+      "ties": 0
+    }
+  }
+}
