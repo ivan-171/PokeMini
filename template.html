@@ -157,16 +157,37 @@
 .reportLegend{font-size:11px!important;margin:7px 0}
 .reportSheet .action{margin:4px 0 0;min-height:44px}
 @media(max-width:350px){.reportSheet{padding:8px}.reportSheet article{padding:10px}.reportRow{grid-template-columns:31px minmax(0,1fr) 38px 38px 26px;gap:3px}.reportRow img{width:31px;height:35px}.reportRow .reportName{font-size:11px}}
+
+/* 4.6 – sourced, hand-crafted pixel-effect atlases; the board remains the focus. */
+.pixelSprite image,.pixelSprite use{image-rendering:pixelated}
+.pixelTrace{fill:none;stroke-width:2.2;stroke-linecap:round;opacity:.56;stroke-dasharray:4 7}
+.pixelTrace.healing{stroke-width:2.8;stroke-dasharray:5 6}
+.playingFx .pixelTrace{animation:pixelTrace var(--fx,760ms) ease-out both}
+.playingFx .pixelMissile{animation:pixelFly var(--flight,300ms) linear both}
+.playingFx .pixelImpact{animation:pixelImpact var(--impact-time,550ms) var(--impact-wait,0ms) both}
+@keyframes pixelTrace{0%{opacity:.8}60%,100%{opacity:.20}}
+@keyframes pixelFly{0%,86%{opacity:1}100%{opacity:0}}
+@keyframes pixelImpact{0%{opacity:.12}12%,78%{opacity:1}100%{opacity:.60}}
+.battleboard .mon.hit img{transform-origin:center;animation:pixelHit var(--fx,760ms) ease-out both}
+@keyframes pixelHit{0%,35%,100%{translate:0 0}48%{translate:3px -2px;filter:brightness(1.35)}63%{translate:-2px 1px}}
+.battleboard{isolation:isolate}
+.battleboard .cell{background:#505768;border-bottom-color:#374051;background-image:repeating-linear-gradient(135deg,transparent 0 7px,#101a240b 7px 8px)}
+.battleboard .cell.alt{background-color:#465064}.battleboard .cell.home{background-color:#78664f;border-bottom-color:#57432f}.battleboard .cell.home.alt{background-color:#6c5945}
+.battleboard .mon:not(.quiet) img{filter:drop-shadow(0 1px 1px #1c1420) drop-shadow(0 0 1px #e8dbc877)}
+.pixelSprite{overflow:hidden!important}
+.battleboard .cell.currentCell{outline-color:#ffe4a7}
+.moveDemo{background:#242c39;border-color:#20252d}
+@media(prefers-reduced-motion:reduce){.battleboard .mon.hit img,.playingFx .pixelImpact,.playingFx .pixelMissile,.playingFx .pixelTrace{animation:none!important}}
 </style>
 <body><main id="app"></main><script>/*ENGINE*/</script><script>
-(()=>{const E=Engine,SPR=/*SPRITES*/,K='pokemini-v1',app=document.getElementById('app');let profile=E.profile(),cup=null;try{let p=JSON.parse(localStorage.getItem('pokemini-profile-v4'));if(p&&Array.isArray(p.ids)&&Array.isArray(p.history))profile=p;let c=JSON.parse(localStorage.getItem('pokemini-cup-v4'));if(c&&Array.isArray(c.results)&&E.validDeck(c.deck)&&E.heroes.includes(c.hero))cup=c}catch{};let deck1=[...E.decks.balanced],deck2=[...E.decks.control],deckWho=1,deckDraft=[];try{let d=JSON.parse(localStorage.getItem('pokemini-decks'));if(E.validDeck(d?.[0]))deck1=d[0];if(E.validDeck(d?.[1]))deck2=d[1]}catch{};const POWER={Lucario:[3,'💥 +6'],Gardevoir:[3,'✚ +5 PS'],Swampert:[3,'✹ área 5'],Scyther:[4,'⚔ +3'],Snorlax:[2,'✚ +6 PS'],Greninja:[3,'✦ doble'],Ampharos:[2,'◷ +1'],Mamoswine:[1,'❄ +7'],Sylveon:[2,'✚ +5 PS'],Breloom:[3,'◷ +1'],Magneton:[3,'⚡ +3'],Absol:[1,'⚔ +8']};let filter='all',dexBack='menu',g=null,mode='ai',difficulty=1,h1='Lucario',h2='Swampert',selected=null,screen='menu',frame=0,playing=false,delay=760,tid=null,preview=null,help=false,focusCue=-1,autoSlice=0,clearCues=true;
+(()=>{const E=Engine,SPR=/*SPRITES*/,VFX=/*VFX_SPRITES*/,K='pokemini-v1',app=document.getElementById('app');let profile=E.profile(),cup=null;try{let p=JSON.parse(localStorage.getItem('pokemini-profile-v4'));if(p&&Array.isArray(p.ids)&&Array.isArray(p.history))profile=p;let c=JSON.parse(localStorage.getItem('pokemini-cup-v4'));if(c&&Array.isArray(c.results)&&E.validDeck(c.deck)&&E.heroes.includes(c.hero))cup=c}catch{};let deck1=[...E.decks.balanced],deck2=[...E.decks.control],deckWho=1,deckDraft=[];try{let d=JSON.parse(localStorage.getItem('pokemini-decks'));if(E.validDeck(d?.[0]))deck1=d[0];if(E.validDeck(d?.[1]))deck2=d[1]}catch{};const POWER={Lucario:[3,'💥 +6'],Gardevoir:[3,'✚ +5 PS'],Swampert:[3,'✹ área 5'],Scyther:[4,'⚔ +3'],Snorlax:[2,'✚ +6 PS'],Greninja:[3,'✦ doble'],Ampharos:[2,'◷ +1'],Mamoswine:[1,'❄ +7'],Sylveon:[2,'✚ +5 PS'],Breloom:[3,'◷ +1'],Magneton:[3,'⚡ +3'],Absol:[1,'⚔ +8']};let filter='all',dexBack='menu',g=null,mode='ai',difficulty=1,h1='Lucario',h2='Swampert',selected=null,screen='menu',frame=0,playing=false,delay=760,tid=null,preview=null,help=false,focusCue=-1,autoSlice=0,clearCues=true;
 try{clearCues=localStorage.getItem('pokemini-clarity-v43')!=='all'}catch{}
 try{g=JSON.parse(localStorage.getItem(K))}catch{}if(!g||!Array.isArray(g.teams)||g.teams.length!==2)g=null;
 const img=(n,cl='')=>'<img class="'+cl+'" src="'+SPR[n]+'" alt="'+n+'">',esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 function save(){try{localStorage.setItem(K,JSON.stringify(g))}catch{}}
 function headBar(label=''){return '<header class="top"><button data-act="home" aria-label="Menú">‹</button><div class="brand">POKÉ<span>MINI</span></div><button data-act="help" aria-label="Reglas">?</button></header>'}
 function menu(){syncOutcome();screen='menu';clearTimeout(tid);playing=false;let hero=(who,now)=>E.heroes.map(n=>'<button class="pick '+(n===now?'sel':'')+'" data-act="'+who+'" data-n="'+n+'">'+img(n)+n+'<small>'+E.units[n].role.split(' · ')[1]+'</small></button>').join('');
-app.innerHTML=headBar()+'<section class="heroArt">'+img('Scyther','art a')+img('Greninja','art b')+img('Lucario','art c')+'<h1>POKÉ<span>MINI</span></h1></section><section class="menu"><p class="tagline">Elige tu capitán. Despliega tu escuadrón. Que empiece el combate.</p>'+(g&&g.winner===null?'<button class="action dark" data-act="resume">Continuar · ronda '+g.round+'</button>':'')+'<button class="cupLink" data-act="cup"><span class="cupIcon">🏆</span><span><b>Copa PokéMini</b><small>'+(cup?.state==='active'?'Continuar · '+cup.stage+'/5 rivales':'Cinco rivales · un campeón')+'</small></span><span class="arr">›</span></button><div class="hline"><b>Modo</b></div><div class="choices"><button class="pick '+(mode==='ai'?'sel':'')+'" data-act="mode" data-n="ai">Contra IA</button><button class="pick '+(mode==='local'?'sel':'')+'" data-act="mode" data-n="local">Dos jugadores</button></div>'+(mode==='ai'?'<div class="choices">'+['Fácil','Normal','Difícil'].map((x,i)=>'<button class="pick '+(difficulty===i?'sel':'')+'" data-act="difficulty" data-n="'+i+'">'+x+'</button>').join('')+'</div>':'')+'<div class="hline"><b>'+ (mode==='local'?'Capitán · jugador 1':'Tu capitán')+'</b><small>Elige uno</small></div><div class="choices">'+hero('h1',h1)+'</div>'+deckLine(1)+'<div class="hline"><b>'+(mode==='local'?'Capitán · jugador 2':'Capitán rival')+'</b></div><div class="choices">'+hero('h2',h2)+'</div>'+(mode==='local'?deckLine(2):'')+'<p class="hint">Primero en ganar tres rondas. Cada ronda recibes 6 cristales.</p><button class="action" data-act="start">¡A LA ARENA!</button><button class="flat" data-act="dex">Pokédex · ver habilidades →</button><button class="flat" data-act="records">Historial y medallas →</button><p class="footnote">Proyecto fan no oficial · Versión 4.5</p></section>';
+app.innerHTML=headBar()+'<section class="heroArt">'+img('Scyther','art a')+img('Greninja','art b')+img('Lucario','art c')+'<h1>POKÉ<span>MINI</span></h1></section><section class="menu"><p class="tagline">Elige tu capitán. Despliega tu escuadrón. Que empiece el combate.</p>'+(g&&g.winner===null?'<button class="action dark" data-act="resume">Continuar · ronda '+g.round+'</button>':'')+'<button class="cupLink" data-act="cup"><span class="cupIcon">🏆</span><span><b>Copa PokéMini</b><small>'+(cup?.state==='active'?'Continuar · '+cup.stage+'/5 rivales':'Cinco rivales · un campeón')+'</small></span><span class="arr">›</span></button><div class="hline"><b>Modo</b></div><div class="choices"><button class="pick '+(mode==='ai'?'sel':'')+'" data-act="mode" data-n="ai">Contra IA</button><button class="pick '+(mode==='local'?'sel':'')+'" data-act="mode" data-n="local">Dos jugadores</button></div>'+(mode==='ai'?'<div class="choices">'+['Fácil','Normal','Difícil'].map((x,i)=>'<button class="pick '+(difficulty===i?'sel':'')+'" data-act="difficulty" data-n="'+i+'">'+x+'</button>').join('')+'</div>':'')+'<div class="hline"><b>'+ (mode==='local'?'Capitán · jugador 1':'Tu capitán')+'</b><small>Elige uno</small></div><div class="choices">'+hero('h1',h1)+'</div>'+deckLine(1)+'<div class="hline"><b>'+(mode==='local'?'Capitán · jugador 2':'Capitán rival')+'</b></div><div class="choices">'+hero('h2',h2)+'</div>'+(mode==='local'?deckLine(2):'')+'<p class="hint">Primero en ganar tres rondas. Cada ronda recibes 6 cristales.</p><button class="action" data-act="start">¡A LA ARENA!</button><button class="flat" data-act="dex">Pokédex · ver habilidades →</button><button class="flat" data-act="records">Historial y medallas →</button><p class="footnote">Proyecto fan no oficial · Versión 4.6</p></section>';
 }
 function deckLine(who){let d=who===1?deck1:deck2;return '<div class="deckrow">'+d.map(n=>img(n)).join('')+'<button class="flat" data-act="deck" data-n="'+who+'">Editar equipo ›</button></div>'}
 function deckPage(who){screen='deck';deckWho=who||deckWho;app.innerHTML=headBar()+'<section class="deckbanner"><h2>Tu escuadrón</h2><p>Elige cinco minis · '+deckDraft.length+'/5 · solo aparecerán estos en la tienda.</p></section><div class="deckslots">'+Array.from({length:5},(_,i)=>'<button class="deckslot" data-act="deckremove" data-n="'+(deckDraft[i]||'')+'" '+(!deckDraft[i]?'disabled':'')+'>'+(deckDraft[i]?img(deckDraft[i])+'<small>'+deckDraft[i]+'</small>':'+')+'</button>').join('')+'</div><div class="deckpreset">'+[['balanced','Equilibrado'],['assault','Asalto'],['control','Control']].map(([k,t])=>'<button data-act="preset" data-n="'+k+'">'+t+'</button>').join('')+'</div><div class="deckpool">'+E.minis.map(n=>'<button data-act="deckpick" data-n="'+n+'" class="'+(deckDraft.includes(n)?'selected':'')+'" '+(!deckDraft.includes(n)&&deckDraft.length===5?'disabled':'')+'><i>✦ '+E.units[n].cost+'</i>'+img(n)+n+'<small>'+E.units[n].role+'</small></button>').join('')+'</div><p class="decknote">Toca un Pokémon para añadirlo o retirarlo. Puedes cambiar de estrategia cuando quieras entre partidas.</p><div class="dock"><button class="action" data-act="decksaved" '+(!E.validDeck(deckDraft)?'disabled':'')+'>GUARDAR EQUIPO</button></div>'}
@@ -184,53 +205,42 @@ function board(units,prep,events=[],cues=[],visualEvents=events,spotlight=false,
  }
  return s+(prep?'':combatFX(cues,{ms:sceneMs}))+'</div>'
 }
-function moveGlyph(style,size=1){
- const scale='scale('+size+')',col=style.color,light='#fff9eb',outer='#291d3e';
- const dot=(r=12)=>'<circle r="'+r+'" fill="'+col+'" stroke="'+light+'" stroke-width="2"/><circle r="'+(r*.42)+'" fill="'+light+'"/>';
- const star='<path d="M0 -21 Q8 -6 21 0 Q7 7 0 21 Q-7 7 -21 0 Q-7 -7 0 -21Z" fill="'+col+'" stroke="'+light+'" stroke-width="3"/><circle r="5" fill="'+light+'"/>';
- let v='';
- switch(style.key){
- case 'aura':v='<circle r="23" fill="'+col+'" opacity=".22"/><circle r="16" fill="'+col+'" stroke="#bafcff" stroke-width="3"/><circle r="8" fill="#edfdff"/><path d="M-25 -5 Q-17 -24 0 -24 M25 5Q17 24 0 24" fill="none" stroke="#91edff" stroke-width="4"/>';break;
- case 'shuriken':v='<g class="spinGlyph"><path d="M0 -25 L6 -9 24 -13 11 2 24 14 6 10 0 26 -6 10 -24 14 -11 2 -24 -13 -6 -9Z" fill="#4abde9" stroke="#b8f8ff" stroke-width="3"/><circle r="5" fill="#ecffff"/></g>';break;
- case 'water':v='<path d="M-15 10 Q-20 -2 0 -20 Q20 -2 15 10 Q0 23 -15 10Z" fill="'+col+'" stroke="#c7f7ff" stroke-width="3"/><ellipse cx="-5" cy="-2" rx="4" ry="7" fill="#eaffff"/>';break;
- case 'psychic':v='<circle r="17" fill="#e5b3ff" opacity=".7"/><path d="M-15 0 C-12 -17 13 -17 13 0 C13 14 -10 14 -10 2 C-10 -5 5 -7 6 1" stroke="#fff1ff" stroke-width="3" fill="none"/>';break;
- case 'healPulse':v='<circle r="24" fill="#80f2a0" opacity=".28"/><circle r="17" fill="#50b982" stroke="#c9ffda" stroke-width="3"/><path d="M-13 0H13M0 -13V13" stroke="#eaffdf" stroke-width="7"/>';break;
- case 'fairy':v=star;break;
- case 'wish':v='<circle r="22" fill="#ffb5e3" opacity=".28"/>'+star+'<circle cx="-19" cy="-13" r="3" fill="#fff"/><circle cx="18" cy="12" r="3" fill="#fff"/>';break;
- case 'electric':case 'thunderWave':case 'spark':v='<path d="M3 -24 -11 -3 2 -4 -6 24 20 -8 6 -6 16 -24Z" fill="'+col+'" stroke="#fff8d5" stroke-width="3"/>';break;
- case 'spore':v='<g fill="#ccfba2" stroke="#294d36" stroke-width="2"><circle cx="-11" cy="0" r="9"/><circle cx="8" cy="-12" r="6"/><circle cx="9" cy="10" r="8"/><circle cx="-5" cy="-19" r="4"/></g>';break;
- case 'iceFang':v='<path d="M-20 -16L-6 10 0 -13 8 10 21 -16 M-20 16L-6 -9 0 13 8 -9 21 16" stroke="#b7f4ff" stroke-width="5" fill="none"/><path d="M0 -26 6 -14 0 -5 -6 -14Z" fill="#d2fbff"/>';break;
- case 'slash':case 'doubleSlash':case 'shadowSlash':case 'suckerPunch':v='<path d="M-23 13 Q-1 -8 22 -21 Q10 -4 -18 19Z" fill="'+col+'" stroke="'+light+'" stroke-width="1.5"/>'+(style.key==='doubleSlash'||style.key==='suckerPunch'?'<path d="M-21 -10 Q2 5 20 24 L16 12 -16 -18Z" fill="'+col+'" stroke="'+light+'" stroke-width="1.5"/>':'');break;
- case 'rest':v='<path d="M-19 -5H-5L-19 9H-5M4 -18H18L4 -4H18" stroke="#e8faff" stroke-width="5" fill="none"/>';break;
- case 'quake':case 'mud':v='<g fill="'+col+'" stroke="#655140" stroke-width="2"><path d="M-19 9 -15 -10 -4 -16 7 -8 11 11 -3 17Z"/><path d="M7 9 15 -14 23 0 20 13Z"/></g>';break;
- default:v=dot(11)+'<path d="M-21 0-15 0M21 0 15 0M0 -21V-15M0 21V15" stroke="'+light+'" stroke-width="3"/>';break;
- }return '<g class="moveMark" transform="'+scale+'">'+v+'</g>'
-}
-function effectAt(style,x,y){
- const c=style.color,k=style.key;let out='';
- if(k==='quake'||k==='mud')out='<ellipse rx="39" ry="23" stroke="'+c+'" stroke-width="5" fill="none"/><path d="M-37 12 -19 6 -23 -6 -8 -2 0 -19 8 -6 23 -7 16 6 38 14 M-18 25 -9 12 0 14 9 1 17 20" fill="none" stroke="'+c+'" stroke-width="5"/><path d="M-25 -19 -20 -27 -14 -18ZM24 15 30 1 36 14Z" fill="'+c+'"/>';
- else if(k==='iceFang')out='<path d="M-27 19 -23 -17 -11 -27 -2 15ZM8 22 17 -28 30 -9 34 19Z" fill="#86dffc" stroke="#dffaff" stroke-width="2" opacity=".9"/>';
- else if(k==='thunderWave'||k==='spark'||k==='electric')out='<g class="boltFlash"><path d="M-38 -19 -18 -6 -26 3 -8 5 -15 25 M6 -32 2 -14 19 -18 17 4 35 0 25 25" stroke="'+c+'" stroke-width="5" fill="none"/><circle r="31" stroke="'+c+'" stroke-width="4" fill="none" stroke-dasharray="6 6"/></g>';
- else if(k==='spore')out='<g fill="'+c+'" opacity=".9">'+[[-25,-15],[20,-18],[-18,19],[24,18],[0,-30],[3,28]].map(([a,b],i)=>'<circle cx="'+a+'" cy="'+b+'" r="'+(i%2?5:7)+'"/>').join('')+'<circle r="31" stroke="#d6fa9c" stroke-width="3" fill="none"/></g>';
- else if(k==='wish'||k==='healPulse'||k==='rest')out='<circle r="31" fill="'+c+'" opacity=".24"/><circle r="32" fill="none" stroke="'+c+'" stroke-width="4"/>'+moveGlyph(style,.86);
- else if(k==='doubleSlash'||k==='shadowSlash'||k==='suckerPunch'||k==='slash')out=moveGlyph(style,1.4);
- else out='<circle r="'+(style.special?30:20)+'" stroke="'+c+'" stroke-width="5" fill="none"/><path d="M-30 -16 -19 -11 M28 -17 17 -11 M-30 17 -19 11 M28 17 17 11" stroke="'+c+'" stroke-width="5"/>';
- return '<g transform="translate('+x+' '+y+')" class="moveMark"><g class="movePulse">'+out+'</g></g>'
-}
+const FX_ART={
+ aura:['aura-orb','aura-hit'],shuriken:['shuriken','water-hit'],water:['water-orb','water-hit'],
+ psychic:['psychic-orb','psychic-hit'],fairy:['fairy-orb','fairy-hit'],wish:['fairy-orb','wish'],
+ healPulse:[null,'heal'],electric:['electric-orb','electric-hit'],thunderWave:['electric-orb','thunder'],
+ spark:['electric-orb','electric-hit'],spore:[null,'spore'],mud:[null,'earth'],quake:[null,'quake'],
+ iceFang:[null,'ice'],slash:[null,'slash'],doubleSlash:[null,'double-slash'],
+ shadowSlash:[null,'shadow'],suckerPunch:[null,'shadow'],punch:[null,'punch'],rest:[null,'sleep']
+};
 function combatFX(cues,opts={}){
- let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,animate=(opts.animate??playing)&&!reduced,ms=opts.ms||delay;
- let defs='<defs>'+[['you','#ffcd63'],['them','#87ddff'],['heal','#8bffc0']].map(([k,c])=>'<marker id="arrow-'+(opts.id||'b')+'-'+k+'" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="'+c+'"/></marker>').join('')+'</defs>';
- let paths=cues.map(c=>{
- let x1=(c.x1+.5)*100,y1=(c.y1+.5)*100,x2=(c.x2+.5)*100,y2=(c.y2+.5)*100,style=E.moveStyle(c);let k=c.type==='heal'?'heal':c.side===0?'you':'them',team=k==='heal'?'#8bffc0':k==='you'?'#ffcd63':'#87ddff',dx=x2-x1,dy=y2-y1,dist=Math.hypot(dx,dy),spec=style.special?' special':'';
- let start='<g data-from="'+esc(c.from)+'" data-to="'+esc(c.to)+'" data-kind="'+c.type+'" data-move="'+style.key+'">';
- if(dist===0)return start+effectAt(style,x2,y2)+'</g>';
- let ux=dx/dist,uy=dy/dist,ax=x1+ux*23,ay=y1+uy*23,bx=x2-ux*28,by=y2-uy*28,cv=Math.min(24,dist*.15),cx=(ax+bx)/2-uy*cv,cy=(ay+by)/2+ux*cv,d='M'+ax+' '+ay+' Q'+cx+' '+cy+' '+bx+' '+by;
- let dur=Math.max(.10,Math.min(.66,ms*.00065)),proj=['aura','shuriken','water','psychic','healPulse','fairy','wish','electric','spark','thunderWave','spore'].includes(style.key);
- let glyph=proj?(animate?'<g>'+moveGlyph(style,style.special?1:.75)+'<animateMotion dur="'+dur+'s" path="'+d+'" fill="freeze"/></g>':'<g transform="translate('+cx+' '+cy+')">'+moveGlyph(style,style.special?1:.75)+'</g>'):'';
- let bolt=['electric','spark','thunderWave'].includes(style.key)?'<path class="boltFlash" d="M'+ax+' '+ay+' L'+(ax+dx*.22-uy*12)+' '+(ay+dy*.22+ux*12)+' L'+(ax+dx*.32+uy*12)+' '+(ay+dy*.32-ux*12)+' L'+(ax+dx*.53-uy*14)+' '+(ay+dy*.53+ux*14)+' L'+bx+' '+by+'" stroke="'+style.color+'" stroke-width="4" fill="none"/>':'';
- return start+'<path class="fxline'+spec+(c.type==='heal'?' heal':'')+'" d="'+d+'" stroke="'+team+'" marker-end="url(#arrow-'+(opts.id||'b')+'-'+k+')"/>'+bolt+effectAt(style,x2,y2)+glyph+'</g>'
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,animate=(opts.animate??playing)&&!reduced,ms=opts.ms||delay,id=opts.id||'b',used=new Set();
+ function sprite(key,size,time,wait=0,projectile=false){
+  const a=VFX[key];used.add(key);
+  const w=a.w,h=a.h,scale=size/Math.max(w,h),start=animate?0:a.still,
+   values=Array.from({length:a.frames},(_,i)=>-i*w+' 0').join(';'),
+   movement=animate?'<animateTransform attributeName="transform" type="translate" values="'+values+'" calcMode="discrete" begin="'+wait+'ms" dur="'+time+'ms" fill="freeze"'+(projectile?' repeatCount="indefinite"':'')+'/>':'';
+  return '<svg class="pixelSprite" x="'+(-w*scale/2)+'" y="'+(-h*scale/2)+'" width="'+w*scale+'" height="'+h*scale+'" viewBox="0 0 '+w+' '+h+'" overflow="hidden" style="overflow:hidden"><g clip-path="url(#clip-'+id+'-'+key+')"><g transform="translate('+(-start*w)+' 0)"><use href="#atlas-'+id+'-'+key+'"/>'+movement+'</g></g></svg>'
+ }
+ const paths=cues.map(c=>{
+  const x1=(c.x1+.5)*100,y1=(c.y1+.5)*100,x2=(c.x2+.5)*100,y2=(c.y2+.5)*100,style=E.moveStyle(c), art=FX_ART[style.key]||FX_ART.punch,
+   team=c.type==='heal'?'#a9ffc4':c.side===0?'#ffdf9b':'#c8f3ff',dx=x2-x1,dy=y2-y1,dist=Math.hypot(dx,dy),
+   dur=Math.max(100,Math.min(600,ms*.43)),wait=dist&&art[0]?dur:0,impactTime=Math.max(140,ms-wait),
+   size=style.key==='quake'?165:style.key==='iceFang'?142:style.special?142:116,
+   trace=dist?'M'+(x1+dx*.15)+' '+(y1+dy*.15)+' L'+(x2-dx*.13)+' '+(y2-dy*.13):'',
+   move=dist?'M'+(x1+dx*.12)+' '+(y1+dy*.12)+' L'+(x2-dx*.06)+' '+(y2-dy*.06):'',
+   start='<g data-from="'+esc(c.from)+'" data-to="'+esc(c.to)+'" data-kind="'+c.type+'" data-move="'+style.key+'">';
+  const line=dist?'<path class="pixelTrace'+(c.type==='heal'?' healing':'')+'" d="'+trace+'" stroke="'+team+'"/>':'';
+  const impact='<g transform="translate('+x2+' '+(y2+4)+')" class="pixelImpact" style="--impact-wait:'+wait+'ms;--impact-time:'+impactTime+'ms">'+sprite(art[1],size,impactTime,wait)+'</g>';
+  let projectile='';
+  if(dist&&art[0]){
+    const p=sprite(art[0],style.special?100:85,Math.max(170,dur*.75),0,true);
+    projectile=animate?'<g class="pixelMissile" style="--flight:'+dur+'ms">'+p+'<animateMotion dur="'+dur+'ms" path="'+move+'" fill="freeze"/></g>':'<g transform="translate('+((x1+x2)/2)+' '+((y1+y2)/2)+')">'+p+'</g>';
+  }
+  return start+line+projectile+impact+'</g>'
  }).join('');
- let cls=(opts.demo?'demoSvg':'battleFx')+(animate?' playingFx':'');return '<svg class="'+cls+'" viewBox="'+(opts.demo?'0 0 500 100':'0 0 500 600')+'" preserveAspectRatio="none" aria-hidden="true" style="--fx:'+ms+'ms">'+defs+paths+'</svg>'
+ const defs='<defs>'+[...used].map(key=>{const a=VFX[key];return '<clipPath id="clip-'+id+'-'+key+'"><rect width="'+a.w+'" height="'+a.h+'"/></clipPath><image id="atlas-'+id+'-'+key+'" href="'+a.png+'" width="'+a.w*a.frames+'" height="'+a.h+'" image-rendering="pixelated"/>'}).join('')+'</defs>';
+ return '<svg class="'+(opts.demo?'demoSvg':'battleFx')+(animate?' playingFx':'')+'" viewBox="'+(opts.demo?'0 0 500 100':'0 0 500 600')+'" preserveAspectRatio="none" aria-hidden="true" style="--fx:'+ms+'ms">'+defs+paths+'</svg>'
 }
 function abilityPreview(n,animate=true){
  let healing=['Gardevoir','Sylveon','Snorlax'].includes(n),self=n==='Snorlax',c={name:n,target:self?n:healing?'Lucario':'Swampert',side:0,from:'demo-'+n,to:'target-'+n,type:healing?'heal':'hit',labels:[E.units[n].power],x1:.25,y1:0,x2:self ? .25 : 3.8,y2:0};
