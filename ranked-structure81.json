@@ -1,0 +1,98 @@
+{
+  "out": [
+    {
+      "cups": 0,
+      "arena": "Pradera",
+      "style": [
+        1000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rating": 950.267,
+      "mean": 0
+    },
+    {
+      "cups": 100,
+      "arena": "Cantera",
+      "style": [
+        251,
+        749,
+        0,
+        0,
+        0
+      ],
+      "rating": 1054.267,
+      "mean": 0.749
+    },
+    {
+      "cups": 250,
+      "arena": "Volcán",
+      "style": [
+        0,
+        731,
+        269,
+        0,
+        0
+      ],
+      "rating": 1210.267,
+      "mean": 1.269
+    },
+    {
+      "cups": 450,
+      "arena": "Cala",
+      "style": [
+        0,
+        123,
+        857,
+        20,
+        0
+      ],
+      "rating": 1418.267,
+      "mean": 1.897
+    },
+    {
+      "cups": 700,
+      "arena": "Noche",
+      "style": [
+        0,
+        0,
+        241,
+        759,
+        0
+      ],
+      "rating": 1678.267,
+      "mean": 2.759
+    },
+    {
+      "cups": 1000,
+      "arena": "Maestros",
+      "style": [
+        0,
+        0,
+        0,
+        208,
+        792
+      ],
+      "rating": 1990.267,
+      "mean": 3.792
+    },
+    {
+      "cups": 1600,
+      "arena": "Maestros",
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        1000
+      ],
+      "rating": 2220,
+      "mean": 4
+    }
+  ],
+  "regression": 900,
+  "idempotent": true,
+  "legacyProfile": true
+}

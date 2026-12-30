@@ -218,11 +218,11 @@ function proposedOpponents(op,seed){
   samples.push(v);
  }return samples;
 }
-function hardAI(p,op,seed){
+function hardAI(p,op,seed,search=3){
  const scenarios=proposedOpponents(op,seed),r=rng(seed^0x6a764f2d);
  const metric=q=>{const values=scenarios.map((v,i)=>{let out=battle([v,q],(seed+Math.imul(i+1,99173))>>>0,false);return out.ratio[1]-out.ratio[0]+(out.win===1?.4:out.win===0?-.4:0)});return .8*values.reduce((a,b)=>a+b,0)/values.length+.2*Math.min(...values)};
  let best=null,high=-Infinity;
- for(let i=0;i<3;i++){
+ for(let i=0;i<search;i++){
   let candidate=clone(p);cpuBuy(candidate,(seed+Math.imul(i+1,17389))>>>0,i<4?2:4,2,i%3);arrangeTeam(candidate);
   if(i>=3&&candidate.team.length){const u=candidate.team[Math.floor(r()*candidate.team.length)];move(candidate,u.name,Math.floor(r()*5),u.y)}
   const score=metric(candidate);if(score>high){high=score;best=candidate}
@@ -390,7 +390,62 @@ function cupDifficulty(c,i=c.stage){if(c.rules!==8)return c.level===0?(i===4?1:0
 }
 function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=cupRivals(c)[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=cupDifficulty(c);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0,...(c.rules===8?{level:c.level,rules:8}:{})};g.arena=r.theme;g.rival=r.name;return g}
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
+// Local ladder: cups unlock harder arenas; Elo measures results against
+// simulated opponents. No online matchmaking claims or hidden rubberbanding.
+const rankArenas=[
+ {min:0,name:'Pradera',theme:'meadow'},{min:100,name:'Cantera',theme:'stone'},
+ {min:250,name:'Volcán',theme:'ember'},{min:450,name:'Cala',theme:'reef'},
+ {min:700,name:'Noche',theme:'night'},{min:1000,name:'Maestros',theme:'night'}
+];
+const rankStyles=['Aprendiz','Táctico','Experto','Élite','Maestro'];
+const rankNames=['Mina','Roco','Ámbar','Nerea','Kai','Dalia','Lino','Noa','Aren','Iris','Teo','Vera'];
+const clipRank=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rankedProfile(p){
+ if(!p.ranked||!Number.isSafeInteger(p.ranked.matches)||p.ranked.matches<0||!Number.isFinite(p.ranked.rating)||!Number.isFinite(p.ranked.trophies)||!Array.isArray(p.ranked.history))p.ranked={rating:1000,trophies:0,bestTrophies:0,matches:0,wins:0,losses:0,draws:0,history:[]};
+ return p.ranked
+}
+function rankArena(t){let i=0;for(let j=0;j<rankArenas.length;j++)if(t>=rankArenas[j].min)i=j;return {index:i,...rankArenas[i],next:rankArenas[i+1]?.min??null}}
+function rankExpected(r,o){return 1/(1+10**((o-r)/400))}
+function rankedOpponent(p,seed){
+ const q=rankedProfile(p),r=rng((seed^0xabe12b37)>>>0),rating=clipRank(Math.round(950+1.04*q.trophies+.52*(q.rating-1000)+(r()-.5)*140),650,2220);
+ const bounds=[850,1120,1450,1750,2050];let style=0;
+ for(let i=0;i<bounds.length-1;i++){
+  if(rating>=bounds[i+1]){style=i+1;continue}
+  if(rating>=bounds[i]&&r()<(rating-bounds[i])/(bounds[i+1]-bounds[i]))style=i+1;break
+ }
+ if(q.trophies<50)style=0;
+ const hero=heroes[Math.floor(r()*heroes.length)],keys=Object.keys(decks),deck=keys[Math.floor(r()*keys.length)],name=rankNames[Math.floor(r()*rankNames.length)];
+ return {rating,style,hero,deck,name}
+}
+function newRanked(p,seed,hero,deck){
+ if(!heroes.includes(hero)||!validDeck(deck)||!Number.isFinite(seed))return null;
+ const q=rankedProfile(p),r=rankedOpponent(p,seed),a=rankArena(q.trophies),g=fresh(hero,r.hero,seed>>>0,deck,decks[r.deck]);
+ g.mode='ai';g.matchType='classic';g.difficulty=Math.min(2,r.style);g.rival=r.name;g.arena=a.theme;
+ g.ranked={seq:q.matches+1,rating:q.rating,trophies:q.trophies,opponent:r,arena:a.name};return g
+}
+function rankedAI(p,op,style,seed){
+ if(style<=2)return ai(p,op,style,seed);
+ return hardAI(p,op,seed,style===3?7:12)
+}
+function rankedDelta(r,t,op,winner){
+ const expected=rankExpected(r,op),actual=winner===0?1:winner===1?0:.5;
+ const k=32;const rating=clipRank(r+Math.round(k*(actual-expected)),400,2600);
+ // Trophy gain/loss is symmetric in advanced arenas, gentler at entry.
+ let change=winner===0?Math.round((t<250?26:24)*(1-expected)+8):winner===1?-Math.round((t<250?14:24)*expected+8):0;
+ const trophies=clipRank(t+change,0,5000);
+ return {rating,trophies,eloDelta:rating-r,trophyDelta:trophies-t,expected}
+}
+function recordRanked(p,g){
+ if(!p||!g?.ranked||g.winner===null||![-1,0,1].includes(g.winner))return false;
+ const q=rankedProfile(p),a=g.ranked;
+ if(a.seq!==q.matches+1||a.rating!==q.rating||a.trophies!==q.trophies||!Number.isFinite(a.opponent?.rating)||a.opponent.rating<650||a.opponent.rating>2220)return false;
+ const d=rankedDelta(q.rating,q.trophies,a.opponent.rating,g.winner);
+ Object.assign(q,{rating:d.rating,trophies:d.trophies,bestTrophies:Math.max(q.bestTrophies||0,d.trophies),matches:q.matches+1});
+ if(g.winner===0)q.wins++;else if(g.winner===1)q.losses++;else q.draws++;
+ q.history.unshift({seq:a.seq,rival:a.opponent.name,hero:a.opponent.hero,opponentRating:a.opponent.rating,style:a.opponent.style,eloDelta:d.eloDelta,trophyDelta:d.trophyDelta,score:[...g.score],winner:g.winner,rating:q.rating,trophies:q.trophies});
+ q.history=q.history.slice(0,20);return true
+}
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
-function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
+return {rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
