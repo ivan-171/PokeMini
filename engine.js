@@ -139,6 +139,40 @@ function playbackPlan(cues,clear=true,delay=760){
  const ms=groups.length===1?delay:Math.max(delay===1400?620:400,Math.round(delay/groups.length));
  return groups.map(indices=>({indices,ms}));
 }
+// The same simultaneous turn can be presented as one real-time impact or
+// smaller groups. If HP could reach zero, all actions involving that unit
+// must share a group; otherwise a sequential replay would show a false KO
+// (or a dead actor still launching an attack).
+function presentationPlan(scene,clear=true,delay=600){
+ const plan=playbackPlan(scene.cues,clear,delay);
+ if(plan.length<2)return plan;
+ const parent=plan.map((_,i)=>i);
+ const root=i=>{while(parent[i]!==i)i=parent[i];return i};
+ const join=(a,b)=>{a=root(a);b=root(b);if(a!==b)parent[Math.max(a,b)]=Math.min(a,b)};
+ for(const u of scene.before){
+  if(u.hp<=0)continue;
+  const damage=scene.cues.reduce((n,c)=>n+(c.to===u.uid&&c.type==='hit'?c.n:0),0);
+  if(damage<u.hp)continue;
+  const groups=plan.map((x,j)=>x.indices.some(i=>scene.cues[i].from===u.uid||scene.cues[i].to===u.uid)?j:-1).filter(j=>j>=0);
+  for(let j=1;j<groups.length;j++)join(groups[0],groups[j]);
+ }
+ const batches=new Map();
+ plan.forEach((g,i)=>{const k=root(i);if(!batches.has(k))batches.set(k,[]);batches.get(k).push(...g.indices)});
+ const ms=batches.size===1?delay:Math.max(delay>=1200?620:400,Math.round(delay/batches.size));
+ return [...batches.values()].map(indices=>({indices:indices.sort((a,b)=>a-b),ms}));
+}
+function projectedVitals(scene,indices){
+ const changes=new Map();
+ for(const i of indices){const c=scene.cues[i];if(c)changes.set(c.to,(changes.get(c.to)||0)+(c.type==='heal'?c.n:-c.n))}
+ return scene.before.map(u=>({...u,hp:Math.max(0,Math.min(u.max,u.hp+(changes.get(u.uid)||0)))}));
+}
+// UI replay cursor: a settled turn never plays again on Continue.
+function resumeReplayCursor(frame,slice,count,last){
+ if(slice<0||slice>=count){
+  return frame<last?{frame:frame+1,slice:0,playing:true}:{frame,slice:-1,playing:false};
+ }
+ return {frame,slice,playing:true};
+}
 function ai(p,op,level,seed){let rnd=rng(seed);let attempts=0;while(attempts++<8){let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length){if(level>0&&p.energy>=3&&reroll(p))continue;break}
 let score=n=>{let u=units[n],already=p.team.find(x=>x.name===n),ranged=p.team.filter(x=>units[x.name].range>1).length,tanks=p.team.filter(x=>units[x.name].hp>=28).length;return (u.hp*.17+u.atk*2+(u.range>1?2:0))/u.cost+(already?0.25:1)+(u.range>1&&ranged===0?2:0)+(u.hp>=28&&!tanks?1.8:0)+(level===2&&n==='Ampharos'?1:0)+rnd()*(level===0?9:level===1?2:.4)};
 let choices=opts.map(n=>[n,score(n)]).sort((a,b)=>b[1]-a[1]);buy(p,choices[0][0])}
@@ -159,5 +193,5 @@ function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
-return {battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
