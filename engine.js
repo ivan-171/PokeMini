@@ -263,7 +263,19 @@ const academyLessons=[
  {title:'Alcance frente a curación',goal:'El rival cura mucho. Elige tu refuerzo de 3 cristales.',seed:90473,
   enemy:[lessonUnit('Gardevoir',2,0),lessonUnit('Sylveon',1,1)],
   choices:[{label:'Greninja · distancia',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Greninja',1,2)]},{label:'Absol · primer golpe',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Absol',1,0)]}],
-  correct:0,tip:'Contra esta pareja, el daño repetido y el alcance de Greninja superan la curación. Absol destaca al abrir el combate, pero aquí necesita llegar al rival.'}
+  correct:0,tip:'Contra esta pareja, el daño repetido y el alcance de Greninja superan la curación. Absol destaca al abrir el combate, pero aquí necesita llegar al rival.'},
+ {title:'Gana el primer choque',goal:'Colmillo Hielo causa 7 extra y retrasa al objetivo en el primer golpe. ¿Quién va delante?',seed:21219,
+  enemy:[lessonUnit('Lucario',2,0),lessonUnit('Absol',1,0),lessonUnit('Magneton',3,2)],
+  choices:[{label:'Gardevoir delante',team:[lessonUnit('Gardevoir',2,0),lessonUnit('Mamoswine',2,2),lessonUnit('Greninja',3,2)]},{label:'Mamoswine delante',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Mamoswine',2,0),lessonUnit('Greninja',3,2)]}],
+  correct:1,tip:'Aquí Mamoswine usa Colmillo Hielo en el primer pulso, en vez del tercero. Gardevoir queda detrás, lejos del Golpe Bajo de Absol.'},
+ {title:'Evita el daño de área',goal:'Swampert golpea a todos sus rivales adyacentes con Terremoto. ¿Cómo despliegas?',seed:97750,
+  enemy:[lessonUnit('Swampert',2,0),lessonUnit('Breloom',1,0),lessonUnit('Ampharos',3,2)],
+  choices:[{label:'Equipo separado',team:[lessonUnit('Lucario',2,1),lessonUnit('Scyther',0,0),lessonUnit('Ampharos',4,2)]},{label:'Equipo junto',team:[lessonUnit('Lucario',2,1),lessonUnit('Scyther',2,0),lessonUnit('Ampharos',3,0)]}],
+  correct:0,tip:'En este combate, Terremoto alcanza a un aliado separado frente a dos juntos. El resto sigue atacando.'},
+ {title:'Controla el ritmo',goal:'Mismo coste: 3 cristales. ¿Qué refuerzo ayuda contra Swampert?',seed:174281,
+  enemy:[lessonUnit('Swampert',2,0),lessonUnit('Absol',3,0),lessonUnit('Magneton',1,2)],
+  choices:[{label:'Arcanine · daño',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Umbreon',1,0),lessonUnit('Arcanine',3,1)]},{label:'Ampharos · control',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Umbreon',1,0),lessonUnit('Ampharos',3,1)]}],
+  correct:1,tip:'Aquí Onda Trueno retrasa a Swampert y da tiempo a Gardevoir para curar. Arcanine hace daño extra, pero no retrasa ataques.'}
 ];
 function academyBattle(index,choice){
  const l=academyLessons[index];if(!l||!l.choices[choice])return null;

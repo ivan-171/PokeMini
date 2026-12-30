@@ -6,3 +6,5 @@ El ciclo de PokéMini hasta 10.0 queda terminado tras 20 suites y auditoría de 
 11.0: visual tactical range and previously revealed rival formation. Continue requested iterations without Work/Codex. Future objective: clearer role synergies and meaningful decision feedback; no changes to Elo persistence or battle outcomes without regression evidence.
 
 11.1: round resolution, first KO, top nominal damage and deck coverage. Future iteration: improve teaching through concrete short tactical challenges and visual comparison rather than more menus; preserve competitive saves and engine, test before release.
+
+11.2: six tactical Academy lessons and actual same-seed comparison. Next: improve match readability and short replay review of decisive moments, not change balance or persistence without objective evidence. Audit 8.2/9.0 match state, storage safety, all previous suites and browser entry point before release.

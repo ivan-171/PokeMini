@@ -16,4 +16,4 @@ assert(E.recordMatch(p,quick));assert(!E.recordMatch(p,quick));assert.equal(p.qu
 quick=E.fresh('Lucario','Swampert',18);quick.matchType='quick';for(let i=0;i<3;i++){E.settle(quick,{win:-1});if(i<2){assert.equal(quick.winner,null);assert(E.nextRound(quick))}}assert.equal(quick.winner,-1);
 let classic=E.fresh('Lucario','Swampert',19);E.settle(classic,{win:0});assert.equal(classic.winner,null);E.nextRound(classic);E.settle(classic,{win:0});assert.equal(classic.winner,null);E.nextRound(classic);E.settle(classic,{win:0});assert.equal(classic.winner,0);assert(E.recordMatch(p,classic));assert.equal(p.wins,1);
 let c=E.newCup(42,'Lucario',E.decks.balanced,0),g=E.cupGame(c);E.settle(g,{win:0});assert.equal(g.winner,null);
-console.log('PASS 1,536 lesson simulations, quick/classic/scoring/profile/Cup isolation',JSON.stringify(results));
+console.log('PASS '+(E.academyLessons.length*512)+' lesson simulations, quick/classic/scoring/profile/Cup isolation',JSON.stringify(results));
