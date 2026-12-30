@@ -92,6 +92,28 @@ function combatCues(frame){
  return [...grouped.values()];
 }
 // Playback only: group simultaneous targets of a single move, without changing battle frames.
+// Read-only post-round analytics. All attack/healing values are the nominal engine events.
+function battleReport(out){
+ const frames=out?.frames;if(!Array.isArray(frames)||!frames.length)return null;
+ const first=frames[0],last=frames.at(-1),stats=new Map();
+ for(const u of first.units||[])stats.set(u.uid,{uid:u.uid,name:u.name,side:u.side,star:u.star||0,max:u.max,hp:u.hp,damage:0,received:0,heals:0,receivedHeal:0,actions:0,specials:0});
+ for(const f of frames){
+  const moves=new Set(),powers=new Set();
+  for(const e of combatCues(f)){
+   const a=stats.get(e.from),b=stats.get(e.to);if(!a||!b)continue;
+   if(e.type==='hit'){a.damage+=e.n;b.received+=e.n}
+   if(e.type==='heal'){a.heals+=e.n;b.receivedHeal+=e.n}
+   const key=e.from+'|'+moveStyle(e).key+'|'+e.type;
+   if(!moves.has(key)){a.actions++;moves.add(key)}
+   if(moveStyle(e).special&&!powers.has(key)){a.specials++;powers.add(key)}
+  }
+ }
+ for(const u of last.units||[]){const x=stats.get(u.uid);if(x)x.hp=u.hp}
+ return [0,1].map(side=>{
+  let members=[...stats.values()].filter(u=>u.side===side).sort((a,b)=>(units[a.name].cost>0)-(units[b.name].cost>0)||(b.damage+b.heals-a.damage-a.heals)||a.name.localeCompare(b.name));
+  return {members,damage:members.reduce((n,u)=>n+u.damage,0),heals:members.reduce((n,u)=>n+u.heals,0),survivors:members.filter(u=>u.hp>0).length};
+ });
+}
 function playbackPlan(cues,clear=true,delay=760){
  if(!clear||delay<=250||cues.length<2)return [{indices:cues.map((_,i)=>i),ms:delay}];
  const byMove=new Map();
@@ -123,5 +145,5 @@ function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
-return {playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

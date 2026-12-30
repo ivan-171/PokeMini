@@ -1,0 +1,503 @@
+{
+  "matches": 16200,
+  "pairedSeeds": 180,
+  "result": [
+    {
+      "a": "Lucario/balanced",
+      "b": "Lucario/balanced",
+      "aSide0": 0.503,
+      "aSide1": 0.503,
+      "score": 0.503,
+      "lo": 0.437,
+      "hi": 0.569,
+      "swings": 0
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Lucario/assault",
+      "aSide0": 0.328,
+      "aSide1": 0.528,
+      "score": 0.428,
+      "lo": 0.364,
+      "hi": 0.492,
+      "swings": 38
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Lucario/control",
+      "aSide0": 0.422,
+      "aSide1": 0.433,
+      "score": 0.428,
+      "lo": 0.356,
+      "hi": 0.5,
+      "swings": 2
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Gardevoir/balanced",
+      "aSide0": 0.45,
+      "aSide1": 0.456,
+      "score": 0.453,
+      "lo": 0.38,
+      "hi": 0.525,
+      "swings": 1
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Gardevoir/assault",
+      "aSide0": 0.317,
+      "aSide1": 0.328,
+      "score": 0.322,
+      "lo": 0.256,
+      "hi": 0.389,
+      "swings": 8
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Gardevoir/control",
+      "aSide0": 0.444,
+      "aSide1": 0.444,
+      "score": 0.444,
+      "lo": 0.372,
+      "hi": 0.517,
+      "swings": 2
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Swampert/balanced",
+      "aSide0": 0.361,
+      "aSide1": 0.361,
+      "score": 0.361,
+      "lo": 0.291,
+      "hi": 0.431,
+      "swings": 0
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Swampert/assault",
+      "aSide0": 0.422,
+      "aSide1": 0.539,
+      "score": 0.481,
+      "lo": 0.412,
+      "hi": 0.549,
+      "swings": 21
+    },
+    {
+      "a": "Lucario/balanced",
+      "b": "Swampert/control",
+      "aSide0": 0.517,
+      "aSide1": 0.528,
+      "score": 0.522,
+      "lo": 0.45,
+      "hi": 0.594,
+      "swings": 6
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Lucario/assault",
+      "aSide0": 0.517,
+      "aSide1": 0.456,
+      "score": 0.486,
+      "lo": 0.419,
+      "hi": 0.553,
+      "swings": 23
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Lucario/control",
+      "aSide0": 0.3,
+      "aSide1": 0.361,
+      "score": 0.331,
+      "lo": 0.265,
+      "hi": 0.396,
+      "swings": 17
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Gardevoir/balanced",
+      "aSide0": 0.361,
+      "aSide1": 0.5,
+      "score": 0.431,
+      "lo": 0.364,
+      "hi": 0.497,
+      "swings": 27
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Gardevoir/assault",
+      "aSide0": 0.55,
+      "aSide1": 0.678,
+      "score": 0.614,
+      "lo": 0.548,
+      "hi": 0.679,
+      "swings": 27
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Gardevoir/control",
+      "aSide0": 0.439,
+      "aSide1": 0.583,
+      "score": 0.511,
+      "lo": 0.443,
+      "hi": 0.579,
+      "swings": 26
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Swampert/balanced",
+      "aSide0": 0.361,
+      "aSide1": 0.522,
+      "score": 0.442,
+      "lo": 0.376,
+      "hi": 0.507,
+      "swings": 35
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Swampert/assault",
+      "aSide0": 0.278,
+      "aSide1": 0.278,
+      "score": 0.278,
+      "lo": 0.217,
+      "hi": 0.339,
+      "swings": 20
+    },
+    {
+      "a": "Lucario/assault",
+      "b": "Swampert/control",
+      "aSide0": 0.339,
+      "aSide1": 0.361,
+      "score": 0.35,
+      "lo": 0.285,
+      "hi": 0.415,
+      "swings": 20
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Lucario/control",
+      "aSide0": 0.497,
+      "aSide1": 0.525,
+      "score": 0.511,
+      "lo": 0.441,
+      "hi": 0.581,
+      "swings": 7
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Gardevoir/balanced",
+      "aSide0": 0.667,
+      "aSide1": 0.65,
+      "score": 0.658,
+      "lo": 0.59,
+      "hi": 0.727,
+      "swings": 5
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Gardevoir/assault",
+      "aSide0": 0.539,
+      "aSide1": 0.622,
+      "score": 0.581,
+      "lo": 0.515,
+      "hi": 0.647,
+      "swings": 29
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Gardevoir/control",
+      "aSide0": 0.717,
+      "aSide1": 0.711,
+      "score": 0.714,
+      "lo": 0.648,
+      "hi": 0.78,
+      "swings": 1
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Swampert/balanced",
+      "aSide0": 0.539,
+      "aSide1": 0.533,
+      "score": 0.536,
+      "lo": 0.464,
+      "hi": 0.608,
+      "swings": 5
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Swampert/assault",
+      "aSide0": 0.656,
+      "aSide1": 0.789,
+      "score": 0.722,
+      "lo": 0.664,
+      "hi": 0.781,
+      "swings": 30
+    },
+    {
+      "a": "Lucario/control",
+      "b": "Swampert/control",
+      "aSide0": 0.683,
+      "aSide1": 0.744,
+      "score": 0.714,
+      "lo": 0.651,
+      "hi": 0.777,
+      "swings": 15
+    },
+    {
+      "a": "Gardevoir/balanced",
+      "b": "Gardevoir/balanced",
+      "aSide0": 0.494,
+      "aSide1": 0.503,
+      "score": 0.499,
+      "lo": 0.432,
+      "hi": 0.565,
+      "swings": 16
+    },
+    {
+      "a": "Gardevoir/balanced",
+      "b": "Gardevoir/assault",
+      "aSide0": 0.672,
+      "aSide1": 0.789,
+      "score": 0.731,
+      "lo": 0.673,
+      "hi": 0.789,
+      "swings": 29
+    },
+    {
+      "a": "Gardevoir/balanced",
+      "b": "Gardevoir/control",
+      "aSide0": 0.389,
+      "aSide1": 0.394,
+      "score": 0.392,
+      "lo": 0.321,
+      "hi": 0.463,
+      "swings": 3
+    },
+    {
+      "a": "Gardevoir/balanced",
+      "b": "Swampert/balanced",
+      "aSide0": 0.556,
+      "aSide1": 0.556,
+      "score": 0.556,
+      "lo": 0.483,
+      "hi": 0.628,
+      "swings": 0
+    },
+    {
+      "a": "Gardevoir/balanced",
+      "b": "Swampert/assault",
+      "aSide0": 0.739,
+      "aSide1": 0.806,
+      "score": 0.772,
+      "lo": 0.714,
+      "hi": 0.831,
+      "swings": 12
+    },
+    {
+      "a": "Gardevoir/balanced",
+      "b": "Swampert/control",
+      "aSide0": 0.539,
+      "aSide1": 0.578,
+      "score": 0.558,
+      "lo": 0.487,
+      "hi": 0.629,
+      "swings": 9
+    },
+    {
+      "a": "Gardevoir/assault",
+      "b": "Gardevoir/assault",
+      "aSide0": 0.278,
+      "aSide1": 0.608,
+      "score": 0.443,
+      "lo": 0.384,
+      "hi": 0.502,
+      "swings": 63
+    },
+    {
+      "a": "Gardevoir/assault",
+      "b": "Gardevoir/control",
+      "aSide0": 0.239,
+      "aSide1": 0.306,
+      "score": 0.272,
+      "lo": 0.21,
+      "hi": 0.335,
+      "swings": 12
+    },
+    {
+      "a": "Gardevoir/assault",
+      "b": "Swampert/balanced",
+      "aSide0": 0.544,
+      "aSide1": 0.578,
+      "score": 0.561,
+      "lo": 0.491,
+      "hi": 0.631,
+      "swings": 12
+    },
+    {
+      "a": "Gardevoir/assault",
+      "b": "Swampert/assault",
+      "aSide0": 0.5,
+      "aSide1": 0.583,
+      "score": 0.542,
+      "lo": 0.474,
+      "hi": 0.609,
+      "swings": 27
+    },
+    {
+      "a": "Gardevoir/assault",
+      "b": "Swampert/control",
+      "aSide0": 0.278,
+      "aSide1": 0.311,
+      "score": 0.294,
+      "lo": 0.229,
+      "hi": 0.359,
+      "swings": 8
+    },
+    {
+      "a": "Gardevoir/control",
+      "b": "Gardevoir/control",
+      "aSide0": 0.481,
+      "aSide1": 0.556,
+      "score": 0.518,
+      "lo": 0.45,
+      "hi": 0.586,
+      "swings": 23
+    },
+    {
+      "a": "Gardevoir/control",
+      "b": "Swampert/balanced",
+      "aSide0": 0.494,
+      "aSide1": 0.506,
+      "score": 0.5,
+      "lo": 0.428,
+      "hi": 0.572,
+      "swings": 6
+    },
+    {
+      "a": "Gardevoir/control",
+      "b": "Swampert/assault",
+      "aSide0": 0.7,
+      "aSide1": 0.739,
+      "score": 0.719,
+      "lo": 0.656,
+      "hi": 0.783,
+      "swings": 9
+    },
+    {
+      "a": "Gardevoir/control",
+      "b": "Swampert/control",
+      "aSide0": 0.372,
+      "aSide1": 0.361,
+      "score": 0.367,
+      "lo": 0.296,
+      "hi": 0.437,
+      "swings": 2
+    },
+    {
+      "a": "Swampert/balanced",
+      "b": "Swampert/balanced",
+      "aSide0": 0.497,
+      "aSide1": 0.506,
+      "score": 0.501,
+      "lo": 0.433,
+      "hi": 0.57,
+      "swings": 6
+    },
+    {
+      "a": "Swampert/balanced",
+      "b": "Swampert/assault",
+      "aSide0": 0.539,
+      "aSide1": 0.75,
+      "score": 0.644,
+      "lo": 0.583,
+      "hi": 0.705,
+      "swings": 40
+    },
+    {
+      "a": "Swampert/balanced",
+      "b": "Swampert/control",
+      "aSide0": 0.489,
+      "aSide1": 0.494,
+      "score": 0.492,
+      "lo": 0.42,
+      "hi": 0.563,
+      "swings": 9
+    },
+    {
+      "a": "Swampert/assault",
+      "b": "Swampert/assault",
+      "aSide0": 0.475,
+      "aSide1": 0.492,
+      "score": 0.483,
+      "lo": 0.417,
+      "hi": 0.55,
+      "swings": 35
+    },
+    {
+      "a": "Swampert/assault",
+      "b": "Swampert/control",
+      "aSide0": 0.089,
+      "aSide1": 0.233,
+      "score": 0.161,
+      "lo": 0.115,
+      "hi": 0.207,
+      "swings": 26
+    },
+    {
+      "a": "Swampert/control",
+      "b": "Swampert/control",
+      "aSide0": 0.458,
+      "aSide1": 0.525,
+      "score": 0.492,
+      "lo": 0.422,
+      "hi": 0.561,
+      "swings": 17
+    }
+  ],
+  "aggregate": [
+    {
+      "tag": "Lucario/control",
+      "score": 0.6458333333333334,
+      "games": 2880
+    },
+    {
+      "tag": "Swampert/control",
+      "score": 0.5677083333333334,
+      "games": 2880
+    },
+    {
+      "tag": "Gardevoir/balanced",
+      "score": 0.5583333333333333,
+      "games": 2880
+    },
+    {
+      "tag": "Gardevoir/control",
+      "score": 0.5315972222222223,
+      "games": 2880
+    },
+    {
+      "tag": "Swampert/balanced",
+      "score": 0.5225694444444444,
+      "games": 2880
+    },
+    {
+      "tag": "Lucario/assault",
+      "score": 0.4409722222222222,
+      "games": 2880
+    },
+    {
+      "tag": "Lucario/balanced",
+      "score": 0.42986111111111114,
+      "games": 2880
+    },
+    {
+      "tag": "Gardevoir/assault",
+      "score": 0.42777777777777776,
+      "games": 2880
+    },
+    {
+      "tag": "Swampert/assault",
+      "score": 0.3753472222222222,
+      "games": 2880
+    }
+  ]
+}
