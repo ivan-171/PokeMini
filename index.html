@@ -441,6 +441,17 @@
 .dexFilters button{min-height:44px}
 .lastRank{display:block;width:100%;text-align:center;color:#3b526a;text-decoration:underline;text-underline-offset:3px}
 
+
+/* 11.9: net PS at contact; KO tags remain bright even when the sprite fades. */
+.battleboard .impactTag{position:absolute;top:-3px;left:50%;transform:translateX(-50%);z-index:12;pointer-events:none;display:inline-flex;align-items:center;gap:2px;border:1px solid #fff5dd;border-radius:2px;background:#312938;color:#fff6df;padding:1px 3px;white-space:nowrap;box-shadow:0 1px 2px #171821;line-height:1;font-variant-numeric:tabular-nums}
+.impactTag b{font-size:14px;font-weight:950}
+.battleboard .impactTag.loss{background:#8b363a}.battleboard .impactTag.gain{background:#236145}.battleboard .impactTag.zero{background:#55535e}
+.battleboard .impactTag.koTag{background:#772f39;color:#fff2c7;letter-spacing:.4px}
+.impactTag i{font-style:normal;background:#35527d;color:#f5ecd8;padding:1px 2px;border-radius:1px;font-size:11px}
+.battleboard .impactTag.controlTag{border-color:#d8d5fd}
+.logControl{font-style:normal;color:#284d85;font-weight:900}
+@media(max-width:350px){.impactTag b{font-size:12px}.battleboard .impactTag{padding:1px 2px;gap:1px}.impactTag i{font-size:10px;padding:0 1px}}
+
 </style>
 <body><main id="app"></main><script>(function(root,factory){const v=factory();if(typeof module==='object')module.exports=v;else root.Engine=v})(globalThis,()=>{
 const units={
@@ -1118,7 +1129,7 @@ function menu(){
  const sceneTheme=arenaVisualTheme(a.theme,a.name);
  const featured=deck1.filter(n=>n!==h1).slice(0,2);
  const modes='<div class="lobbyModes"><button class="lobbyMode leagueMode" data-act="league">'+lobbyIcon('league')+'<span><b>Liga</b><small>'+(lc?.state==='active'?'Jornada '+(lc.week+1)+'/9':'9 jornadas')+'</small></span><i>›</i></button><button class="lobbyMode cupMode" data-act="cup">'+trophyIcon()+'<span><b>Copa</b><small>'+(cup?.state==='active'?'Rival '+(cup.stage+1)+'/5':'5 rivales')+'</small></span><i>›</i></button></div>';
- app.innerHTML='<header class="lobbyTop"><div class="brand"><i class="pokeMark" aria-hidden="true"></i>POKÉ<span>MINI</span></div><button data-act="help" aria-label="Cómo jugar">?</button></header>'+storageNotice()+'<section class="lobby"><button class="lobbyRank" data-act="ranked" aria-label="Progreso de copas, '+q.trophies+' copas, Elo '+q.rating+'">'+trophyIcon()+'<span><strong>'+q.trophies+' <small>copas</small></strong><span>'+esc(a.name)+'</span></span><span class="rankMiniElo"><b>Elo '+q.rating+'</b><small>Progreso ›</small></span></button><section class="lobbyStage '+sceneTheme+'" aria-label="Tu capitán '+esc(h1)+'"><div class="stageName"><small>ARENA '+String(a.index+1).padStart(2,'0')+'</small><b>'+esc(a.name)+'</b></div>' +arenaArt(sceneTheme)+ '<span class="stageHalo"></span>'+img(featured[0]||'Scyther','stageFighter left')+img(featured[1]||'Greninja','stageFighter right')+img(h1,'stageFighter captain')+'<div class="stageBase"><b>'+esc(h1)+'</b><small>Tu capitán</small></div></section><section class="lobbyPlay"><div class="lobbyPlayHeading"><div><h1>'+label+'</h1><p>'+style+'</p></div><small>IA local</small></div>'+(active?'<button class="lobbyBattle" data-act="rankStart" data-n="own">'+lobbyIcon('play')+'<span><b>Continuar partida</b><small>Tu progreso está guardado</small></span><i>›</i></button>':'<div class="lobbyActions"><button class="lobbyBattle" data-act="rankStart" data-n="own" aria-label="Jugar partida rápida con mi mazo">'+lobbyIcon('play')+'<span><b>Mi mazo</b><small>Jugar</small></span></button><button class="lobbyRandom" data-act="rankStart" data-n="random" aria-label="Jugar partida rápida con mazo aleatorio">'+lobbyIcon('shuffle')+'<span><b>Aleatorio</b><small>Jugar</small></span></button></div>')+'</section><button class="lobbyDeck" data-act="deck" data-n="1" aria-label="Editar mi mazo y capitán"><div><b>Mi mazo</b><small>Editar ›</small></div><span class="lobbyMiniRow">'+deck1.map(n=>img(n)).join('')+'</span></button>'+modes+'<div class="lobbyUtility"><button data-act="daily">'+lobbyIcon('calendar')+'<span><b>Reto diario</b><small>'+(dc.best?'Hoy · '+dc.best+'/3 medallas':'Un reto por día')+'</small></span><i>›</i></button><button data-act="custom">'+lobbyIcon('swords')+'<span><b>Combate personalizado</b><small>'+(customActive?'Ronda '+g.round+' guardada':'Reglas y rival a elegir')+'</small></span><i>›</i></button></div><nav class="lobbyTools" aria-label="Más opciones"><button data-act="academy">'+lobbyIcon('book')+'<b>Academia</b><small>'+academyDone.length+'/'+E.academyLessons.length+'</small></button><button data-act="dex">'+lobbyIcon('cards')+'<b>Pokédex</b><small>16 Pokémon</small></button><button data-act="records">'+lobbyIcon('medal')+'<b>Palmarés</b><small>Historial</small></button></nav><p class="footnote">Proyecto fan no oficial · Versión 11.8</p></section>';window.scrollTo(0,0)
+ app.innerHTML='<header class="lobbyTop"><div class="brand"><i class="pokeMark" aria-hidden="true"></i>POKÉ<span>MINI</span></div><button data-act="help" aria-label="Cómo jugar">?</button></header>'+storageNotice()+'<section class="lobby"><button class="lobbyRank" data-act="ranked" aria-label="Progreso de copas, '+q.trophies+' copas, Elo '+q.rating+'">'+trophyIcon()+'<span><strong>'+q.trophies+' <small>copas</small></strong><span>'+esc(a.name)+'</span></span><span class="rankMiniElo"><b>Elo '+q.rating+'</b><small>Progreso ›</small></span></button><section class="lobbyStage '+sceneTheme+'" aria-label="Tu capitán '+esc(h1)+'"><div class="stageName"><small>ARENA '+String(a.index+1).padStart(2,'0')+'</small><b>'+esc(a.name)+'</b></div>' +arenaArt(sceneTheme)+ '<span class="stageHalo"></span>'+img(featured[0]||'Scyther','stageFighter left')+img(featured[1]||'Greninja','stageFighter right')+img(h1,'stageFighter captain')+'<div class="stageBase"><b>'+esc(h1)+'</b><small>Tu capitán</small></div></section><section class="lobbyPlay"><div class="lobbyPlayHeading"><div><h1>'+label+'</h1><p>'+style+'</p></div><small>IA local</small></div>'+(active?'<button class="lobbyBattle" data-act="rankStart" data-n="own">'+lobbyIcon('play')+'<span><b>Continuar partida</b><small>Tu progreso está guardado</small></span><i>›</i></button>':'<div class="lobbyActions"><button class="lobbyBattle" data-act="rankStart" data-n="own" aria-label="Jugar partida rápida con mi mazo">'+lobbyIcon('play')+'<span><b>Mi mazo</b><small>Jugar</small></span></button><button class="lobbyRandom" data-act="rankStart" data-n="random" aria-label="Jugar partida rápida con mazo aleatorio">'+lobbyIcon('shuffle')+'<span><b>Aleatorio</b><small>Jugar</small></span></button></div>')+'</section><button class="lobbyDeck" data-act="deck" data-n="1" aria-label="Editar mi mazo y capitán"><div><b>Mi mazo</b><small>Editar ›</small></div><span class="lobbyMiniRow">'+deck1.map(n=>img(n)).join('')+'</span></button>'+modes+'<div class="lobbyUtility"><button data-act="daily">'+lobbyIcon('calendar')+'<span><b>Reto diario</b><small>'+(dc.best?'Hoy · '+dc.best+'/3 medallas':'Un reto por día')+'</small></span><i>›</i></button><button data-act="custom">'+lobbyIcon('swords')+'<span><b>Combate personalizado</b><small>'+(customActive?'Ronda '+g.round+' guardada':'Reglas y rival a elegir')+'</small></span><i>›</i></button></div><nav class="lobbyTools" aria-label="Más opciones"><button data-act="academy">'+lobbyIcon('book')+'<b>Academia</b><small>'+academyDone.length+'/'+E.academyLessons.length+'</small></button><button data-act="dex">'+lobbyIcon('cards')+'<b>Pokédex</b><small>16 Pokémon</small></button><button data-act="records">'+lobbyIcon('medal')+'<b>Palmarés</b><small>Historial</small></button></nav><p class="footnote">Proyecto fan no oficial · Versión 11.9</p></section>';window.scrollTo(0,0)
 }
 function customPage(scroll=true){
  syncOutcome();screen='custom';stopTimers();playing=false;
@@ -1169,7 +1180,45 @@ function deckCoverageHTML(hero,deck){
 }
 function deckPage(who){screen='deck';deckWho=who||deckWho;app.innerHTML=headBar()+'<section class="deckbanner"><h2>'+(deckWho===1?'Mi mazo':'Mazo del jugador 2')+'</h2><p>Elige capitán y cinco minis · '+deckDraft.length+'/5.</p></section><section class="deckCaptain"><b>Capitán</b><div class="choices">'+heroChoices('deckHero',deckHeroDraft)+'</div></section><div class="deckslots">'+Array.from({length:5},(_,i)=>'<button class="deckslot" data-act="deckremove" data-n="'+(deckDraft[i]||'')+'" '+(!deckDraft[i]?'disabled':'')+'>'+(deckDraft[i]?img(deckDraft[i])+'<small>'+deckDraft[i]+'</small>':'+')+'</button>').join('')+'</div>'+deckCoverageHTML(deckHeroDraft,deckDraft)+'<div class="deckpreset">'+[['balanced','Equilibrado'],['assault','Asalto'],['control','Control'],['elemental','Elemental']].map(([k,t])=>'<button data-act="preset" data-n="'+k+'">'+t+'</button>').join('')+'</div><div class="deckpool">'+E.minis.map(n=>'<button data-act="deckpick" data-n="'+n+'" class="'+(deckDraft.includes(n)?'selected':'')+'" '+(!deckDraft.includes(n)&&deckDraft.length===5?'disabled':'')+'><i>✦ '+E.units[n].cost+'</i>'+img(n)+n+'<small>'+E.units[n].role+'</small></button>').join('')+'</div><p class="decknote">Toca para añadir o retirar minis. Este mazo queda guardado para tus próximas partidas.</p><div class="dock"><button class="action" data-act="decksaved" '+(!E.validDeck(deckDraft)?'disabled':'')+'>GUARDAR MAZO</button><button class="flat" data-act="deckBack">Cancelar</button></div>'}
 function score(){let sc=[...g.score];if(screen==="battle"&&(frame<g.last.frames.length-1||playing||(autoSlice>=0&&autoSlice<plan(E.battleScene(g.last.frames,frame).cues).length))&&g.last.win>=0)sc[g.last.win]--;return '<div class="scoreline"><div><b>'+ (g.mode==='local'?'Jugador 1':'Tú')+'</b><div class="dots">'+Array.from({length:E.matchLimits(g).wins},(_,i)=>i).map(i=>'<i class="'+(sc[0]>i?'win0':'')+'"></i>').join('')+'</div></div><div class="round">'+g.round+'<small>'+(g.league?'LIGA':g.ranked?(g.ranked.format==='bo3'?'RÁPIDA':'COPAS'):g.daily?'RETO':!g.cup&&g.matchType==='budget'?'PRESUPUESTO':!g.cup&&g.matchType==='quick'?'RÁPIDA':'RONDA')+'</small></div><div><b>'+ (g.mode==='local'?'Jugador 2':g.rival||'Rival')+'</b><div class="dots">'+Array.from({length:E.matchLimits(g).wins},(_,i)=>i).map(i=>'<i class="'+(sc[1]>i?'win1':'')+'"></i>').join('')+'</div></div></div>'}
-function board(units,prep,events=[],cues=[],visualEvents=events,spotlight=false,sceneMs=delay){
+
+// Presentation-only feedback: nominal events are not the same as the actual PS change.
+// Control is marked only for a recorded special that applies a cooldown penalty.
+function controlCue(c){return c?.type==='hit'&&['thunderWave','spore','iceFang','iceBeam'].includes(E.moveStyle(c).key)}
+function impactFeedback(scene,previous,through){
+ const from=new Map(E.projectedVitals(scene,previous).map(u=>[u.uid,u]));
+ const to=new Map(E.projectedVitals(scene,through).map(u=>[u.uid,u]));
+ const prev=new Set(previous),stats=new Map();
+ for(const i of through){if(prev.has(i))continue;const c=scene.cues[i];if(!c)continue;
+  let item=stats.get(c.to)||{damage:0,heal:0,control:false,hits:0,heals:0};
+  if(c.type==='hit'){item.damage+=c.n;item.hits++;item.control||=controlCue(c)}
+  else if(c.type==='heal'){item.heal+=c.n;item.heals++}
+  stats.set(c.to,item)
+ }
+ for(const [id,x] of stats){const a=from.get(id),b=to.get(id);if(!a||!b||a.hp<=0){stats.delete(id);continue}
+  x.before=a.hp;x.after=b.hp;x.net=b.hp-a.hp;x.ko=a.hp>0&&b.hp===0;x.control=x.control&&b.hp>0
+ }
+ return stats
+}
+function feedbackText(x){if(!x)return '';return (x.net>0?'Gana '+x.net:x.net<0?'Pierde '+(-x.net):'Sin cambio de')+' PS'+(x.ko?' · KO':'')+(x.control?' · Retraso':'')}
+function feedbackBadge(x){
+ if(!x)return '';
+ const delta=x.net>0?'+'+x.net:x.net<0?'−'+(-x.net):'0';
+ const cls=x.ko?'koTag':x.net>0?'gain':x.net<0?'loss':'zero';
+ const lab=x.ko?'KO':delta;
+ return '<span class="impactTag '+cls+(x.control?' controlTag':'')+'" data-net="'+x.net+'" data-hp="'+x.after+'" aria-hidden="true"><b>'+lab+'</b>'+(x.control?'<i>◷</i>':'')+'</span>'
+}
+function feedbackCounts(cues){
+ const hits=cues.filter(c=>c.type==='hit').length,heals=cues.filter(c=>c.type==='heal').length,control=cues.filter(controlCue).length;
+ return [hits?hits+' golpe'+(hits===1?'':'s'):'',heals?heals+' cura'+(heals===1?'':'s'):'',control?control+' control':''].filter(Boolean).join(' · ')
+}
+function feedbackFrame(scene,prefix,part,isStage,isReview,afterContact,playing){
+ if(isReview)return new Map();
+ if(isStage&&afterContact)return impactFeedback(scene,prefix.slice(0,Math.max(0,prefix.length-part.indices.length)),prefix);
+ if(isStage||playing)return new Map();
+ return impactFeedback(scene,[],scene.cues.map((_,i)=>i))
+}
+
+function board(units,prep,events=[],cues=[],visualEvents=events,spotlight=false,sceneMs=delay,feedback=new Map()){
  let visible=units.filter(u=>u.hp===undefined||u.hp>0);
  let knocked=prep?[]:units.filter(u=>u.hp===0&&events.some(e=>e.from===u.uid||e.to===u.uid));
  let map=new Map([...knocked,...visible].map(u=>[u.x+','+u.y,u]));
@@ -1180,9 +1229,10 @@ function board(units,prep,events=[],cues=[],visualEvents=events,spotlight=false,
  if(chosen&&u&&u!==chosen&&y>=3)cls+=' swapTarget';
  if(chosen&&Math.abs(chosen.x-x)+Math.abs(chosen.y-y)<=E.units[chosen.name].range&&u!==chosen)cls+=' inReach';
  let hits=u?visualEvents.filter(e=>e.to===u.uid):[],hit=hits.some(e=>e.type==='hit'),heal=hits.some(e=>e.type==='heal'),attacker=u&&visualEvents.some(e=>e.from===u.uid),damage=hits.filter(e=>e.type==='hit').reduce((n,e)=>n+e.n,0),healed=hits.filter(e=>e.type==='heal').reduce((n,e)=>n+e.n,0);
+ let impact=u&&!prep?feedback.get(u.uid):null;
  let incoming=u?cues.filter(c=>c.to===u.uid):[],impactWait=incoming.length?contactAt(sceneMs):0;
  if(spotlight&&u&&(hits.length||attacker))cls+=' currentCell';
- s+='<button class="'+cls+'" '+(prep&&y>=3?'data-act="cell" data-x="'+x+'" data-y="'+(y-3)+'"':'disabled data-bx="'+x+'" data-by="'+y+'"')+' aria-label="'+(u?u.name+(u.hp===undefined?'':' '+u.hp+' de '+u.max+' PS'):'Casilla '+(x+1)+','+(y+1))+'">'+(u?'<div data-uid="'+(u.uid||u.name)+'" class="mon '+(!friendly?'foe ':'')+(hit?'hit ':'')+(heal?'heal ':'')+(attacker?'attacker ':'')+(spotlight?(hits.length||attacker?'current ':'quiet '):'')+(u.hp===0?'ko':'')+'" style="--impact-delay:'+impactWait+'ms">'+img(u.name)+(u.star?'<span class="star">'+'★'.repeat(u.star)+'</span>':E.units[u.name].cost===0?'<span class="star">♛</span>':'')+(u.hp!==undefined?'<span class="sideMark"></span><span class="hpval">'+u.hp+'/'+u.max+'</span><div class="hpbar"><i style="width:'+100*u.hp/u.max+'%"></i></div>':'')+(hits.length?'<span class="nums">'+(damage?'<b>−'+damage+'</b>':'')+(healed?'<b class="healing">+'+healed+'</b>':'')+'</span>':'')+'</div>':'')+'</button>'
+ s+='<button class="'+cls+'" '+(prep&&y>=3?'data-act="cell" data-x="'+x+'" data-y="'+(y-3)+'"':'disabled data-bx="'+x+'" data-by="'+y+'"')+' aria-label="'+(u?u.name+(u.hp===undefined?'':' '+u.hp+' de '+u.max+' PS'+(impact?' · '+feedbackText(impact):'')):'Casilla '+(x+1)+','+(y+1))+'">'+(u?'<div data-uid="'+(u.uid||u.name)+'" class="mon '+(!friendly?'foe ':'')+(hit?'hit ':'')+(heal?'heal ':'')+(attacker?'attacker ':'')+(spotlight?(hits.length||attacker?'current ':'quiet '):'')+(u.hp===0?'ko':'')+'" style="--impact-delay:'+impactWait+'ms">'+img(u.name)+(u.star?'<span class="star">'+'★'.repeat(u.star)+'</span>':E.units[u.name].cost===0?'<span class="star">♛</span>':'')+(u.hp!==undefined?'<span class="sideMark"></span><span class="hpval">'+u.hp+'/'+u.max+'</span><div class="hpbar"><i style="width:'+100*u.hp/u.max+'%"></i></div>':'')+'</div>'+feedbackBadge(impact):'')+'</button>'
  }
  return s+(prep?'':combatFX(cues,{ms:sceneMs}))+'</div>'
 }
@@ -1230,8 +1280,8 @@ function abilityPreview(n,animate=true){
  return '<div class="moveDemo">'+img(n)+'<b>'+esc(E.moveStyle(c).label)+'</b>'+(self?'<span></span>':img(c.target))+'<span class="moveDemoText">'+(self?'Se recupera':healing?'Cura al aliado':'Impacto en rival')+'</span>'+combatFX([c],{demo:true,animate,ms:1000,id:'d'})+'</div>'
 }
 function battleLog(cues,f,activeIndices=[],resolved=false){
- let items=cues.map((c,i)=>'<button class="battleEvent '+(c.side?'foe ':'')+(c.type==='heal'?'healing ':'')+(i===focusCue?'focused':'')+(activeIndices.includes(i)?' current':'')+'" data-act="focusCue" data-n="'+i+'" title="Pausar y aislar este ataque" aria-label="'+esc(c.name+' a '+c.target+' '+c.n+' PS '+E.moveStyle(c).label)+'">'+img(c.name)+'<span class="eventName">'+c.name+'<small>'+(g.mode==='local'?'J'+(c.side+1):c.side===0?'Tú':'Rival')+' · '+(esc(E.moveStyle(c).label))+'</small></span><span>→</span>'+img(c.target)+'<span class="eventName">'+c.target+(resolved&&c.ko&&c.type==='hit'&&!cues.slice(i+1).some(x=>x.to===c.to&&x.type==='hit')?'<small>KO</small>':'')+'</span><b class="effectNum">'+(c.type==='heal'?'+':'−')+c.n+'</b></button>').join('');
- return '<section class="battleLog"><div class="battleLogHead"><span>'+((focusCue>=0)?'ATAQUE EN FOCO':'TODOS LOS ATAQUES DEL TURNO')+'</span><small>'+ (cues.length?cues.length+(cues.length===1?' efecto':' efectos')+' · '+(focusCue>=0?'PS antes del golpe':activeIndices.length?'PS al impacto':'toca para revisar'):'Sin ataques')+'</small></div><div class="battleEvents">'+(items||'<div class="battleEmpty">'+(f.t===0?'¡Equipos listos!':'Los combatientes se acercan o esperan su turno.')+'</div>')+'</div></section>'
+ let items=cues.map((c,i)=>'<button class="battleEvent '+(c.side?'foe ':'')+(c.type==='heal'?'healing ':'')+(i===focusCue?'focused':'')+(activeIndices.includes(i)?' current':'')+'" data-act="focusCue" data-n="'+i+'" title="Pausar y aislar este ataque" aria-label="'+esc(c.name+' a '+c.target+' '+c.n+' PS nominales '+E.moveStyle(c).label+(controlCue(c)?' · retrasa al objetivo':''))+'">'+img(c.name)+'<span class="eventName">'+c.name+'<small>'+(g.mode==='local'?'J'+(c.side+1):c.side===0?'Tú':'Rival')+' · '+(esc(E.moveStyle(c).label))+(controlCue(c)?' <i class="logControl" aria-label="Control">◷</i>':'')+'</small></span><span>→</span>'+img(c.target)+'<span class="eventName">'+c.target+(resolved&&c.ko&&c.type==='hit'&&!cues.slice(i+1).some(x=>x.to===c.to&&x.type==='hit')?'<small>KO</small>':'')+'</span><b class="effectNum">'+(c.type==='heal'?'+':'−')+c.n+'</b></button>').join('');
+ return '<section class="battleLog"><div class="battleLogHead"><span>'+((focusCue>=0)?'ATAQUE EN FOCO':'TODOS LOS ATAQUES DEL TURNO')+'</span><small>'+ (cues.length?cues.length+(cues.length===1?' efecto':' efectos')+' · '+(focusCue>=0?'antes del golpe':'PS nominales'):'Sin ataques')+'</small></div><div class="battleEvents">'+(items||'<div class="battleEmpty">'+(f.t===0?'¡Equipos listos!':'Los combatientes se acercan o esperan su turno.')+'</div>')+'</div></section>'
 }
 function scoutSnapshot(game){
  if(!game||game.phase!=='prep'||game.round<2||!game.last?.frames?.[0]?.units)return null;
@@ -1312,14 +1362,14 @@ function applyContact(scene,p,ms){
  hitStamp={frames:g.last.frames,frame,slice:autoSlice};
  const prefix=p.slice(0,autoSlice).flatMap(x=>x.indices),through=p.slice(0,autoSlice+1).flatMap(x=>x.indices);
  const prior=new Map(E.projectedVitals(scene,prefix).map(u=>[u.uid,u]));
- const after=E.projectedVitals(scene,through),byId=new Map(after.map(u=>[u.uid,u])),knocked=[];
+ const after=E.projectedVitals(scene,through),byId=new Map(after.map(u=>[u.uid,u])),knocked=[],feedback=impactFeedback(scene,prefix,through);
  const allEls=[...document.querySelectorAll('.battleboard .mon[data-uid]')];
  for(const el of allEls){
-  const u=byId.get(el.dataset.uid);if(!u||prior.get(u.uid).hp===u.hp)continue;
+  const u=byId.get(el.dataset.uid),impact=feedback.get(el.dataset.uid);if(!u||!impact)continue;
   const hp=el.querySelector('.hpval'),bar=el.querySelector('.hpbar i');
   if(hp)hp.textContent=u.hp+'/'+u.max;
   if(bar)bar.style.width=100*u.hp/u.max+'%';
-  el.closest('.cell')?.setAttribute('aria-label',u.name+' '+u.hp+' de '+u.max+' PS');
+  const cell=el.closest('.cell');if(cell){cell.querySelector('.impactTag')?.remove();cell.insertAdjacentHTML('beforeend',feedbackBadge(impact));cell.setAttribute('aria-label',u.name+' '+u.hp+' de '+u.max+' PS · '+feedbackText(impact));}
   if(u.hp===0)knocked.push(el);
  }
  // Contact is the single point where numbers and HP change. A short flash
@@ -1363,10 +1413,10 @@ function schedule(){
 function cueStrip(cues,indices,part,parts,f,resolved,casualties){
  let shown=indices.map(i=>cues[i]).filter(Boolean),c=shown[0];
  if(!c){
-  if(resolved&&cues.length)return '<div class="cueStrip idle"><b>'+(casualties.length?(casualties.length===1?'KO · '+esc(casualties[0].name):casualties.length+' Pokémon fuera de combate'):'Turno resuelto')+'</b><small>PS y posiciones actualizados</small></div>';
+  if(resolved&&cues.length)return '<div class="cueStrip idle"><b>'+(casualties.length?(casualties.length===1?'KO · '+esc(casualties[0].name):casualties.length+' Pokémon fuera de combate'):'Turno resuelto')+'</b><small>PS reales en tablero · registro nominal</small></div>';
   return '<div class="cueStrip idle"><b>'+(f.t===0?'¡Equipos listos!':'Posicionamiento')+'</b><small>'+(clearCues?'Claro · ataques por grupos':'Directo · impactos simultáneos')+'</small></div>';
  }
- if(parts===1&&shown.length>1&&shown.some(x=>x.from!==c.from||E.moveStyle(x).key!==E.moveStyle(c).key||x.type!==c.type))return '<div class="cueStrip idle"><b>'+shown.length+' efectos simultáneos</b><small>Toca un ataque abajo para aislarlo</small></div>';
+ if(parts===1&&shown.length>1&&shown.some(x=>x.from!==c.from||E.moveStyle(x).key!==E.moveStyle(c).key||x.type!==c.type))return '<div class="cueStrip idle"><b>'+shown.length+' efectos simultáneos</b><small>'+esc(feedbackCounts(shown))+'</small></div>';
  let allSame=shown.every(x=>x.type===c.type),sum=shown.reduce((n,x)=>n+x.n,0);
  let amount=allSame?'<span class="'+(c.type==='heal'?'heal':'damage')+'">'+(c.type==='heal'?'+':'−')+sum+' PS</span>':'';
  let desc=c.name+' → '+(shown.length>1?shown.length+' objetivos':c.target);
@@ -1413,11 +1463,12 @@ function viewBattle(){
  prefix=isStage?p.slice(0,part+(afterContact?1:0)).flatMap(x=>x.indices):[],
  displayed=isReview?scene.before:isStage&&scene.cues.length?E.projectedVitals(scene,prefix):scene.after,
  markerEvents=action?ev:afterContact?scene.events.filter(e=>p[part].indices.some(i=>cues[i].to===e.to&&cues[i].from===e.from)):scene.events;
+ const feedback=feedbackFrame(scene,prefix,p[part],isStage,isReview,afterContact,playing);
  let who=g.mode==='local'?(g.last.win===0?'Jugador 1':'Jugador 2'):(g.last.win===0?'¡Ronda tuya!':'Ronda del rival');
  let remaining=[0,1].map(side=>displayed.filter(u=>u.side===side&&u.hp>0).length);
  let modeBtn='<div class="split"><button data-act="clarity" data-n="clear" class="'+(clearCues?'on':'')+'" aria-pressed="'+clearCues+'">Claro</button><button data-act="clarity" data-n="all" class="'+(!clearCues?'on':'')+'" aria-pressed="'+!clearCues+'">Directo</button></div>';
  let controls='<div class="battleControls"><div class="controlRow">'+modeBtn+[[1200,'½×'],[600,'1×'],[200,'3×']].map(([n,label])=>'<button data-act="speed" class="'+(delay===n?'on':'')+'" data-n="'+n+'" aria-pressed="'+(delay===n)+'">'+label+'</button>').join('')+'</div><div class="controlRow"><button class="step" data-act="stepBack" aria-label="Turno anterior" '+(frame?'':'disabled')+'>‹</button><button class="wide" data-act="pause" '+(done?'disabled':'')+'>'+(playing?'Pausa':'Seguir')+'</button><button class="step" data-act="stepForward" aria-label="Turno siguiente" '+(last?'disabled':'')+'>›</button><button data-act="replay" aria-label="Repetir combate">↻</button><button class="wide" data-act="skip" '+(done?'disabled':'')+'>Saltar</button></div><small class="playbackPending" aria-live="polite"></small></div>';
- app.innerHTML=headBar()+score()+'<section class="arena combatArena '+(visualBattleTheme(g)||g.arena||'')+(visualBattleTheme(g)?' themedArena':'')+(g.matchType==='budget'&&!g.cup?' budgetArena':'')+'">'+arenaDecoration(visualBattleTheme(g))+(g.cup?'<span class="arenaName">'+E.cupRivals(cup)[g.cup.stage].arena+'</span>':g.ranked?'<span class="arenaName">'+esc(g.ranked.arena)+' · Elo '+g.ranked.opponent.rating+'</span>':'')+cueStrip(cues,active,part,autoSlice>=0&&focusCue<0?p.length:1,f,!action,scene.casualties.filter(u=>displayed.find(v=>v.uid===u.uid)?.hp===0))+board(displayed,false,markerEvents,shown,ev,spotlight,sceneMs)+'<div class="battleStatus"><b>▲ '+(g.mode==='local'?'J1':'TÚ')+' '+remaining[0]+'</b><span>'+(focusCue>=0?'REVISIÓN · ANTES DEL GOLPE':done?'FIN DEL COMBATE':action?'TURNO '+f.t+' · EN COMBATE':'TURNO '+f.t+' / '+g.last.ticks)+'</span><b class="them">▼ '+(g.mode==='local'?'J2':'RIVAL')+' '+remaining[1]+'</b></div><div class="battleProgress"><i style="width:'+Math.min(100,100*frame/Math.max(1,g.last.frames.length-1))+'%"></i></div></section>'+ (done&&g.academy?academyResultPanel():done?'<section class="roundAction"><div class="roundresult"><div><b>'+(g.last.win<0?'Empate':who)+'</b><small>Supervivientes '+g.last.live[0]+' – '+g.last.live[1]+'</small></div><strong>'+g.score.join(' — ')+'</strong></div><p class="roundWhy">'+esc(roundFacts(g.last)?.reason||'')+'</p><div class="resultButtons"><button class="action" data-act="'+(g.winner===null?'next':'finish')+'">'+(g.winner===null?'SIGUIENTE RONDA':'VER RESULTADO')+'</button><button class="reportBtn" data-act="roundReport" data-n="0">Informe ›</button></div></section>':'')+controls+momentReview(g.last)+battleLog(cues,f,action?active:[],!action&&(!isStage||part===p.length-1));
+ app.innerHTML=headBar()+score()+'<section class="arena combatArena '+(visualBattleTheme(g)||g.arena||'')+(visualBattleTheme(g)?' themedArena':'')+(g.matchType==='budget'&&!g.cup?' budgetArena':'')+'">'+arenaDecoration(visualBattleTheme(g))+(g.cup?'<span class="arenaName">'+E.cupRivals(cup)[g.cup.stage].arena+'</span>':g.ranked?'<span class="arenaName">'+esc(g.ranked.arena)+' · Elo '+g.ranked.opponent.rating+'</span>':'')+cueStrip(cues,active,part,autoSlice>=0&&focusCue<0?p.length:1,f,!action,scene.casualties.filter(u=>displayed.find(v=>v.uid===u.uid)?.hp===0))+board(displayed,false,markerEvents,shown,ev,spotlight,sceneMs,feedback)+'<div class="battleStatus"><b>▲ '+(g.mode==='local'?'J1':'TÚ')+' '+remaining[0]+'</b><span>'+(focusCue>=0?'REVISIÓN · ANTES DEL GOLPE':done?'FIN DEL COMBATE':action?'TURNO '+f.t+' · EN COMBATE':'TURNO '+f.t+' / '+g.last.ticks)+'</span><b class="them">▼ '+(g.mode==='local'?'J2':'RIVAL')+' '+remaining[1]+'</b></div><div class="battleProgress"><i style="width:'+Math.min(100,100*frame/Math.max(1,g.last.frames.length-1))+'%"></i></div></section>'+ (done&&g.academy?academyResultPanel():done?'<section class="roundAction"><div class="roundresult"><div><b>'+(g.last.win<0?'Empate':who)+'</b><small>Supervivientes '+g.last.live[0]+' – '+g.last.live[1]+'</small></div><strong>'+g.score.join(' — ')+'</strong></div><p class="roundWhy">'+esc(roundFacts(g.last)?.reason||'')+'</p><div class="resultButtons"><button class="action" data-act="'+(g.winner===null?'next':'finish')+'">'+(g.winner===null?'SIGUIENTE RONDA':'VER RESULTADO')+'</button><button class="reportBtn" data-act="roundReport" data-n="0">Informe ›</button></div></section>':'')+controls+momentReview(g.last)+battleLog(cues,f,action?active:[],!action&&(!isStage||part===p.length-1));
  updatePlaybackSettings();
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&playing){
  for(let e of document.querySelectorAll('.mon[data-uid]')){let a=old.get(e.dataset.uid),r=e.getBoundingClientRect();if(a&&(Math.abs(a[0]-r.x)>1||Math.abs(a[1]-r.y)>1))e.animate([{transform:'translate('+(a[0]-r.x)+'px,'+(a[1]-r.y)+'px)'},{transform:'translate(0,0)'}],{duration:Math.min(250,sceneMs*.85),easing:'ease-out'})}
