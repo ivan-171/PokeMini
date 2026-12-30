@@ -4,3 +4,5 @@ El ciclo de PokéMini hasta 10.0 queda terminado tras 20 suites y auditoría de 
 10.1: User-reported Elo/cup continuity is a mandatory release gate. Keep the stable profile key and rank backups. Never seed or clear real storage during preview tests, never change the normal entry URL; all synthetic fixtures must have isolated prefixes. Distinguish local iPhone/browser storage from cloud synchronization. Preserve the latest match sequence, not peak Elo. 
 
 11.0: visual tactical range and previously revealed rival formation. Continue requested iterations without Work/Codex. Future objective: clearer role synergies and meaningful decision feedback; no changes to Elo persistence or battle outcomes without regression evidence.
+
+11.1: round resolution, first KO, top nominal damage and deck coverage. Future iteration: improve teaching through concrete short tactical challenges and visual comparison rather than more menus; preserve competitive saves and engine, test before release.
