@@ -136,3 +136,6 @@ Chrome emulado 320×568 y 393×852: lección 4 incorrecta derrota 0% vs victoria
 
 ### 11.3 — Revisión rápida de ronda
 Una vez resuelta una ronda (o saltada), se habilita la línea temporal con acceso al inicio, primer y último KO, primera habilidad especial de cada bando y final. Si dos bajas coinciden, el mismo pulso muestra ambas; si no hay KO, no se inventa marcador. El usuario puede elegir un turno con control de rango accesible y aislar ataques en el registro existente. No aparece durante la reproducción inicial; no modifica resultados, economía, guardados, ni balance. Los marcadores describen hechos, no causas.
+
+### 11.4 — Preparación táctil
+Tienda con capacidad total 1–6, faltantes de cristales y motivos de bloqueo. Comprar o añadir en presupuesto selecciona inmediatamente el Pokémon: una pulsación para colocarlo, destinos libres y señal de intercambio. Deshacer restaura solo la última formación, no reembolsa compras; cambia al roster nuevo tras comprar. Preserva reglas, costes, energía y persistencia.
