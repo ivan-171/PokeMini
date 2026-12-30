@@ -25,7 +25,7 @@ function canBuy(p,n){let u=p.team.find(x=>x.name===n);return minis.includes(n)&&
 function buy(p,n){if(!canBuy(p,n))return false;let u=p.team.find(x=>x.name===n);p.energy-=price(p,n);p.offers=p.offers.filter(x=>x!==n);if(u){u.star++;return true}let cells=[];for(let y of [0,1,2])for(let x of [2,1,3,0,4])if(!p.team.some(t=>t.x===x&&t.y===y))cells.push({x,y});let ranged=units[n].range>1;let candidates=cells.sort((a,b)=>(ranged?b.y-a.y:a.y-b.y)||Math.abs(a.x-2)-Math.abs(b.x-2));p.team.push({name:n,star:0,...candidates[0]});return true}
 function move(p,n,x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>4||y<0||y>2)return false;let a=p.team.find(t=>t.name===n);if(!a)return false;let b=p.team.find(t=>t.x===x&&t.y===y);if(b){b.x=a.x;b.y=a.y}a.x=x;a.y=y;return true}
 function reroll(p){if(p.rerolls>=2||p.energy<1)return false;p.energy--;p.rerolls++;p.offers=offer((p.seed+Math.imul(p.rerolls,137))>>>0,p.deck||minis);return true}
-function nextRound(g){if(g.winner!==null)return false;g.round++;g.active=0;g.phase='prep';for(let p of g.teams){p.energy=Math.min(maxEnergy,p.energy+6);p.seed=(g.seed+Math.imul(g.round,83492791))>>>0;p.offers=offer(p.seed,p.deck||minis);p.rerolls=0}return true}
+function nextRound(g){if(g.winner!==null)return false;g.round++;g.active=0;g.phase='prep';if(g.matchType==='budget'&&!g.cup){g.teams.forEach(refreshBudget);return true}for(let p of g.teams){p.energy=Math.min(maxEnergy,p.energy+6);p.seed=(g.seed+Math.imul(g.round,83492791))>>>0;p.offers=offer(p.seed,p.deck||minis);p.rerolls=0}return true}
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 const coords=(x,y,s)=>s===0?{x,y:3+y}:{x:4-x,y:2-y}; // front row y=0, center territory mirrored
 function battle(teams,seed,record=true){let r=rng(seed),a=[];for(let s=0;s<2;s++)for(let u of teams[s].team){let d=units[u.name];a.push({...u,...coords(u.x,u.y,s),side:s,uid:s+u.name,hp:d.hp+u.star*5,max:d.hp+u.star*5,atk:d.atk+u.star,cd:0,hits:0,priority:r()})}
@@ -256,7 +256,59 @@ function academyBattle(index,choice){
  const teams=[{hero:l.choices[choice].team[0].name,team:clone(l.choices[choice].team)},{hero:l.enemy[0].name,team:clone(l.enemy)}];
  return {teams,out:battle(teams,l.seed,true),lesson:l};
 }
-function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';let wins=g.matchType==='quick'&&!g.cup?1:3,limit=g.matchType==='quick'&&!g.cup?3:9;if(g.score[0]>=wins||g.score[1]>=wins||g.round>=limit)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
+// Budget arena: both sides have the same visible pool and ten crystals.
+// No upgrades, rerolls or income; legal squads can be rebuilt between rounds.
+const BUDGET=10;
+const budgetCost=p=>p.team.reduce((n,u)=>n+units[u.name].cost,0);
+function refreshBudget(p){p.energy=BUDGET-budgetCost(p);p.offers=minis.filter(n=>!p.team.some(u=>u.name===n));p.rerolls=0;return p}
+function initBudgetGame(g){
+ for(let p of g.teams){p.team=p.team.filter(u=>u.name===p.hero).map(u=>({...u,star:0}));delete p.deck;refreshBudget(p)}
+ return g;
+}
+function budgetCanAdd(p,n){return minis.includes(n)&&!p.team.some(u=>u.name===n)&&p.team.length<5&&budgetCost(p)+units[n].cost<=BUDGET}
+function budgetAdd(p,n){if(!budgetCanAdd(p,n))return false;refreshBudget(p);if(!buy(p,n))return false;refreshBudget(p);return true}
+function budgetRemove(p,n){if(!minis.includes(n))return false;const i=p.team.findIndex(u=>u.name===n);if(i<0)return false;p.team.splice(i,1);refreshBudget(p);return true}
+function budgetReady(p){const names=p.team.map(u=>u.name),cost=budgetCost(p);return p.team.length>=4&&p.team.length<=5&&cost===BUDGET&&new Set(names).size===names.length&&p.team.some(u=>u.name===p.hero)&&p.team.every(u=>units[u.name]&&u.star===0)}
+function budgetAdvice(p){
+ if(budgetReady(p))return 'Equipo listo. Puedes tocar un Pokémon para retirarlo y recuperar cristales.';
+ const chosen=p.team.filter(u=>u.name!==p.hero).map(u=>u.name),fits=budgetRosters.filter(z=>chosen.every(n=>z.names.includes(n)));
+ if(!fits.length)return 'Esta selección no completa 10. Quita una ficha y cambia tu combinación.';
+ return 'Gasta los 10 cristales. Puedes completar la formación con ayuda.';
+}
+function budgetCompletion(p){
+ const chosen=p.team.filter(u=>u.name!==p.hero).map(u=>u.name);
+ let opts=budgetRosters.filter(z=>chosen.every(n=>z.names.includes(n)));
+ let score=z=>{let team=[p.hero,...z.names],front=team.some(n=>units[n].range===1&&units[n].hp>=28),distance=team.some(n=>units[n].range>1);return team.reduce((v,n)=>{let d=units[n];return v+d.hp*.055+d.atk/d.rate*.85+d.range*.3},0)+(front?2:0)+(distance?2:0)};
+ opts.sort((a,b)=>score(b)-score(a));return opts.length?opts[0].names.filter(n=>!chosen.includes(n)):null;
+}
+function budgetComplete(p){
+ const missing=budgetCompletion(p);if(!missing||!missing.length)return false;
+ const candidate=clone(p);for(let n of missing)if(!budgetAdd(candidate,n))return false;
+ if(!budgetReady(candidate))return false;Object.assign(p,candidate);return true;
+}
+const budgetRosters=[];
+(function walk(i,t,c){if(t.length>=3&&c===BUDGET)budgetRosters.push({names:[...t],cost:c});if(t.length===4)return;for(let j=i;j<minis.length;j++){let v=units[minis[j]].cost;if(c+v<=BUDGET)walk(j+1,[...t,minis[j]],c+v)}})(0,[],0);
+function buildBudget(hero,names,seed){
+ let q=side(hero,seed);delete q.deck;refreshBudget(q);for(let n of names)budgetAdd(q,n);arrangeTeam(q);return q;
+}
+function aiBudget(p,op,level,seed){
+ const r=rng(seed^0x6249ac31),options=budgetRosters;
+ const value=z=>{let team=[p.hero,...z.names],front=team.filter(n=>units[n].range===1).length,dist=team.length-front,tank=team.some(n=>units[n].range===1&&units[n].hp>=28);
+  return z.cost*.45+team.reduce((v,n)=>{let u=units[n];return v+u.hp*.055+u.atk/u.rate*.85+u.range*.18},0)+(front&&dist?2:0)+(tank?1.3:0)};
+ let ranked=options.map(z=>({z,s:value(z)+r()*(level===0?9:level===1?2.8:.5)})).sort((a,b)=>b.s-a.s);
+ let candidate;
+ if(level===0){const pool=options;candidate=buildBudget(p.hero,pool[Math.floor(r()*pool.length)].names,seed);for(let u of [...candidate.team])move(candidate,u.name,Math.floor(r()*5),Math.floor(r()*3))}
+ else if(level===1){
+  const pool=ranked.slice(Math.min(4,ranked.length-1),Math.min(27,ranked.length));candidate=buildBudget(p.hero,pool[Math.floor(r()*pool.length)].z.names,seed)
+ }else{
+  const guessed=[...(op?.team?.length?[clone(op)]:[]),buildBudget(heroes[(seed+1)%3],options[Math.floor(r()*options.length)].names,seed+99),buildBudget(heroes[(seed+2)%3],options[Math.floor(r()*options.length)].names,seed+197)];
+  let best=-Infinity;
+  for(let i=0;i<Math.min(5,ranked.length);i++){let q=buildBudget(p.hero,ranked[i].z.names,(seed+i*17)>>>0),score=0;for(let j=0;j<guessed.length;j++){let b=battle([guessed[j],q],(seed+Math.imul(j+1,17431))>>>0,false);score+=b.ratio[1]-b.ratio[0]+(b.win===1?.4:b.win===0?-.4:0)}if(score>best){best=score;candidate=q}}
+ }
+ if(candidate){p.team=clone(candidate.team);delete p.deck;refreshBudget(p)}
+ return p;
+}
+function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';let wins=g.cup?3:g.matchType==='quick'?1:g.matchType==='budget'?2:3,limit=g.cup?9:g.matchType==='quick'?3:g.matchType==='budget'?5:9;if(g.score[0]>=wins||g.score[1]>=wins||g.round>=limit)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
 const rivals=[
  {name:'Mina',hero:'Gardevoir',deck:'control',arena:'Pradera',theme:'meadow'},
  {name:'Roco',hero:'Swampert',deck:'balanced',arena:'Cantera',theme:'stone'},
@@ -266,7 +318,7 @@ const rivals=[
 function newCup(seed,hero,deck,level){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2-level,results:[],state:'active'}}
 function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=rivals[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=c.level===0?(c.stage===4?1:0):c.level===1?(c.stage<2?0:1):(c.stage<2?1:2);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0};g.arena=r.theme;g.rival=r.name;return g}
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
-function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,history:[]}}
-function recordMatch(p,g){if(!p||!g||g.academy||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:g.matchType==='quick'&&!g.cup?'quick':'classic'});p.history=p.history.slice(0,20);return true}
-return {academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
+function recordMatch(p,g){if(!p||!g||g.academy||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
+return {BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
