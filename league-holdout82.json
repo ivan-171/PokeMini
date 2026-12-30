@@ -1,0 +1,206 @@
+{
+  "base": 2634120913,
+  "count": 36,
+  "seasons": 324,
+  "matches": 14580,
+  "results": [
+    {
+      "level": 0,
+      "policy": 0,
+      "count": 36,
+      "titles": 9,
+      "shared": 1,
+      "pos": [
+        9,
+        9,
+        5,
+        5,
+        6,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "meanWins": 6.333333333333333,
+      "meanPoints": 19,
+      "meanElo": 1029.25
+    },
+    {
+      "level": 0,
+      "policy": 1,
+      "count": 36,
+      "titles": 12,
+      "shared": 1,
+      "pos": [
+        12,
+        10,
+        4,
+        5,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanWins": 6.611111111111111,
+      "meanPoints": 19.833333333333332,
+      "meanElo": 1037.8333333333333
+    },
+    {
+      "level": 0,
+      "policy": 2,
+      "count": 36,
+      "titles": 31,
+      "shared": 1,
+      "pos": [
+        31,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanWins": 8.027777777777779,
+      "meanPoints": 24.083333333333332,
+      "meanElo": 1075.4722222222222
+    },
+    {
+      "level": 1,
+      "policy": 0,
+      "count": 36,
+      "titles": 0,
+      "shared": 1,
+      "pos": [
+        0,
+        7,
+        5,
+        5,
+        6,
+        7,
+        3,
+        2,
+        0,
+        1
+      ],
+      "meanWins": 5.25,
+      "meanPoints": 15.75,
+      "meanElo": 1062.7222222222222
+    },
+    {
+      "level": 1,
+      "policy": 1,
+      "count": 36,
+      "titles": 1,
+      "shared": 1,
+      "pos": [
+        1,
+        2,
+        10,
+        7,
+        7,
+        5,
+        3,
+        0,
+        1,
+        0
+      ],
+      "meanWins": 5.277777777777778,
+      "meanPoints": 15.833333333333334,
+      "meanElo": 1063.75
+    },
+    {
+      "level": 1,
+      "policy": 2,
+      "count": 36,
+      "titles": 24,
+      "shared": 1,
+      "pos": [
+        24,
+        7,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "meanWins": 7.75,
+      "meanPoints": 23.27777777777778,
+      "meanElo": 1131.5277777777778
+    },
+    {
+      "level": 2,
+      "policy": 0,
+      "count": 36,
+      "titles": 0,
+      "shared": 1,
+      "pos": [
+        0,
+        0,
+        1,
+        3,
+        1,
+        6,
+        2,
+        9,
+        8,
+        6
+      ],
+      "meanWins": 2.7777777777777777,
+      "meanPoints": 8.333333333333334,
+      "meanElo": 1053.5277777777778
+    },
+    {
+      "level": 2,
+      "policy": 1,
+      "count": 36,
+      "titles": 0,
+      "shared": 0,
+      "pos": [
+        0,
+        0,
+        1,
+        0,
+        5,
+        3,
+        7,
+        10,
+        6,
+        4
+      ],
+      "meanWins": 2.888888888888889,
+      "meanPoints": 8.722222222222221,
+      "meanElo": 1057.9444444444443
+    },
+    {
+      "level": 2,
+      "policy": 2,
+      "count": 36,
+      "titles": 7,
+      "shared": 0,
+      "pos": [
+        7,
+        4,
+        6,
+        4,
+        7,
+        2,
+        5,
+        1,
+        0,
+        0
+      ],
+      "meanWins": 5.583333333333333,
+      "meanPoints": 16.75,
+      "meanElo": 1137.4166666666667
+    }
+  ]
+}

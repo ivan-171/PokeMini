@@ -445,7 +445,77 @@ function recordRanked(p,g){
  q.history.unshift({seq:a.seq,rival:a.opponent.name,hero:a.opponent.hero,opponentRating:a.opponent.rating,style:a.opponent.style,eloDelta:d.eloDelta,trophyDelta:d.trophyDelta,score:[...g.score],winner:g.winner,rating:q.rating,trophies:q.trophies});
  q.history=q.history.slice(0,20);return true
 }
+// The league is an offline, deterministic round-robin season: ten entrants,
+// five fixtures per week, nine weeks. Everyone plays everyone exactly once.
+const leagueNames=['Mina','Roco','Ámbar','Nerea','Kai','Dalia','Lino','Noa','Aren','Iris','Teo','Vera','Lúa','Milo','Nina'];
+const leagueLevels=[
+ {label:'Fácil',ratings:[800,850,870,900,930,970,1000,1040,1080],styles:[0,0,0,0,0,1,1,1,1]},
+ {label:'Normal',ratings:[900,970,1020,1080,1130,1190,1250,1360,1430],styles:[0,0,0,1,1,1,1,2,2]},
+ {label:'Difícil',ratings:[1100,1180,1300,1400,1450,1550,1650,1800,1950],styles:[1,1,2,2,2,2,3,3,4]}
+];
+function leagueProfile(p){
+ if(!p.league||!Array.isArray(p.league.hall)||!Number.isFinite(p.league.rating))p.league={rating:1000,played:0,wins:0,losses:0,draws:0,seasons:0,titles:0,bestPlace:null,hall:[],current:null};
+ return p.league
+}
+function leagueCalendar(){
+ let row=Array.from({length:10},(_,i)=>i),out=[];
+ for(let w=0;w<9;w++){let pairs=[];for(let i=0;i<5;i++){let a=row[i],b=row[9-i];pairs.push((w+i)%2?[b,a]:[a,b])}out.push(pairs);row=[row[0],row[9],...row.slice(1,9)]}
+ return out
+}
+function leagueTable(c){
+ const rows=c.teams.map(t=>({...t,played:0,wins:0,draws:0,losses:0,points:0,for:0,against:0,diff:0}));
+ for(let w of c.results||[])for(let m of w.fixtures||[]){const a=rows[m.a],b=rows[m.b];if(!a||!b)continue;a.played++;b.played++;a.for+=m.score[0];a.against+=m.score[1];b.for+=m.score[1];b.against+=m.score[0];
+  if(m.score[0]===m.score[1]){a.draws++;b.draws++;a.points++;b.points++}
+  else if(m.score[0]>m.score[1]){a.wins++;b.losses++;a.points+=3}
+  else{a.losses++;b.wins++;b.points+=3}
+ }
+ for(let r of rows)r.diff=r.for-r.against;
+ rows.sort((a,b)=>b.points-a.points||b.diff-a.diff||b.for-a.for||a.id-b.id);
+ for(let i=0;i<rows.length;i++){let a=rows[i],b=rows[i-1];a.place=i&&a.points===b.points&&a.diff===b.diff&&a.for===b.for?b.place:i+1}
+ return rows
+}
+function leagueNew(p,seed,hero,deck,level){
+ const q=leagueProfile(p);if(q.current?.state==='active'||!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;
+ const n=seed>>>0,r=rng(n^0x2a8869),rules=leagueLevels[level],names=leagueNames.slice(),keys=Object.keys(decks),teams=[{id:0,name:'Tú',hero,deck:[...deck],rating:q.rating,initial:q.rating,style:null}],rivals=[];
+ for(let i=0;i<9;i++){
+  const name=names.splice(Math.floor(r()*names.length),1)[0],rr=clipRank(Math.round(rules.ratings[i]+(r()-.5)*60),650,2220),deckKey=keys[Math.floor(r()*keys.length)];
+  rivals.push({name,hero:heroes[Math.floor(r()*heroes.length)],deck:[...decks[deckKey]],rating:rr,initial:rr,style:rules.styles[i]})
+ }
+ for(let i=rivals.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[rivals[i],rivals[j]]=[rivals[j],rivals[i]]}
+ for(let i=0;i<rivals.length;i++)teams.push({id:i+1,...rivals[i]});
+ const c={id:String(n)+':'+q.seasons,seed:n,rules:82,level,week:0,state:'active',teams,calendar:leagueCalendar(),results:[]};q.current=c;return c
+}
+function leagueNext(c){if(!c||c.state!=='active'||c.week<0||c.week>=9)return null;let pair=c.calendar[c.week].find(x=>x.includes(0));return pair?c.teams[pair.find(x=>x!==0)]:null}
+function leagueGame(c){
+ const op=leagueNext(c);if(!op)return null;const t=c.teams[0],seed=(c.seed+Math.imul(c.week+1,254831))>>>0,g=fresh(t.hero,op.hero,seed,t.deck,op.deck);
+ g.mode='ai';g.matchType='classic';g.difficulty=Math.min(2,op.style);g.rival=op.name;g.arena=rankArenas[c.week%rankArenas.length].theme;
+ g.league={id:c.id,week:c.week,rival:op.id,style:op.style,rivalRating:op.rating,playerRating:t.rating};return g
+}
+function leagueSimFixture(c,a,b){
+ const t=c.teams[a],u=c.teams[b],seed=(c.seed+Math.imul(c.week+1,274817)+Math.imul(a+1,3449)+Math.imul(b+1,1297))>>>0,g=fresh(t.hero,u.hero,seed,t.deck,u.deck);
+ let prev0=null,prev1=null;
+ while(g.winner===null){let s=(g.seed+g.round*191)>>>0||1;rankedAI(g.teams[0],prev1,t.style,(s^0xf01aac2)>>>0);rankedAI(g.teams[1],prev0,u.style,s);prev0=clone(g.teams[0]);prev1=clone(g.teams[1]);
+  settle(g,battle(g.teams,(g.seed+g.round*1237)>>>0,false));if(g.winner===null)nextRound(g)
+ }
+ return {a,b,score:[...g.score]}
+}
+function leagueRecord(p,g){
+ if(!g?.league||g.winner===null||![-1,0,1].includes(g.winner))return false;
+ const q=leagueProfile(p),c=q.current,op=leagueNext(c),l=g.league;
+ if(!op||l.id!==c.id||l.week!==c.week||l.rival!==op.id||!Array.isArray(g.score)||g.score.length!==2||!g.score.every(v=>Number.isSafeInteger(v)&&v>=0&&v<=3)||(g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1)!==g.winner)return false;
+ const fixtures=c.calendar[c.week].map(([a,b])=>a===0?{a,b,score:[...g.score]}:b===0?{a,b,score:[g.score[1],g.score[0]]}:leagueSimFixture(c,a,b));
+ let playerDelta=0;
+ for(const f of fixtures){const a=c.teams[f.a],b=c.teams[f.b],point=f.score[0]===f.score[1]?.5:f.score[0]>f.score[1]?1:0,shift=Math.round(32*(point-rankExpected(a.rating,b.rating))),ar=a.rating,br=b.rating;
+  f.before=[ar,br];a.rating=clipRank(ar+shift,400,2600);b.rating=clipRank(br-shift,400,2600);f.elo=[a.rating-ar,b.rating-br];if(a.id===0)playerDelta=f.elo[0];else if(b.id===0)playerDelta=f.elo[1];
+ }
+ c.results.push({week:c.week,fixtures,opponent:op.id,playerDelta,score:[...g.score],winner:g.winner});c.week++;
+ q.played++;q.rating=c.teams[0].rating;if(g.winner===0)q.wins++;else if(g.winner===1)q.losses++;else q.draws++;
+ if(c.week===9){c.state='complete';const table=leagueTable(c),you=table.find(x=>x.id===0);q.seasons++;q.bestPlace=q.bestPlace===null?you.place:Math.min(q.bestPlace,you.place);if(you.place===1)q.titles++;
+  q.hall.unshift({id:c.id,level:c.level,place:you.place,points:you.points,rating:q.rating,shared:table.filter(x=>x.place===you.place).length>1});q.hall=q.hall.slice(0,12)
+ }
+ return true
+}
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
-function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
+return {leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
