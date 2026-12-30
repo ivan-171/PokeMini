@@ -7,7 +7,9 @@ Proceso por versión: plan → implementación → pruebas del motor, simulacion
 | 5.0 ✓ | Academia interactiva y modo rápido: aprender jugando, con escenarios de posición, alcance, protección y estrellas; objetivo visible; feedback de por qué ganaste/perdiste; partida de 1–3 rondas sin alterar la clásica. |
 | 6.0 ✓ | Draft táctico y desafíos con presupuesto: ofertas equilibradas y decisiones diferentes con reglas breves. Simetría de lados y distribución de victorias por modo. |
 | 7.0 ✓ | Variedad de criaturas y composiciones: evaluar sustituciones del mismo coste con semillas nuevas; añadir minis variados y poderes gráficos reconocibles sin homogeneizar roles; evitar estadísticas arbitrarias. |
-| 8.0 | Copa y progresión: desafíos diarios/semilla, logros y récords que incentivan volver sin castigos; nuevos retos PvE con progresión clara y dificultades verificadas. |
+| 8.0 ✓ | Copa y progresión: desafíos diarios/semilla, logros y récords que incentivan volver sin castigos; nuevos retos PvE con progresión clara y dificultades verificadas. |
+| 8.1 | Escalera de copas permanente, Elo local, emparejamiento con IA de dificultad progresiva, ascensos y descensos auditados. |
+| 8.2 | Liga de diez participantes, nueve jornadas, clasificación, rivales con distintos Elo, temporada y simulación consistente. |
 | 9.0 | Identidad visual de videojuego: arenas diferenciadas, interfaz más gráfica, menús claros, lectura de vida/alcance/daño, accesibilidad táctil y rendimiento. Aplicar pulido visual en todos los hitos, no solo al final. |
 | 10.0 | Versión candidata final: regresión completa, IA y local, Copa, todos los modos, tutorial, recarga, historial, guardados migrados, controles, render móvil. Publicar solo tras superar los criterios. |
 

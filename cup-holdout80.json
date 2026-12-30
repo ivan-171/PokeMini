@@ -1,0 +1,138 @@
+{
+  "base": 1920705133,
+  "count": 180,
+  "out": [
+    {
+      "variant": "release8",
+      "level": 0,
+      "player": 1,
+      "count": 180,
+      "wins": 121,
+      "reached": [
+        230,
+        220,
+        213,
+        191,
+        229
+      ],
+      "stages": [
+        176,
+        169,
+        162,
+        156,
+        121
+      ],
+      "attempts": 1083
+    },
+    {
+      "variant": "release8",
+      "level": 0,
+      "player": 2,
+      "count": 180,
+      "wins": 163,
+      "reached": [
+        203,
+        194,
+        199,
+        187,
+        231
+      ],
+      "stages": [
+        178,
+        177,
+        174,
+        173,
+        163
+      ],
+      "attempts": 1014
+    },
+    {
+      "variant": "release8",
+      "level": 1,
+      "player": 1,
+      "count": 180,
+      "wins": 78,
+      "reached": [
+        230,
+        220,
+        255,
+        221,
+        149
+      ],
+      "stages": [
+        176,
+        169,
+        146,
+        111,
+        78
+      ],
+      "attempts": 1075
+    },
+    {
+      "variant": "release8",
+      "level": 1,
+      "player": 2,
+      "count": 180,
+      "wins": 142,
+      "reached": [
+        203,
+        194,
+        221,
+        223,
+        203
+      ],
+      "stages": [
+        178,
+        177,
+        170,
+        156,
+        142
+      ],
+      "attempts": 1044
+    },
+    {
+      "variant": "release8",
+      "level": 2,
+      "player": 1,
+      "count": 180,
+      "wins": 19,
+      "reached": [
+        329,
+        214,
+        173,
+        166,
+        73
+      ],
+      "stages": [
+        148,
+        129,
+        100,
+        49,
+        19
+      ],
+      "attempts": 955
+    },
+    {
+      "variant": "release8",
+      "level": 2,
+      "player": 2,
+      "count": 180,
+      "wins": 87,
+      "reached": [
+        260,
+        209,
+        197,
+        223,
+        173
+      ],
+      "stages": [
+        169,
+        162,
+        150,
+        124,
+        87
+      ],
+      "attempts": 1062
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "start": "2026-12-30",
+  "n": 730,
+  "battles": 86140,
+  "zero": [],
+  "extreme": [
+    {
+      "day": "2027-10-17",
+      "wins": 4,
+      "best": 13,
+      "silver": 7,
+      "gold": 11
+    },
+    {
+      "day": "2027-11-21",
+      "wins": 5,
+      "best": 32,
+      "silver": 19,
+      "gold": 28
+    },
+    {
+      "day": "2028-04-11",
+      "wins": 3,
+      "best": 13,
+      "silver": 7,
+      "gold": 11
+    },
+    {
+      "day": "2028-11-05",
+      "wins": 4,
+      "best": 20,
+      "silver": 12,
+      "gold": 18
+    }
+  ],
+  "goldMin": 11,
+  "goldMax": 75,
+  "average": 0.4933828651033208
+}

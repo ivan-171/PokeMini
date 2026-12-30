@@ -1,0 +1,402 @@
+{
+  "base": 262927451,
+  "count": 120,
+  "out": [
+    {
+      "variant": "original",
+      "level": 0,
+      "player": 1,
+      "count": 120,
+      "wins": 76,
+      "reached": [
+        160,
+        149,
+        135,
+        129,
+        178
+      ],
+      "stages": [
+        120,
+        117,
+        115,
+        112,
+        76
+      ],
+      "attempts": 751
+    },
+    {
+      "variant": "original",
+      "level": 0,
+      "player": 2,
+      "count": 120,
+      "wins": 111,
+      "reached": [
+        128,
+        126,
+        126,
+        125,
+        173
+      ],
+      "stages": [
+        120,
+        120,
+        120,
+        120,
+        111
+      ],
+      "attempts": 678
+    },
+    {
+      "variant": "original",
+      "level": 1,
+      "player": 1,
+      "count": 120,
+      "wins": 27,
+      "reached": [
+        150,
+        130,
+        133,
+        91,
+        60
+      ],
+      "stages": [
+        110,
+        101,
+        73,
+        49,
+        27
+      ],
+      "attempts": 564
+    },
+    {
+      "variant": "original",
+      "level": 1,
+      "player": 2,
+      "count": 120,
+      "wins": 81,
+      "reached": [
+        127,
+        125,
+        138,
+        130,
+        127
+      ],
+      "stages": [
+        119,
+        119,
+        111,
+        103,
+        81
+      ],
+      "attempts": 647
+    },
+    {
+      "variant": "original",
+      "level": 2,
+      "player": 1,
+      "count": 120,
+      "wins": 0,
+      "reached": [
+        120,
+        57,
+        27,
+        6,
+        1
+      ],
+      "stages": [
+        57,
+        27,
+        6,
+        1,
+        0
+      ],
+      "attempts": 211
+    },
+    {
+      "variant": "original",
+      "level": 2,
+      "player": 2,
+      "count": 120,
+      "wins": 13,
+      "reached": [
+        120,
+        82,
+        68,
+        31,
+        20
+      ],
+      "stages": [
+        82,
+        68,
+        31,
+        20,
+        13
+      ],
+      "attempts": 321
+    },
+    {
+      "variant": "retries",
+      "level": 0,
+      "player": 1,
+      "count": 120,
+      "wins": 76,
+      "reached": [
+        160,
+        149,
+        135,
+        129,
+        178
+      ],
+      "stages": [
+        120,
+        117,
+        115,
+        112,
+        76
+      ],
+      "attempts": 751
+    },
+    {
+      "variant": "retries",
+      "level": 0,
+      "player": 2,
+      "count": 120,
+      "wins": 111,
+      "reached": [
+        128,
+        126,
+        126,
+        125,
+        173
+      ],
+      "stages": [
+        120,
+        120,
+        120,
+        120,
+        111
+      ],
+      "attempts": 678
+    },
+    {
+      "variant": "retries",
+      "level": 1,
+      "player": 1,
+      "count": 120,
+      "wins": 43,
+      "reached": [
+        160,
+        149,
+        177,
+        143,
+        110
+      ],
+      "stages": [
+        120,
+        117,
+        101,
+        77,
+        43
+      ],
+      "attempts": 739
+    },
+    {
+      "variant": "retries",
+      "level": 1,
+      "player": 2,
+      "count": 120,
+      "wins": 104,
+      "reached": [
+        128,
+        126,
+        147,
+        145,
+        164
+      ],
+      "stages": [
+        120,
+        120,
+        118,
+        118,
+        104
+      ],
+      "attempts": 710
+    },
+    {
+      "variant": "retries",
+      "level": 2,
+      "player": 1,
+      "count": 120,
+      "wins": 6,
+      "reached": [
+        222,
+        155,
+        113,
+        99,
+        36
+      ],
+      "stages": [
+        100,
+        83,
+        59,
+        24,
+        6
+      ],
+      "attempts": 625
+    },
+    {
+      "variant": "retries",
+      "level": 2,
+      "player": 2,
+      "count": 120,
+      "wins": 46,
+      "reached": [
+        169,
+        140,
+        130,
+        161,
+        104
+      ],
+      "stages": [
+        116,
+        109,
+        104,
+        71,
+        46
+      ],
+      "attempts": 704
+    },
+    {
+      "variant": "champion",
+      "level": 0,
+      "player": 1,
+      "count": 120,
+      "wins": 76,
+      "reached": [
+        160,
+        149,
+        135,
+        129,
+        178
+      ],
+      "stages": [
+        120,
+        117,
+        115,
+        112,
+        76
+      ],
+      "attempts": 751
+    },
+    {
+      "variant": "champion",
+      "level": 0,
+      "player": 2,
+      "count": 120,
+      "wins": 111,
+      "reached": [
+        128,
+        126,
+        126,
+        125,
+        173
+      ],
+      "stages": [
+        120,
+        120,
+        120,
+        120,
+        111
+      ],
+      "attempts": 678
+    },
+    {
+      "variant": "champion",
+      "level": 1,
+      "player": 1,
+      "count": 120,
+      "wins": 43,
+      "reached": [
+        160,
+        149,
+        177,
+        143,
+        110
+      ],
+      "stages": [
+        120,
+        117,
+        101,
+        77,
+        43
+      ],
+      "attempts": 739
+    },
+    {
+      "variant": "champion",
+      "level": 1,
+      "player": 2,
+      "count": 120,
+      "wins": 104,
+      "reached": [
+        128,
+        126,
+        147,
+        145,
+        164
+      ],
+      "stages": [
+        120,
+        120,
+        118,
+        118,
+        104
+      ],
+      "attempts": 710
+    },
+    {
+      "variant": "champion",
+      "level": 2,
+      "player": 1,
+      "count": 120,
+      "wins": 11,
+      "reached": [
+        222,
+        155,
+        113,
+        82,
+        67
+      ],
+      "stages": [
+        100,
+        83,
+        59,
+        41,
+        11
+      ],
+      "attempts": 639
+    },
+    {
+      "variant": "champion",
+      "level": 2,
+      "player": 2,
+      "count": 120,
+      "wins": 61,
+      "reached": [
+        169,
+        140,
+        130,
+        123,
+        157
+      ],
+      "stages": [
+        116,
+        109,
+        104,
+        98,
+        61
+      ],
+      "attempts": 719
+    }
+  ]
+}
