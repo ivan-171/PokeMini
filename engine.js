@@ -173,13 +173,66 @@ function resumeReplayCursor(frame,slice,count,last){
  }
  return {frame,slice,playing:true};
 }
-function ai(p,op,level,seed){let rnd=rng(seed);let attempts=0;while(attempts++<8){let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length){if(level>0&&p.energy>=3&&reroll(p))continue;break}
-let score=n=>{let u=units[n],already=p.team.find(x=>x.name===n),ranged=p.team.filter(x=>units[x.name].range>1).length,tanks=p.team.filter(x=>units[x.name].hp>=28).length;return (u.hp*.17+u.atk*2+(u.range>1?2:0))/u.cost+(already?0.25:1)+(u.range>1&&ranged===0?2:0)+(u.hp>=28&&!tanks?1.8:0)+(level===2&&n==='Ampharos'?1:0)+rnd()*(level===0?9:level===1?2:.4)};
-let choices=opts.map(n=>[n,score(n)]).sort((a,b)=>b[1]-a[1]);buy(p,choices[0][0])}
-if(level===0){for(let u of [...p.team])move(p,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));return}
-let formation=p.team.slice().sort((a,b)=>units[a.name].range-units[b.name].range||units[b.name].hp-units[a.name].hp);let slots=[[2,0],[1,0],[3,0],[0,0],[4,0],[2,1],[1,1],[3,1],[2,2],[0,1],[4,1]];
-for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,formation.indexOf(u)).some(v=>v.x===x&&v.y===y));let [x,y]=available.sort((a,b)=>{let s=v=>units[u.name].range>1?(2-v[1])*10+Math.abs(v[0]-2):v[1]*10+Math.abs(v[0]-2);return s(a)-s(b)})[0];move(p,u.name,x,y)}
-if(level===2&&op){let best=battle([op,p],seed,false).ratio;let val=best[1]-best[0];let bp=clone(p);for(let i=0;i<18;i++){let c=clone(p),u=c.team[Math.floor(rnd()*c.team.length)];move(c,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));let a=battle([op,c],seed,false).ratio;let v=a[1]-a[0];if(v>val){val=v;bp=c}}p.team=bp.team}
+// Difficulties use the same crystals, units, and shop rules as the player.
+// Normal is a readable opponent; Hard evaluates legal possibilities against
+// invented first-turn opponents or last round's revealed team only.
+function arrangeTeam(p){
+ const formation=p.team.slice().sort((a,b)=>units[a.name].range-units[b.name].range||units[b.name].hp-units[a.name].hp);
+ const slots=[[2,0],[1,0],[3,0],[0,0],[4,0],[2,1],[1,1],[3,1],[2,2],[0,1],[4,1]];
+ for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,formation.indexOf(u)).some(v=>v.x===x&&v.y===y));let [x,y]=available.sort((a,b)=>{let s=v=>units[u.name].range>1?(2-v[1])*10+Math.abs(v[0]-2):v[1]*10+Math.abs(v[0]-2);return s(a)-s(b)})[0];move(p,u.name,x,y)}
+ return p;
+}
+function cpuBuy(p,seed,jitter,rerolls,flavor=0,limit=8){
+ const rnd=rng(seed);let attempts=0,bought=0;
+ while(attempts++<8&&bought<limit){let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length){if(p.rerolls<rerolls&&p.energy>=3&&reroll(p))continue;break}
+ let score=n=>{let u=units[n],already=p.team.find(x=>x.name===n),ranged=p.team.filter(x=>units[x.name].range>1).length,tanks=p.team.filter(x=>units[x.name].hp>=28).length;
+  let extra=flavor===1?(u.range>1?1.2:0)+(n==='Greninja'||n==='Magneton'?1:0):flavor===2?(n==='Sylveon'||n==='Snorlax'?1.5:0):0;
+  return (u.hp*.17+u.atk*2+(u.range>1?2:0))/u.cost+(already?.25:1)+(u.range>1&&!ranged?2:0)+(u.hp>=28&&!tanks?1.8:0)+extra+rnd()*jitter
+ };
+ let choices=opts.map(n=>[n,score(n)]).sort((a,b)=>b[1]-a[1]);if(buy(p,choices[0][0]))bought++;
+ }return p;
+}
+function proposedOpponents(op,seed){
+ let samples=[],r=rng(seed^0x26ac0d7b),deckNames=Object.keys(decks);
+ for(let i=0;i<3;i++){
+  const deck=decks[deckNames[i]],v=op?.team?.length?{hero:op.team[0].name,energy:6,team:clone(op.team),offers:offer((seed+i*3817)>>>0),rerolls:0,seed:(seed+i*881)>>>0}:side(heroes[(seed+i)%heroes.length],(seed+i*3817)>>>0,deck);
+  // Guess future purchases from the public pool, never inspect the player's
+  // hidden shop, deck, upgrades or current placement.
+  cpuBuy(v,(seed+Math.imul(i+1,33179))>>>0,2,1,i%3);
+  arrangeTeam(v);
+  if(i===2&&v.team.length){const u=v.team[Math.floor(r()*v.team.length)];move(v,u.name,Math.floor(r()*5),Math.floor(r()*3))}
+  samples.push(v);
+ }return samples;
+}
+function hardAI(p,op,seed){
+ const scenarios=proposedOpponents(op,seed),r=rng(seed^0x6a764f2d);
+ const metric=q=>{const values=scenarios.map((v,i)=>{let out=battle([v,q],(seed+Math.imul(i+1,99173))>>>0,false);return out.ratio[1]-out.ratio[0]+(out.win===1?.4:out.win===0?-.4:0)});return .8*values.reduce((a,b)=>a+b,0)/values.length+.2*Math.min(...values)};
+ let best=null,high=-Infinity;
+ for(let i=0;i<3;i++){
+  let candidate=clone(p);cpuBuy(candidate,(seed+Math.imul(i+1,17389))>>>0,i<4?2:4,2,i%3);arrangeTeam(candidate);
+  if(i>=3&&candidate.team.length){const u=candidate.team[Math.floor(r()*candidate.team.length)];move(candidate,u.name,Math.floor(r()*5),u.y)}
+  const score=metric(candidate);if(score>high){high=score;best=candidate}
+ }
+ if(best)Object.assign(p,best);
+ return p;
+}
+function ai(p,op,level,seed){
+ if(level===2){hardAI(p,op,seed);return;}
+ const rnd=rng(seed);cpuBuy(p,seed,level===0?13:11,0,0,level===0&&p.team.length===1&&rnd()<.5?1:p.energy>=10?3:2);
+ if(level===0){for(let u of [...p.team])move(p,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));return}
+ if(rnd()<.18)arrangeTeam(p);
+}
+function coachReason(p,n){
+ const u=units[n],existing=p.team.some(t=>t.name===n);
+ if(existing)return 'Una estrella suma 5 PS y 1 de daño.';
+ if(u.range===1&&u.hp>=28)return 'Un tanque aguanta los golpes delante.';
+ if(u.range>1)return 'Colócalo detrás de un luchador o tanque.';
+ return 'Amplía el equipo: más objetivos para el rival.';
+}
+function tacticalAdvice(p){
+ let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length)return {name:null,reason:p.energy<2?'Guarda cristales para la próxima ronda.':'Renueva la tienda o prepara tu formación.'};
+ let seed=(p.seed^Math.imul(p.energy+1,81239)^Math.imul(p.team.length+1,10103))>>>0;
+ let c=clone(p);cpuBuy(c,seed,2,0,0,1);let n=opts.find(v=>!c.offers.includes(v))||opts[0];return {name:n,reason:coachReason(p,n)}
 }
 function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';if(g.score[0]>=3||g.score[1]>=3||g.round>=9)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
 const rivals=[
@@ -189,9 +242,9 @@ const rivals=[
  {name:'Nerea',hero:'Gardevoir',deck:'balanced',arena:'Cala',theme:'reef'},
  {name:'Kai',hero:'Swampert',deck:'control',arena:'Final nocturna',theme:'night'}];
 function newCup(seed,hero,deck,level){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2-level,results:[],state:'active'}}
-function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=rivals[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=Math.min(2,Math.max(0,c.level+(c.stage<2?-1:c.stage===4?1:0)));g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0};g.arena=r.theme;g.rival=r.name;return g}
+function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=rivals[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=c.level===0?(c.stage===4?1:0):c.level===1?(c.stage<2?0:1):(c.stage<2?1:2);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0};g.arena=r.theme;g.rival=r.name;return g}
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
-return {presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

@@ -1,0 +1,197 @@
+(function(root,factory){const v=factory();if(typeof module==='object')module.exports=v;else root.Engine=v})(globalThis,()=>{
+const units={
+Lucario:{id:448,cost:0,hp:30,atk:5,range:1,rate:2,role:'Capitán · luchador',power:'Esfera aural',desc:'Cada tres golpes, 6 de daño adicional al objetivo.'},
+Gardevoir:{id:282,cost:0,hp:27,atk:3,range:3,rate:2,role:'Capitana · apoyo',power:'Pulso sanador',desc:'Cada tres ataques, cura 5 PS al aliado más herido.'},
+Swampert:{id:260,cost:0,hp:40,atk:4,range:1,rate:3,role:'Capitán · tanque',power:'Terremoto',desc:'Cada tres ataques, causa 5 de daño a enemigos adyacentes.'},
+Scyther:{id:123,cost:3,hp:17,atk:3,range:1,rate:1,role:'Asalto',power:'Tajo doble',desc:'Ataca más rápido; cada cuarto golpe inflige 3 extra.'},
+Snorlax:{id:143,cost:4,hp:37,atk:4,range:1,rate:3,role:'Tanque',power:'Descanso',desc:'Cada dos ataques, recupera 6 PS.'},
+Greninja:{id:658,cost:3,hp:15,atk:4,range:3,rate:2,role:'Tirador',power:'Shuriken',desc:'Cada tercer ataque, alcanza también a un segundo rival.'},
+Ampharos:{id:181,cost:3,hp:19,atk:4,range:3,rate:3,role:'Control',power:'Onda trueno',desc:'Cada segundo ataque retrasa un turno al objetivo.'},
+Mamoswine:{id:473,cost:4,hp:31,atk:5,range:1,rate:3,role:'Embestida',power:'Colmillo hielo',desc:'El primer golpe causa 7 extra y retrasa al objetivo.'},
+Sylveon:{id:700,cost:3,hp:18,atk:3,range:2,rate:2,role:'Apoyo',power:'Deseo',desc:'Cada dos ataques cura 5 PS al aliado más herido.'},
+Breloom:{id:286,cost:2,hp:15,atk:4,range:1,rate:2,role:'Luchador',power:'Espora',desc:'Cada tercer ataque retrasa un turno al objetivo.'},
+Magneton:{id:82,cost:2,hp:13,atk:3,range:3,rate:2,role:'Tirador',power:'Chispa',desc:'Cada tercer ataque asesta 3 de daño extra.'},
+Absol:{id:359,cost:3,hp:14,atk:5,range:1,rate:2,role:'Asesino',power:'Golpe bajo',desc:'Primer ataque: 8 extra y aprovecha la primera apertura.'},
+};
+const heroes=Object.keys(units).filter(n=>!units[n].cost), minis=Object.keys(units).filter(n=>units[n].cost);
+const clone=o=>JSON.parse(JSON.stringify(o));function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function offer(seed,deck=minis){let r=rng(seed),list=[...deck];for(let i=list.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,4)}
+const maxEnergy=12,price=(p,n)=>{let u=p.team.find(x=>x.name===n);return u?units[n].cost:units[n].cost};
+function validDeck(deck){return Array.isArray(deck)&&deck.length===5&&new Set(deck).size===5&&deck.every(n=>minis.includes(n))}
+const decks={balanced:['Snorlax','Greninja','Ampharos','Breloom','Magneton'],assault:['Scyther','Absol','Mamoswine','Breloom','Greninja'],control:['Mamoswine','Ampharos','Sylveon','Magneton','Snorlax']};
+function side(hero,seed,deck){let d=validDeck(deck)?[...deck]:null;return {hero,energy:6,team:[{name:hero,star:0,x:2,y:1}],offers:offer(seed,d||minis),rerolls:0,seed,...(d?{deck:d}:{})}}
+function fresh(a,b,seed,deckA,deckB){return {round:1,score:[0,0],seed,teams:[side(a,seed,deckA),side(b,seed,deckB)],phase:'prep',mode:'ai',difficulty:1,active:0,winner:null,last:null,history:[]}}
+function canBuy(p,n){let u=p.team.find(x=>x.name===n);return minis.includes(n)&&p.offers.includes(n)&&p.energy>=price(p,n)&&(!u?p.team.length<6:u.star<2)}
+function buy(p,n){if(!canBuy(p,n))return false;let u=p.team.find(x=>x.name===n);p.energy-=price(p,n);p.offers=p.offers.filter(x=>x!==n);if(u){u.star++;return true}let cells=[];for(let y of [0,1,2])for(let x of [2,1,3,0,4])if(!p.team.some(t=>t.x===x&&t.y===y))cells.push({x,y});let ranged=units[n].range>1;let candidates=cells.sort((a,b)=>(ranged?b.y-a.y:a.y-b.y)||Math.abs(a.x-2)-Math.abs(b.x-2));p.team.push({name:n,star:0,...candidates[0]});return true}
+function move(p,n,x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>4||y<0||y>2)return false;let a=p.team.find(t=>t.name===n);if(!a)return false;let b=p.team.find(t=>t.x===x&&t.y===y);if(b){b.x=a.x;b.y=a.y}a.x=x;a.y=y;return true}
+function reroll(p){if(p.rerolls>=2||p.energy<1)return false;p.energy--;p.rerolls++;p.offers=offer((p.seed+Math.imul(p.rerolls,137))>>>0,p.deck||minis);return true}
+function nextRound(g){if(g.winner!==null)return false;g.round++;g.active=0;g.phase='prep';for(let p of g.teams){p.energy=Math.min(maxEnergy,p.energy+6);p.seed=(g.seed+Math.imul(g.round,83492791))>>>0;p.offers=offer(p.seed,p.deck||minis);p.rerolls=0}return true}
+const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+const coords=(x,y,s)=>s===0?{x,y:3+y}:{x:4-x,y:2-y}; // front row y=0, center territory mirrored
+function battle(teams,seed,record=true){let r=rng(seed),a=[];for(let s=0;s<2;s++)for(let u of teams[s].team){let d=units[u.name];a.push({...u,...coords(u.x,u.y,s),side:s,uid:s+u.name,hp:d.hp+u.star*5,max:d.hp+u.star*5,atk:d.atk+u.star,cd:0,hits:0,priority:r()})}
+const frames=[], log=[];function snap(t,events){if(record)frames.push({t,units:a.map(({uid,name,side,x,y,hp,max,star})=>({uid,name,side,x,y,hp:Math.max(0,hp),max,star})),events})}
+function evt(events,type,u,v,n,label){events.push({type,from:u.uid,to:v.uid,n,label});if(record&&label)log.push({t,txt:u.name+' · '+label})}
+let t=0;snap(t,[]);let end=null;
+for(t=1;t<=44;t++){let events=[],alive=a.filter(u=>u.hp>0),damage={},heals={},stuns={},moves=[];
+if(!alive.some(u=>u.side===0)||!alive.some(u=>u.side===1))break;
+for(let u of alive){let d=units[u.name],enemy=alive.filter(v=>v.side!==u.side).sort((v,w)=>dist(u,v)-dist(u,w)||v.hp-w.hp||v.priority-w.priority);let target=enemy[0];if(u.cd>0){u.cd--;continue}if(!target)continue;
+if(dist(u,target)>d.range){let opts=[[u.x,u.y+1],[u.x,u.y-1],[u.x+1,u.y],[u.x-1,u.y]].filter(([x,y])=>x>=0&&x<5&&y>=0&&y<6&&!alive.some(v=>v.x===x&&v.y===y)).map(([x,y])=>({x,y})).sort((v,w)=>dist(v,target)-dist(w,target)||(u.side===0?v.x-w.x:w.x-v.x)||(u.side===0?v.y-w.y:w.y-v.y));if(opts.length&&dist(opts[0],target)<dist(u,target))moves.push({u,...opts[0]});else if(opts.length&&t%2===0)moves.push({u,...opts[0]});continue}
+u.hits++;u.cd=d.rate-1;let hit=u.atk, label='';
+if(u.name==='Lucario'&&u.hits%3===0){hit+=6;label=d.power}
+if(u.name==='Scyther'&&u.hits%4===0){hit+=3;label=d.power}
+if(u.name==='Magneton'&&u.hits%3===0){hit+=3;label=d.power}
+if(u.name==='Mamoswine'&&u.hits===1){hit+=7;stuns[target.uid]=1;label=d.power}
+if(u.name==='Absol'&&u.hits===1){hit+=8;label=d.power}
+if((u.name==='Ampharos'&&u.hits%2===0)||(u.name==='Breloom'&&u.hits%3===0)){stuns[target.uid]=1;label=d.power}
+if(u.name==='Greninja'&&u.hits%3===0&&enemy[1]){let v=enemy[1];damage[v.uid]=(damage[v.uid]||0)+u.atk;evt(events,'hit',u,v,u.atk,d.power)}
+if(u.name==='Swampert'&&u.hits%3===0){for(let v of enemy.filter(v=>dist(u,v)<=1)){damage[v.uid]=(damage[v.uid]||0)+5;evt(events,'hit',u,v,5,d.power)}}
+if((u.name==='Gardevoir'&&u.hits%3===0)||(u.name==='Sylveon'&&u.hits%2===0)||(u.name==='Snorlax'&&u.hits%2===0)){let v=u.name==='Snorlax'?u:alive.filter(v=>v.side===u.side).sort((v,w)=>(w.max-w.hp)-(v.max-v.hp))[0];let h=u.name==='Gardevoir'?5:u.name==='Sylveon'?5:6;heals[v.uid]=(heals[v.uid]||0)+h;evt(events,'heal',u,v,h,d.power)}
+damage[target.uid]=(damage[target.uid]||0)+hit;evt(events,'hit',u,target,hit,label);
+}
+for(let u of alive){u.hp=Math.min(u.max,u.hp+(heals[u.uid]||0)-(damage[u.uid]||0));u.cd+=stuns[u.uid]||0}
+let claimed=new Set();for(let m of moves.sort((v,w)=>v.u.priority-w.u.priority)){let k=m.x+','+m.y;if(m.u.hp>0&&!claimed.has(k)){claimed.add(k);m.u.x=m.x;m.u.y=m.y}}
+snap(t,events);if([0,1].some(s=>!a.some(u=>u.side===s&&u.hp>0)))break
+}
+let tally=[0,1].map(s=>a.filter(u=>u.side===s).reduce((sum,u)=>sum+Math.max(0,u.hp),0));
+let live=[0,1].map(s=>a.filter(u=>u.side===s&&u.hp>0).length);
+let ratio=[0,1].map(s=>tally[s]/a.filter(u=>u.side===s).reduce((sum,u)=>sum+u.max,0));
+let win=live[0]&&!live[1]?0:live[1]&&!live[0]?1:ratio[0]>ratio[1]?0:ratio[1]>ratio[0]?1:-1;
+return {win,frames,ticks:Math.min(t,44),live,ratio,log:log.slice(-30)}
+}
+
+
+// Presentation descriptions only: never used to calculate combat.
+const fxProfiles={
+ Lucario:{basic:['punch','#a9d8ff','Golpe de lucha'],special:['aura','#45d8ff','Esfera Aural']},
+ Gardevoir:{basic:['psychic','#f9a2ff','Pulso psíquico'],special:['healPulse','#a2ffb7','Pulso Cura']},
+ Swampert:{basic:['mud','#d6ae6e','Golpe terrestre'],special:['quake','#f1bd76','Terremoto']},
+ Scyther:{basic:['slash','#e4ffe5','Corte'],special:['doubleSlash','#9cfe8e','Tajo doble']},
+ Snorlax:{basic:['punch','#ffdeae','Placaje'],special:['rest','#b7edff','Descanso']},
+ Greninja:{basic:['water','#62caff','Agua'],special:['shuriken','#75e9ff','Shuriken de Agua']},
+ Ampharos:{basic:['electric','#ffe96c','Descarga'],special:['thunderWave','#fff476','Onda Trueno']},
+ Mamoswine:{basic:['mud','#dab47e','Embestida'],special:['iceFang','#a3eaff','Colmillo Hielo']},
+ Sylveon:{basic:['fairy','#ffb9e8','Pulso de hada'],special:['wish','#ffd3f1','Deseo']},
+ Breloom:{basic:['punch','#f0d9a1','Golpe de lucha'],special:['spore','#c9ed97','Espora']},
+ Magneton:{basic:['electric','#ffe370','Descarga'],special:['spark','#fff8b6','Chispa']},
+ Absol:{basic:['shadowSlash','#c0a3ff','Corte oscuro'],special:['suckerPunch','#d3a6ff','Golpe Bajo']}
+};
+function moveStyle(c){
+ const p=fxProfiles[c.name];const special=Array.isArray(c.labels)&&c.labels.length>0;
+ const row=p?(special?p.special:p.basic):['punch','#fff0d4','Golpe'];
+ return {key:row[0],color:row[1],label:row[2],special};
+}
+function combatCues(frame){
+ const byId=new Map(frame.units.map(u=>[u.uid,u])), grouped=new Map();
+ for(const e of frame.events||[]){
+  const from=byId.get(e.from),to=byId.get(e.to);
+  if(!from||!to||!Number.isFinite(e.n)||!['hit','heal'].includes(e.type))continue;
+  const key=e.from+'|'+e.to+'|'+e.type;
+  if(!grouped.has(key))grouped.set(key,{from:from.uid,to:to.uid,name:from.name,target:to.name,side:from.side,targetSide:to.side,type:e.type,n:0,labels:[],x1:from.x,y1:from.y,x2:to.x,y2:to.y,ko:to.hp===0,range:units[from.name].range});
+  const c=grouped.get(key);c.n+=e.n;if(e.label&&!c.labels.includes(e.label))c.labels.push(e.label);
+ }
+ return [...grouped.values()];
+}
+// A tick is simultaneous in battle(). For replay, stage its attacks using the
+// pre-tick snapshot, then reveal real final HP/positions in a separate phase.
+// Pure read-only projection; compatible with saved combat frames.
+function battleScene(frames,index){
+ const f=frames[index],prev=frames[index-1],before=prev||f;
+ const prior=new Map(before.units.map(u=>[u.uid,u]));
+ const events=(f.events||[]).filter(e=>prior.get(e.from)?.hp>0&&prior.get(e.to)?.hp>0);
+ const cues=combatCues({...f,events}).map(c=>{
+  const a=prior.get(c.from),b=prior.get(c.to);
+  return {...c,x1:a.x,y1:a.y,x2:b.x,y2:b.y};
+ });
+ const casualties=prev?f.units.filter(u=>u.hp===0&&prior.get(u.uid)?.hp>0):[];
+ return {before:before.units,after:f.units,events,cues,casualties};
+}
+// Playback only: group simultaneous targets of a single move, without changing battle frames.
+// Read-only post-round analytics. All attack/healing values are the nominal engine events.
+function battleReport(out){
+ const frames=out?.frames;if(!Array.isArray(frames)||!frames.length)return null;
+ const first=frames[0],last=frames.at(-1),stats=new Map();
+ for(const u of first.units||[])stats.set(u.uid,{uid:u.uid,name:u.name,side:u.side,star:u.star||0,max:u.max,hp:u.hp,damage:0,received:0,heals:0,receivedHeal:0,actions:0,specials:0});
+ for(const f of frames){
+  const moves=new Set(),powers=new Set();
+  for(const e of combatCues(f)){
+   const a=stats.get(e.from),b=stats.get(e.to);if(!a||!b)continue;
+   if(e.type==='hit'){a.damage+=e.n;b.received+=e.n}
+   if(e.type==='heal'){a.heals+=e.n;b.receivedHeal+=e.n}
+   const key=e.from+'|'+moveStyle(e).key+'|'+e.type;
+   if(!moves.has(key)){a.actions++;moves.add(key)}
+   if(moveStyle(e).special&&!powers.has(key)){a.specials++;powers.add(key)}
+  }
+ }
+ for(const u of last.units||[]){const x=stats.get(u.uid);if(x)x.hp=u.hp}
+ return [0,1].map(side=>{
+  let members=[...stats.values()].filter(u=>u.side===side).sort((a,b)=>(units[a.name].cost>0)-(units[b.name].cost>0)||(b.damage+b.heals-a.damage-a.heals)||a.name.localeCompare(b.name));
+  return {members,damage:members.reduce((n,u)=>n+u.damage,0),heals:members.reduce((n,u)=>n+u.heals,0),survivors:members.filter(u=>u.hp>0).length};
+ });
+}
+function playbackPlan(cues,clear=true,delay=760){
+ if(!clear||delay<=250||cues.length<2)return [{indices:cues.map((_,i)=>i),ms:delay}];
+ const byMove=new Map();
+ cues.forEach((c,i)=>{const key=c.from+'|'+moveStyle(c).key+'|'+c.type;
+  if(!byMove.has(key))byMove.set(key,[]);byMove.get(key).push(i);
+ });
+ const groups=[...byMove.values()];
+ // Long enough to read an individual effect; large battles remain bounded by 3x.
+ const ms=groups.length===1?delay:Math.max(delay===1400?620:400,Math.round(delay/groups.length));
+ return groups.map(indices=>({indices,ms}));
+}
+// The same simultaneous turn can be presented as one real-time impact or
+// smaller groups. If HP could reach zero, all actions involving that unit
+// must share a group; otherwise a sequential replay would show a false KO
+// (or a dead actor still launching an attack).
+function presentationPlan(scene,clear=true,delay=600){
+ const plan=playbackPlan(scene.cues,clear,delay);
+ if(plan.length<2)return plan;
+ const parent=plan.map((_,i)=>i);
+ const root=i=>{while(parent[i]!==i)i=parent[i];return i};
+ const join=(a,b)=>{a=root(a);b=root(b);if(a!==b)parent[Math.max(a,b)]=Math.min(a,b)};
+ for(const u of scene.before){
+  if(u.hp<=0)continue;
+  const damage=scene.cues.reduce((n,c)=>n+(c.to===u.uid&&c.type==='hit'?c.n:0),0);
+  if(damage<u.hp)continue;
+  const groups=plan.map((x,j)=>x.indices.some(i=>scene.cues[i].from===u.uid||scene.cues[i].to===u.uid)?j:-1).filter(j=>j>=0);
+  for(let j=1;j<groups.length;j++)join(groups[0],groups[j]);
+ }
+ const batches=new Map();
+ plan.forEach((g,i)=>{const k=root(i);if(!batches.has(k))batches.set(k,[]);batches.get(k).push(...g.indices)});
+ const ms=batches.size===1?delay:Math.max(delay>=1200?620:400,Math.round(delay/batches.size));
+ return [...batches.values()].map(indices=>({indices:indices.sort((a,b)=>a-b),ms}));
+}
+function projectedVitals(scene,indices){
+ const changes=new Map();
+ for(const i of indices){const c=scene.cues[i];if(c)changes.set(c.to,(changes.get(c.to)||0)+(c.type==='heal'?c.n:-c.n))}
+ return scene.before.map(u=>({...u,hp:Math.max(0,Math.min(u.max,u.hp+(changes.get(u.uid)||0)))}));
+}
+// UI replay cursor: a settled turn never plays again on Continue.
+function resumeReplayCursor(frame,slice,count,last){
+ if(slice<0||slice>=count){
+  return frame<last?{frame:frame+1,slice:0,playing:true}:{frame,slice:-1,playing:false};
+ }
+ return {frame,slice,playing:true};
+}
+function ai(p,op,level,seed){let rnd=rng(seed);let attempts=0;while(attempts++<8){let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length){if(level>0&&p.energy>=3&&reroll(p))continue;break}
+let score=n=>{let u=units[n],already=p.team.find(x=>x.name===n),ranged=p.team.filter(x=>units[x.name].range>1).length,tanks=p.team.filter(x=>units[x.name].hp>=28).length;return (u.hp*.17+u.atk*2+(u.range>1?2:0))/u.cost+(already?0.25:1)+(u.range>1&&ranged===0?2:0)+(u.hp>=28&&!tanks?1.8:0)+(level===2&&n==='Ampharos'?1:0)+rnd()*(level===0?9:level===1?2:.4)};
+let choices=opts.map(n=>[n,score(n)]).sort((a,b)=>b[1]-a[1]);buy(p,choices[0][0])}
+if(level===0){for(let u of [...p.team])move(p,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));return}
+let formation=p.team.slice().sort((a,b)=>units[a.name].range-units[b.name].range||units[b.name].hp-units[a.name].hp);let slots=[[2,0],[1,0],[3,0],[0,0],[4,0],[2,1],[1,1],[3,1],[2,2],[0,1],[4,1]];
+for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,formation.indexOf(u)).some(v=>v.x===x&&v.y===y));let [x,y]=available.sort((a,b)=>{let s=v=>units[u.name].range>1?(2-v[1])*10+Math.abs(v[0]-2):v[1]*10+Math.abs(v[0]-2);return s(a)-s(b)})[0];move(p,u.name,x,y)}
+if(level===2&&op){let best=battle([op,p],seed,false).ratio;let val=best[1]-best[0];let bp=clone(p);for(let i=0;i<18;i++){let c=clone(p),u=c.team[Math.floor(rnd()*c.team.length)];move(c,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));let a=battle([op,c],seed,false).ratio;let v=a[1]-a[0];if(v>val){val=v;bp=c}}p.team=bp.team}
+}
+function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';if(g.score[0]>=3||g.score[1]>=3||g.round>=9)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
+const rivals=[
+ {name:'Mina',hero:'Gardevoir',deck:'control',arena:'Pradera',theme:'meadow'},
+ {name:'Roco',hero:'Swampert',deck:'balanced',arena:'Cantera',theme:'stone'},
+ {name:'Ámbar',hero:'Lucario',deck:'assault',arena:'Volcán',theme:'ember'},
+ {name:'Nerea',hero:'Gardevoir',deck:'balanced',arena:'Cala',theme:'reef'},
+ {name:'Kai',hero:'Swampert',deck:'control',arena:'Final nocturna',theme:'night'}];
+function newCup(seed,hero,deck,level){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2-level,results:[],state:'active'}}
+function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=rivals[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=Math.min(2,Math.max(0,c.level+(c.stage<2?-1:c.stage===4?1:0)));g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0};g.arena=r.theme;g.rival=r.name;return g}
+function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
+function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
+function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
+return {presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+});

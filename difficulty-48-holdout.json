@@ -1,0 +1,106 @@
+{
+  "base": 2726605593,
+  "M": 540,
+  "difficulty": [
+    {
+      "policy": "normal",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.8898148148148148,
+          "matches": 1080
+        },
+        {
+          "level": 1,
+          "score": 0.6212962962962963,
+          "matches": 1080
+        },
+        {
+          "level": 2,
+          "score": 0.22685185185185186,
+          "matches": 1080
+        }
+      ]
+    },
+    {
+      "policy": "aggression",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.7064814814814815,
+          "matches": 1080
+        },
+        {
+          "level": 1,
+          "score": 0.43703703703703706,
+          "matches": 1080
+        },
+        {
+          "level": 2,
+          "score": 0.18055555555555555,
+          "matches": 1080
+        }
+      ]
+    },
+    {
+      "policy": "support",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.8888888888888888,
+          "matches": 1080
+        },
+        {
+          "level": 1,
+          "score": 0.6925925925925925,
+          "matches": 1080
+        },
+        {
+          "level": 2,
+          "score": 0.45092592592592595,
+          "matches": 1080
+        }
+      ]
+    },
+    {
+      "policy": "beginner",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.7592592592592593,
+          "matches": 1080
+        },
+        {
+          "level": 1,
+          "score": 0.4675925925925926,
+          "matches": 1080
+        },
+        {
+          "level": 2,
+          "score": 0.20925925925925926,
+          "matches": 1080
+        }
+      ]
+    },
+    {
+      "policy": "advised",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.6953703703703704,
+          "matches": 1080
+        },
+        {
+          "level": 1,
+          "score": 0.4287037037037037,
+          "matches": 1080
+        },
+        {
+          "level": 2,
+          "score": 0.1824074074074074,
+          "matches": 1080
+        }
+      ]
+    }
+  ]
+}

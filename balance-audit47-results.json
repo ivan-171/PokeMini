@@ -1,0 +1,1192 @@
+{
+  "base": 1654693395,
+  "N": 120,
+  "M": 320,
+  "matrixGames": 25920,
+  "difficultyGames": 5760,
+  "swapBattles": 30720,
+  "matrix": {
+    "normal": [
+      {
+        "a": "Lucario/balanced",
+        "b": "Lucario/assault",
+        "score": 0.375,
+        "lo": 0.2887928850577479,
+        "hi": 0.4612071149422521,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Lucario/control",
+        "score": 0.39166666666666666,
+        "lo": 0.3039642211235214,
+        "hi": 0.47936911220981193,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/balanced",
+        "score": 0.48333333333333334,
+        "lo": 0.39429900786775174,
+        "hi": 0.5723676587989149,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/assault",
+        "score": 0.3416666666666667,
+        "lo": 0.25885508432497584,
+        "hi": 0.4244782490083575,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/control",
+        "score": 0.44166666666666665,
+        "lo": 0.3532006915227169,
+        "hi": 0.5301326418106164,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/balanced",
+        "score": 0.4166666666666667,
+        "lo": 0.3288492684768057,
+        "hi": 0.5044840648565276,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/assault",
+        "score": 0.49583333333333335,
+        "lo": 0.4071301029981566,
+        "hi": 0.5845365636685101,
+        "orientation": 0.025
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/control",
+        "score": 0.5166666666666667,
+        "lo": 0.42839095479080846,
+        "hi": 0.604942378542525,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Lucario/control",
+        "score": 0.29583333333333334,
+        "lo": 0.2142387573089351,
+        "hi": 0.3774279093577316,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/balanced",
+        "score": 0.5333333333333333,
+        "lo": 0.44674996461530475,
+        "hi": 0.619916702051362,
+        "orientation": -0.03333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/assault",
+        "score": 0.7208333333333333,
+        "lo": 0.6423477387181971,
+        "hi": 0.7993189279484696,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/control",
+        "score": 0.5208333333333334,
+        "lo": 0.432968082593455,
+        "hi": 0.6086985840732118,
+        "orientation": 0.025
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/balanced",
+        "score": 0.5666666666666667,
+        "lo": 0.47763234120108505,
+        "hi": 0.6557009921322483,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/assault",
+        "score": 0.275,
+        "lo": 0.19908066716547615,
+        "hi": 0.3509193328345239,
+        "orientation": 0.03333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/control",
+        "score": 0.2875,
+        "lo": 0.209128743013981,
+        "hi": 0.36587125698601897,
+        "orientation": -0.025
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/balanced",
+        "score": 0.6708333333333333,
+        "lo": 0.5868023613743822,
+        "hi": 0.7548643052922843,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/assault",
+        "score": 0.5583333333333333,
+        "lo": 0.47140112324796396,
+        "hi": 0.6452655434187027,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/control",
+        "score": 0.6875,
+        "lo": 0.6054396742705495,
+        "hi": 0.7695603257294505,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/balanced",
+        "score": 0.4666666666666667,
+        "lo": 0.37703007283218204,
+        "hi": 0.5563032605011513,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/assault",
+        "score": 0.7125,
+        "lo": 0.6332752328782836,
+        "hi": 0.7917247671217165,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/control",
+        "score": 0.7541666666666667,
+        "lo": 0.6772389673962954,
+        "hi": 0.8310943659370379,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Gardevoir/assault",
+        "score": 0.6791666666666667,
+        "lo": 0.5965075015263186,
+        "hi": 0.7618258318070148,
+        "orientation": 0.025
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Gardevoir/control",
+        "score": 0.3541666666666667,
+        "lo": 0.26941843322256814,
+        "hi": 0.4389149001107652,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/balanced",
+        "score": 0.5708333333333333,
+        "lo": 0.4822818730906523,
+        "hi": 0.6593847935760143,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/assault",
+        "score": 0.75,
+        "lo": 0.6730686580609111,
+        "hi": 0.8269313419390889,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/control",
+        "score": 0.5291666666666667,
+        "lo": 0.4398589351142827,
+        "hi": 0.6184743982190506,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Gardevoir/control",
+        "score": 0.25,
+        "lo": 0.1730686580609111,
+        "hi": 0.3269313419390889,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/balanced",
+        "score": 0.5541666666666667,
+        "lo": 0.46523626684145564,
+        "hi": 0.6430970664918777,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/assault",
+        "score": 0.4875,
+        "lo": 0.39958373524857227,
+        "hi": 0.5754162647514277,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/control",
+        "score": 0.2916666666666667,
+        "lo": 0.21166401148197106,
+        "hi": 0.3716693218513623,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/balanced",
+        "score": 0.3958333333333333,
+        "lo": 0.3083516359011223,
+        "hi": 0.48331503076554433,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/assault",
+        "score": 0.7041666666666667,
+        "lo": 0.6225720906422685,
+        "hi": 0.785761242691065,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/control",
+        "score": 0.3125,
+        "lo": 0.2304396742705494,
+        "hi": 0.3945603257294506,
+        "orientation": 0.025
+      },
+      {
+        "a": "Swampert/balanced",
+        "b": "Swampert/assault",
+        "score": 0.55,
+        "lo": 0.46213156001670436,
+        "hi": 0.6378684399832958,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Swampert/balanced",
+        "b": "Swampert/control",
+        "score": 0.4708333333333333,
+        "lo": 0.3822818730906523,
+        "hi": 0.5593847935760143,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Swampert/assault",
+        "b": "Swampert/control",
+        "score": 0.175,
+        "lo": 0.1097525073729446,
+        "hi": 0.24024749262705536,
+        "orientation": -0.03333333333333333
+      }
+    ],
+    "aggression": [
+      {
+        "a": "Lucario/balanced",
+        "b": "Lucario/assault",
+        "score": 0.3333333333333333,
+        "lo": 0.2518728091914887,
+        "hi": 0.41479385747517794,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Lucario/control",
+        "score": 0.32083333333333336,
+        "lo": 0.23899185376595397,
+        "hi": 0.4026748129007127,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/balanced",
+        "score": 0.9833333333333333,
+        "lo": 0.9603317704424157,
+        "hi": 1.0063348962242509,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/assault",
+        "score": 1,
+        "lo": 1,
+        "hi": 1,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/control",
+        "score": 0.425,
+        "lo": 0.337707500939904,
+        "hi": 0.512292499060096,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/balanced",
+        "score": 0.8125,
+        "lo": 0.7478609190635129,
+        "hi": 0.8771390809364871,
+        "orientation": -0.025
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/assault",
+        "score": 0.975,
+        "lo": 0.9469485766325276,
+        "hi": 1.0030514233674723,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/control",
+        "score": 0.4083333333333333,
+        "lo": 0.320784392771702,
+        "hi": 0.49588227389496464,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Lucario/control",
+        "score": 0.04583333333333333,
+        "lo": 0.00916539663518591,
+        "hi": 0.08250127003148075,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/balanced",
+        "score": 0.32916666666666666,
+        "lo": 0.24675195535537908,
+        "hi": 0.41158137797795424,
+        "orientation": -0.025
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/assault",
+        "score": 0.9833333333333333,
+        "lo": 0.9603317704424157,
+        "hi": 1.0063348962242509,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/control",
+        "score": 0.15416666666666667,
+        "lo": 0.08980564194465052,
+        "hi": 0.21852769138868283,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/balanced",
+        "score": 0.1,
+        "lo": 0.04609812837474118,
+        "hi": 0.15390187162525884,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/assault",
+        "score": 0.8083333333333333,
+        "lo": 0.7478649545176143,
+        "hi": 0.8688017121490524,
+        "orientation": 0.06666666666666667
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/control",
+        "score": 0.1875,
+        "lo": 0.12081244199884912,
+        "hi": 0.2541875580011509,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/balanced",
+        "score": 0.9041666666666667,
+        "lo": 0.8545585125561944,
+        "hi": 0.9537748207771389,
+        "orientation": -0.025
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/assault",
+        "score": 0.9583333333333334,
+        "lo": 0.9224299590130596,
+        "hi": 0.9942367076536072,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/control",
+        "score": 0.65,
+        "lo": 0.5650898975963633,
+        "hi": 0.7349101024036367,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/balanced",
+        "score": 0.6333333333333333,
+        "lo": 0.5467499646153047,
+        "hi": 0.7199167020513619,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/assault",
+        "score": 0.95,
+        "lo": 0.9125981021767035,
+        "hi": 0.9874018978232965,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/control",
+        "score": 0.4354166666666667,
+        "lo": 0.35815909464527496,
+        "hi": 0.5126742386880584,
+        "orientation": 0.020833333333333332
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Gardevoir/assault",
+        "score": 0.9416666666666667,
+        "lo": 0.8995562453709903,
+        "hi": 0.983777087962343,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Gardevoir/control",
+        "score": 0.18333333333333332,
+        "lo": 0.11381077856932141,
+        "hi": 0.2528558880973452,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/balanced",
+        "score": 0.05,
+        "lo": 0.010841198119632384,
+        "hi": 0.08915880188036762,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/assault",
+        "score": 0.4,
+        "lo": 0.31197861222474194,
+        "hi": 0.4880213877752581,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/control",
+        "score": 0.08333333333333333,
+        "lo": 0.035047690871273705,
+        "hi": 0.13161897579539295,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Gardevoir/control",
+        "score": 0.13333333333333333,
+        "lo": 0.07565425725722524,
+        "hi": 0.19101240940944142,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/balanced",
+        "score": 0,
+        "lo": 0,
+        "hi": 0,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/assault",
+        "score": 0.7458333333333333,
+        "lo": 0.6752904223671583,
+        "hi": 0.8163762442995084,
+        "orientation": 0.025
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/control",
+        "score": 0.03333333333333333,
+        "lo": 0.0032384941344735275,
+        "hi": 0.06342817253219314,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/balanced",
+        "score": 0.37916666666666665,
+        "lo": 0.2923796367480693,
+        "hi": 0.465953696585264,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/assault",
+        "score": 0.9916666666666667,
+        "lo": 0.9753333333333334,
+        "hi": 1.008,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/control",
+        "score": 0.44583333333333336,
+        "lo": 0.3631741681929852,
+        "hi": 0.5284924984736815,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Swampert/balanced",
+        "b": "Swampert/assault",
+        "score": 0.9916666666666667,
+        "lo": 0.9753333333333334,
+        "hi": 1.008,
+        "orientation": 0
+      },
+      {
+        "a": "Swampert/balanced",
+        "b": "Swampert/control",
+        "score": 0.22916666666666666,
+        "lo": 0.1549986781347143,
+        "hi": 0.303334655198619,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Swampert/assault",
+        "b": "Swampert/control",
+        "score": 0.020833333333333332,
+        "lo": -0.003482971479252032,
+        "hi": 0.0451496381459187,
+        "orientation": 0.008333333333333333
+      }
+    ],
+    "support": [
+      {
+        "a": "Lucario/balanced",
+        "b": "Lucario/assault",
+        "score": 0.7375,
+        "lo": 0.658871717157596,
+        "hi": 0.8161282828424041,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Lucario/control",
+        "score": 0.26666666666666666,
+        "lo": 0.1872123183649388,
+        "hi": 0.34612101496839454,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/balanced",
+        "score": 0.45,
+        "lo": 0.3636759411446907,
+        "hi": 0.5363240588553093,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/assault",
+        "score": 0.5333333333333333,
+        "lo": 0.44445021260545386,
+        "hi": 0.6222164540612128,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Gardevoir/control",
+        "score": 0.15416666666666667,
+        "lo": 0.08980564194465052,
+        "hi": 0.21852769138868283,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/balanced",
+        "score": 0.4375,
+        "lo": 0.3518309205344741,
+        "hi": 0.5231690794655259,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/assault",
+        "score": 0.8291666666666667,
+        "lo": 0.7630530661752803,
+        "hi": 0.8952802671580531,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/balanced",
+        "b": "Swampert/control",
+        "score": 0.3458333333333333,
+        "lo": 0.2615625958882244,
+        "hi": 0.43010407077844226,
+        "orientation": -0.025
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Lucario/control",
+        "score": 0.058333333333333334,
+        "lo": 0.016222912037657057,
+        "hi": 0.10044375462900962,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/balanced",
+        "score": 0.19166666666666668,
+        "lo": 0.12385816082814899,
+        "hi": 0.25947517250518437,
+        "orientation": 0.03333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/assault",
+        "score": 0.15,
+        "lo": 0.08797596923645754,
+        "hi": 0.21202403076354245,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Gardevoir/control",
+        "score": 0.041666666666666664,
+        "lo": 0.00576329234639282,
+        "hi": 0.07757004098694051,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/balanced",
+        "score": 0.22916666666666666,
+        "lo": 0.15409736317451092,
+        "hi": 0.3042359701588224,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/assault",
+        "score": 0.4166666666666667,
+        "lo": 0.33438467108205766,
+        "hi": 0.4989486622512757,
+        "orientation": 0.025
+      },
+      {
+        "a": "Lucario/assault",
+        "b": "Swampert/control",
+        "score": 0.125,
+        "lo": 0.0667215944880129,
+        "hi": 0.1832784055119871,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/balanced",
+        "score": 0.8833333333333333,
+        "lo": 0.8280354472150527,
+        "hi": 0.9386312194516139,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/assault",
+        "score": 0.9291666666666667,
+        "lo": 0.8853154438950941,
+        "hi": 0.9730178894382393,
+        "orientation": 0.025
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Gardevoir/control",
+        "score": 0.38333333333333336,
+        "lo": 0.2967499646153048,
+        "hi": 0.46991670205136193,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/balanced",
+        "score": 0.9083333333333333,
+        "lo": 0.8564878489748473,
+        "hi": 0.9601788176918193,
+        "orientation": 0
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/assault",
+        "score": 0.9791666666666666,
+        "lo": 0.9548503618540812,
+        "hi": 1.003482971479252,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Lucario/control",
+        "b": "Swampert/control",
+        "score": 0.44583333333333336,
+        "lo": 0.363991853765954,
+        "hi": 0.5276748129007127,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Gardevoir/assault",
+        "score": 0.9583333333333334,
+        "lo": 0.9224299590130596,
+        "hi": 0.9942367076536072,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Gardevoir/control",
+        "score": 0.3,
+        "lo": 0.21848445354580825,
+        "hi": 0.3815155464541917,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/balanced",
+        "score": 0.65,
+        "lo": 0.5643014860448698,
+        "hi": 0.7356985139551302,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/assault",
+        "score": 0.975,
+        "lo": 0.9469485766325276,
+        "hi": 1.0030514233674723,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/balanced",
+        "b": "Swampert/control",
+        "score": 0.09166666666666666,
+        "lo": 0.042484000609173636,
+        "hi": 0.14084933272415967,
+        "orientation": 0.016666666666666666
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Gardevoir/control",
+        "score": 0.14583333333333334,
+        "lo": 0.08295227276834465,
+        "hi": 0.20871439389832203,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/balanced",
+        "score": 0.6,
+        "lo": 0.5119786122247418,
+        "hi": 0.6880213877752581,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/assault",
+        "score": 0.9958333333333333,
+        "lo": 0.9876666666666667,
+        "hi": 1.004,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/assault",
+        "b": "Swampert/control",
+        "score": 0.07916666666666666,
+        "lo": 0.03135342363557405,
+        "hi": 0.12697990969775927,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/balanced",
+        "score": 0.9333333333333333,
+        "lo": 0.888515036416091,
+        "hi": 0.9781516302505757,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/assault",
+        "score": 0.9833333333333333,
+        "lo": 0.9603317704424157,
+        "hi": 1.0063348962242509,
+        "orientation": 0
+      },
+      {
+        "a": "Gardevoir/control",
+        "b": "Swampert/control",
+        "score": 0.5375,
+        "lo": 0.4498135320208034,
+        "hi": 0.6251864679791965,
+        "orientation": -0.008333333333333333
+      },
+      {
+        "a": "Swampert/balanced",
+        "b": "Swampert/assault",
+        "score": 0.9208333333333333,
+        "lo": 0.8730200903022407,
+        "hi": 0.9686465763644259,
+        "orientation": 0.008333333333333333
+      },
+      {
+        "a": "Swampert/balanced",
+        "b": "Swampert/control",
+        "score": 0.11666666666666667,
+        "lo": 0.06016564001164123,
+        "hi": 0.1731676933216921,
+        "orientation": -0.016666666666666666
+      },
+      {
+        "a": "Swampert/assault",
+        "b": "Swampert/control",
+        "score": 0.020833333333333332,
+        "lo": -0.003482971479252032,
+        "hi": 0.0451496381459187,
+        "orientation": -0.008333333333333333
+      }
+    ]
+  },
+  "agg": {
+    "normal": [
+      {
+        "tag": "Lucario/control",
+        "score": 0.6453125
+      },
+      {
+        "tag": "Swampert/control",
+        "score": 0.5828125
+      },
+      {
+        "tag": "Gardevoir/balanced",
+        "score": 0.5244791666666667
+      },
+      {
+        "tag": "Gardevoir/control",
+        "score": 0.5197916666666667
+      },
+      {
+        "tag": "Swampert/balanced",
+        "score": 0.50625
+      },
+      {
+        "tag": "Lucario/assault",
+        "score": 0.478125
+      },
+      {
+        "tag": "Lucario/balanced",
+        "score": 0.4328125
+      },
+      {
+        "tag": "Gardevoir/assault",
+        "score": 0.41041666666666665
+      },
+      {
+        "tag": "Swampert/assault",
+        "score": 0.4
+      }
+    ],
+    "aggression": [
+      {
+        "tag": "Lucario/control",
+        "score": 0.7705729166666667
+      },
+      {
+        "tag": "Swampert/control",
+        "score": 0.76953125
+      },
+      {
+        "tag": "Gardevoir/control",
+        "score": 0.6588541666666666
+      },
+      {
+        "tag": "Lucario/balanced",
+        "score": 0.6572916666666667
+      },
+      {
+        "tag": "Swampert/balanced",
+        "score": 0.6557291666666667
+      },
+      {
+        "tag": "Lucario/assault",
+        "score": 0.409375
+      },
+      {
+        "tag": "Gardevoir/balanced",
+        "score": 0.30520833333333336
+      },
+      {
+        "tag": "Swampert/assault",
+        "score": 0.14479166666666668
+      },
+      {
+        "tag": "Gardevoir/assault",
+        "score": 0.12864583333333332
+      }
+    ],
+    "support": [
+      {
+        "tag": "Gardevoir/control",
+        "score": 0.8036458333333333
+      },
+      {
+        "tag": "Swampert/control",
+        "score": 0.7796875
+      },
+      {
+        "tag": "Lucario/control",
+        "score": 0.7755208333333333
+      },
+      {
+        "tag": "Gardevoir/balanced",
+        "score": 0.55625
+      },
+      {
+        "tag": "Lucario/balanced",
+        "score": 0.46927083333333336
+      },
+      {
+        "tag": "Swampert/balanced",
+        "score": 0.40989583333333335
+      },
+      {
+        "tag": "Gardevoir/assault",
+        "score": 0.40625
+      },
+      {
+        "tag": "Lucario/assault",
+        "score": 0.184375
+      },
+      {
+        "tag": "Swampert/assault",
+        "score": 0.11510416666666666
+      }
+    ]
+  },
+  "difficulty": [
+    {
+      "policy": "normal",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.7796875,
+          "matches": 640
+        },
+        {
+          "level": 1,
+          "score": 0.47421875,
+          "matches": 640
+        },
+        {
+          "level": 2,
+          "score": 0.6234375,
+          "matches": 640
+        }
+      ]
+    },
+    {
+      "policy": "aggression",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.5390625,
+          "matches": 640
+        },
+        {
+          "level": 1,
+          "score": 0.35,
+          "matches": 640
+        },
+        {
+          "level": 2,
+          "score": 0.4234375,
+          "matches": 640
+        }
+      ]
+    },
+    {
+      "policy": "support",
+      "levels": [
+        {
+          "level": 0,
+          "score": 0.7953125,
+          "matches": 640
+        },
+        {
+          "level": 1,
+          "score": 0.671875,
+          "matches": 640
+        },
+        {
+          "level": 2,
+          "score": 0.70625,
+          "matches": 640
+        }
+      ]
+    }
+  ],
+  "swaps": [
+    {
+      "a": "Breloom",
+      "b": "Magneton",
+      "cost": 2,
+      "aScore": 0.341796875,
+      "bScore": 0.534375,
+      "delta": -0.192578125,
+      "lo": -0.23049835611095437,
+      "hi": -0.1546578938890456,
+      "contexts": 640
+    },
+    {
+      "a": "Scyther",
+      "b": "Greninja",
+      "cost": 3,
+      "aScore": 0.450390625,
+      "bScore": 0.66015625,
+      "delta": -0.209765625,
+      "lo": -0.246483847508739,
+      "hi": -0.17304740249126102,
+      "contexts": 640
+    },
+    {
+      "a": "Scyther",
+      "b": "Ampharos",
+      "cost": 3,
+      "aScore": 0.503125,
+      "bScore": 0.43125,
+      "delta": 0.071875,
+      "lo": 0.034580279192392774,
+      "hi": 0.10916972080760722,
+      "contexts": 640
+    },
+    {
+      "a": "Scyther",
+      "b": "Sylveon",
+      "cost": 3,
+      "aScore": 0.463671875,
+      "bScore": 0.5953125,
+      "delta": -0.131640625,
+      "lo": -0.16617640385520943,
+      "hi": -0.09710484614479059,
+      "contexts": 640
+    },
+    {
+      "a": "Scyther",
+      "b": "Absol",
+      "cost": 3,
+      "aScore": 0.479296875,
+      "bScore": 0.47421875,
+      "delta": 0.005078125,
+      "lo": -0.027991655375811924,
+      "hi": 0.038147905375811926,
+      "contexts": 640
+    },
+    {
+      "a": "Greninja",
+      "b": "Ampharos",
+      "cost": 3,
+      "aScore": 0.656640625,
+      "bScore": 0.3703125,
+      "delta": 0.286328125,
+      "lo": 0.2516740817552572,
+      "hi": 0.3209821682447428,
+      "contexts": 640
+    },
+    {
+      "a": "Greninja",
+      "b": "Sylveon",
+      "cost": 3,
+      "aScore": 0.622265625,
+      "bScore": 0.536328125,
+      "delta": 0.0859375,
+      "lo": 0.05190840427043715,
+      "hi": 0.11996659572956285,
+      "contexts": 640
+    },
+    {
+      "a": "Greninja",
+      "b": "Absol",
+      "cost": 3,
+      "aScore": 0.65625,
+      "bScore": 0.430859375,
+      "delta": 0.225390625,
+      "lo": 0.1865256363139263,
+      "hi": 0.2642556136860737,
+      "contexts": 640
+    },
+    {
+      "a": "Ampharos",
+      "b": "Sylveon",
+      "cost": 3,
+      "aScore": 0.388671875,
+      "bScore": 0.595703125,
+      "delta": -0.20703125,
+      "lo": -0.24317471797455387,
+      "hi": -0.17088778202544613,
+      "contexts": 640
+    },
+    {
+      "a": "Ampharos",
+      "b": "Absol",
+      "cost": 3,
+      "aScore": 0.42578125,
+      "bScore": 0.505859375,
+      "delta": -0.080078125,
+      "lo": -0.11654696683208893,
+      "hi": -0.04360928316791107,
+      "contexts": 640
+    },
+    {
+      "a": "Sylveon",
+      "b": "Absol",
+      "cost": 3,
+      "aScore": 0.58828125,
+      "bScore": 0.456640625,
+      "delta": 0.131640625,
+      "lo": 0.09456339875801331,
+      "hi": 0.1687178512419867,
+      "contexts": 640
+    },
+    {
+      "a": "Snorlax",
+      "b": "Mamoswine",
+      "cost": 4,
+      "aScore": 0.565625,
+      "bScore": 0.569140625,
+      "delta": -0.003515625,
+      "lo": -0.03635503008995471,
+      "hi": 0.029323780089954704,
+      "contexts": 640
+    }
+  ]
+}
