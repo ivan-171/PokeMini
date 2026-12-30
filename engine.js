@@ -234,7 +234,29 @@ function tacticalAdvice(p){
  let seed=(p.seed^Math.imul(p.energy+1,81239)^Math.imul(p.team.length+1,10103))>>>0;
  let c=clone(p);cpuBuy(c,seed,2,0,0,1);let n=opts.find(v=>!c.offers.includes(v))||opts[0];return {name:n,reason:coachReason(p,n)}
 }
-function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';if(g.score[0]>=3||g.score[1]>=3||g.round>=9)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
+// Fixed playable Academy situations. Each choice runs the same battle engine
+// as a normal duel, with the same seed and enemy. No points or roster changes.
+const lessonUnit=(name,x,y,star=0)=>({name,x,y,star});
+const academyLessons=[
+ {title:'Protege a tus tiradores',goal:'Mismo equipo. ¿Dónde colocas a Lucario?',seed:21917,
+  enemy:[lessonUnit('Lucario',2,0),lessonUnit('Scyther',1,0),lessonUnit('Greninja',3,2)],
+  choices:[{label:'Lucario delante',team:[lessonUnit('Lucario',2,0),lessonUnit('Greninja',1,2),lessonUnit('Magneton',3,2)]},{label:'Lucario detrás',team:[lessonUnit('Lucario',2,2),lessonUnit('Greninja',1,0),lessonUnit('Magneton',3,0)]}],
+  correct:0,tip:'El luchador recibe los primeros golpes. Los tiradores siguen atacando protegidos.'},
+ {title:'¿Una estrella o un refuerzo?',goal:'Te quedan 4 cristales. Elige cómo gastarlos.',seed:58201,
+  enemy:[lessonUnit('Lucario',2,0),lessonUnit('Scyther',1,0),lessonUnit('Snorlax',3,0)],
+  choices:[{label:'Mamoswine ★ · 4',team:[lessonUnit('Lucario',2,0),lessonUnit('Magneton',3,2),lessonUnit('Mamoswine',1,0,1)]},{label:'Snorlax · 4',team:[lessonUnit('Lucario',2,0),lessonUnit('Magneton',3,2),lessonUnit('Mamoswine',1,0),lessonUnit('Snorlax',3,0)]}],
+  correct:1,tip:'Por el mismo coste, aquí sumar a Snorlax protege al tirador y reparte los golpes. No siempre conviene concentrar cristales en una estrella.'},
+ {title:'Alcance frente a curación',goal:'El rival cura mucho. Elige tu refuerzo de 3 cristales.',seed:90473,
+  enemy:[lessonUnit('Gardevoir',2,0),lessonUnit('Sylveon',1,1)],
+  choices:[{label:'Greninja · distancia',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Greninja',1,2)]},{label:'Absol · primer golpe',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Absol',1,0)]}],
+  correct:0,tip:'Contra esta pareja, el daño repetido y el alcance de Greninja superan la curación. Absol destaca al abrir el combate, pero aquí necesita llegar al rival.'}
+];
+function academyBattle(index,choice){
+ const l=academyLessons[index];if(!l||!l.choices[choice])return null;
+ const teams=[{hero:l.choices[choice].team[0].name,team:clone(l.choices[choice].team)},{hero:l.enemy[0].name,team:clone(l.enemy)}];
+ return {teams,out:battle(teams,l.seed,true),lesson:l};
+}
+function settle(g,out){if(g.phase!=='prep')return false;if(out.win>=0)g.score[out.win]++;g.history.push(out.win);g.last=out;g.phase='result';let wins=g.matchType==='quick'&&!g.cup?1:3,limit=g.matchType==='quick'&&!g.cup?3:9;if(g.score[0]>=wins||g.score[1]>=wins||g.round>=limit)g.winner=g.score[0]===g.score[1]?-1:g.score[0]>g.score[1]?0:1;return true}
 const rivals=[
  {name:'Mina',hero:'Gardevoir',deck:'control',arena:'Pradera',theme:'meadow'},
  {name:'Roco',hero:'Swampert',deck:'balanced',arena:'Cantera',theme:'stone'},
@@ -244,7 +266,7 @@ const rivals=[
 function newCup(seed,hero,deck,level){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2-level,results:[],state:'active'}}
 function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=rivals[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=c.level===0?(c.stage===4?1:0):c.level===1?(c.stage<2?0:1):(c.stage<2?1:2);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0};g.arena=r.theme;g.rival=r.name;return g}
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
-function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
-function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
-return {tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,history:[]}}
+function recordMatch(p,g){if(!p||!g||g.academy||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:g.matchType==='quick'&&!g.cup?'quick':'classic'});p.history=p.history.slice(0,20);return true}
+return {academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

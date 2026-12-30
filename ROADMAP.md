@@ -3,8 +3,8 @@ Proceso por versión: plan → implementación → pruebas del motor, simulacion
 
 | Hito | Alcance y objetivo |
 |---|---|
-| 4.8 | Normal menos punitiva; Fácil más accesible; Difícil legal y realmente diferente. Compra recomendada y formación opcional reversible. Auditoría de dificultad, Copa, guardado y simulaciones comparadas. |
-| 5.0 | Academia interactiva y modo rápido: aprender jugando, con escenarios de posición, alcance, protección y estrellas; objetivo visible; feedback de por qué ganaste/perdiste; partida de 1–3 rondas sin alterar la clásica. |
+| 4.8 ✓ | Normal menos punitiva; Fácil más accesible; Difícil legal y realmente diferente. Compra recomendada y formación opcional reversible. Auditoría de dificultad, Copa, guardado y simulaciones comparadas. |
+| 5.0 ✓ | Academia interactiva y modo rápido: aprender jugando, con escenarios de posición, alcance, protección y estrellas; objetivo visible; feedback de por qué ganaste/perdiste; partida de 1–3 rondas sin alterar la clásica. |
 | 6.0 | Draft táctico y desafíos con presupuesto: ofertas equilibradas y decisiones diferentes con reglas breves. Simetría de lados y distribución de victorias por modo. |
 | 7.0 | Variedad de criaturas y composiciones: evaluar sustituciones del mismo coste con semillas nuevas; añadir minis variados y poderes gráficos reconocibles sin homogeneizar roles; evitar estadísticas arbitrarias. |
 | 8.0 | Copa y progresión: desafíos diarios/semilla, logros y récords que incentivan volver sin castigos; nuevos retos PvE con progresión clara y dificultades verificadas. |
