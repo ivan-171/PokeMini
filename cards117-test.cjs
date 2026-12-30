@@ -19,7 +19,7 @@ for(const [name,u] of Object.entries(E.units)){
 }
 a(s.includes("screen==='prep'?g?.teams?.[g.active]?.team.find"));a(s.includes("g.matchType!=='budget'"));a(s.includes("esc(st.reason||p.team.some(x=>x.name===n)?st.label:TACTICAL_CARD[n][1])"));
 const crypto=require('node:crypto');
-const keys=x=>[...x.matchAll(/['"]pokemini-[a-zA-Z0-9-]+['"]/g)].map(m=>m[0]).filter(k=>!k.includes('pokemini-first-guide-v120')).sort();
+const keys=x=>[...x.matchAll(/['"]pokemini-[a-zA-Z0-9-]+['"]/g)].map(m=>m[0]).filter(k=>!k.includes('pokemini-first-guide-v120')&&!k.includes('pokemini-stats-v122')).sort();
 a.equal(crypto.createHash('sha256').update(JSON.stringify(keys(s))).digest('hex'),'eee726b73136dd4ff46605cd9359a7a9f5777b7eebefc6f9db616bf33fb1d450');
 const js=s.slice(s.indexOf('<script>')+8,s.lastIndexOf('</script>')).replace('/*ENGINE*/','').replace('/*SPRITES*/','{}').replace('/*VFX_SPRITES*/','{}');
 // Parse each actual inline script in complete build.

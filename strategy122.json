@@ -1,0 +1,343 @@
+{
+  "method": "Paired independent seeds; same captain/deck/opponent policy and battle random seed, both mirrored player sides; both policies choose own offers only; same legal costs and reroll limit; ties count 0.5; approximate normal CI on seed-cluster paired outcome difference. Normal opponent does not use hidden player info. Not real player data. Hybrid recruits until 4 total then stars; all policies fall back to legal alternative.",
+  "calibration": {
+    "count": 600,
+    "rows": {
+      "recruit": {
+        "winEquivalent": 0.7991666666666667,
+        "ci95": [
+          0.7677993080999354,
+          0.830534025233398
+        ],
+        "spent": 18045,
+        "recruited": 5328,
+        "upgrades": 1031,
+        "rolls": 0,
+        "rounds": 3081,
+        "units": 13570,
+        "stars": 1238
+      },
+      "hybrid": {
+        "winEquivalent": 0.3308333333333333,
+        "ci95": [
+          0.2939776111072657,
+          0.3676890555594009
+        ],
+        "spent": 16739,
+        "recruited": 3776,
+        "upgrades": 2581,
+        "rolls": 0,
+        "rounds": 3003,
+        "units": 11031,
+        "stars": 3346
+      },
+      "stars": {
+        "winEquivalent": 0.2529166666666667,
+        "ci95": [
+          0.21891146673723294,
+          0.2869218665961004
+        ],
+        "spent": 16834,
+        "recruited": 3414,
+        "upgrades": 2918,
+        "rolls": 3,
+        "rounds": 3012,
+        "units": 10459,
+        "stars": 3929
+      }
+    },
+    "paired": {
+      "recruit-stars": {
+        "difference": 0.54625,
+        "ci95": [
+          0.5073210145819836,
+          0.5851789854180164
+        ]
+      },
+      "recruit-hybrid": {
+        "difference": 0.4683333333333333,
+        "ci95": [
+          0.4294566524077161,
+          0.5072100142589505
+        ]
+      },
+      "hybrid-stars": {
+        "difference": 0.07791666666666666,
+        "ci95": [
+          0.05430226099234328,
+          0.10153107234099004
+        ]
+      }
+    },
+    "strata": {
+      "captain:Lucario": {
+        "recruit": {
+          "n": 200,
+          "winEquivalent": 0.8475
+        },
+        "hybrid": {
+          "n": 200,
+          "winEquivalent": 0.3175
+        },
+        "stars": {
+          "n": 200,
+          "winEquivalent": 0.26
+        }
+      },
+      "deck:0": {
+        "recruit": {
+          "n": 150,
+          "winEquivalent": 0.7566666666666667
+        },
+        "hybrid": {
+          "n": 150,
+          "winEquivalent": 0.17
+        },
+        "stars": {
+          "n": 150,
+          "winEquivalent": 0.17
+        }
+      },
+      "captain:Gardevoir": {
+        "recruit": {
+          "n": 200,
+          "winEquivalent": 0.785
+        },
+        "hybrid": {
+          "n": 200,
+          "winEquivalent": 0.3825
+        },
+        "stars": {
+          "n": 200,
+          "winEquivalent": 0.2525
+        }
+      },
+      "captain:Swampert": {
+        "recruit": {
+          "n": 200,
+          "winEquivalent": 0.765
+        },
+        "hybrid": {
+          "n": 200,
+          "winEquivalent": 0.2925
+        },
+        "stars": {
+          "n": 200,
+          "winEquivalent": 0.24625
+        }
+      },
+      "deck:1": {
+        "recruit": {
+          "n": 150,
+          "winEquivalent": 0.7833333333333333
+        },
+        "hybrid": {
+          "n": 150,
+          "winEquivalent": 0.29333333333333333
+        },
+        "stars": {
+          "n": 150,
+          "winEquivalent": 0.15833333333333333
+        }
+      },
+      "deck:2": {
+        "recruit": {
+          "n": 150,
+          "winEquivalent": 0.8166666666666667
+        },
+        "hybrid": {
+          "n": 150,
+          "winEquivalent": 0.39666666666666667
+        },
+        "stars": {
+          "n": 150,
+          "winEquivalent": 0.2966666666666667
+        }
+      },
+      "deck:3": {
+        "recruit": {
+          "n": 150,
+          "winEquivalent": 0.84
+        },
+        "hybrid": {
+          "n": 150,
+          "winEquivalent": 0.4633333333333333
+        },
+        "stars": {
+          "n": 150,
+          "winEquivalent": 0.38666666666666666
+        }
+      }
+    }
+  },
+  "holdout": {
+    "count": 1200,
+    "rows": {
+      "recruit": {
+        "winEquivalent": 0.8154166666666667,
+        "ci95": [
+          0.7939640567335974,
+          0.836869276599736
+        ],
+        "spent": 34983,
+        "recruited": 10449,
+        "upgrades": 2007,
+        "rolls": 65,
+        "rounds": 6025,
+        "units": 25912,
+        "stars": 2397
+      },
+      "hybrid": {
+        "winEquivalent": 0.39875,
+        "ci95": [
+          0.37143466967722694,
+          0.42606533032277305
+        ],
+        "spent": 34173,
+        "recruited": 7894,
+        "upgrades": 4926,
+        "rolls": 82,
+        "rounds": 6143,
+        "units": 23032,
+        "stars": 6358
+      },
+      "stars": {
+        "winEquivalent": 0.25,
+        "ci95": [
+          0.22590175100405513,
+          0.27409824899594487
+        ],
+        "spent": 34840,
+        "recruited": 6893,
+        "upgrades": 5836,
+        "rolls": 21,
+        "rounds": 6238,
+        "units": 21631,
+        "stars": 7976
+      }
+    },
+    "paired": {
+      "recruit-stars": {
+        "difference": 0.5654166666666667,
+        "ci95": [
+          0.5380200012623572,
+          0.5928133320709762
+        ]
+      },
+      "recruit-hybrid": {
+        "difference": 0.4166666666666667,
+        "ci95": [
+          0.3891216890843525,
+          0.44421164424898085
+        ]
+      },
+      "hybrid-stars": {
+        "difference": 0.14875,
+        "ci95": [
+          0.12845937599689522,
+          0.16904062400310477
+        ]
+      }
+    },
+    "strata": {
+      "captain:Lucario": {
+        "recruit": {
+          "n": 400,
+          "winEquivalent": 0.82875
+        },
+        "hybrid": {
+          "n": 400,
+          "winEquivalent": 0.37375
+        },
+        "stars": {
+          "n": 400,
+          "winEquivalent": 0.28125
+        }
+      },
+      "deck:0": {
+        "recruit": {
+          "n": 300,
+          "winEquivalent": 0.745
+        },
+        "hybrid": {
+          "n": 300,
+          "winEquivalent": 0.35333333333333333
+        },
+        "stars": {
+          "n": 300,
+          "winEquivalent": 0.29333333333333333
+        }
+      },
+      "captain:Gardevoir": {
+        "recruit": {
+          "n": 400,
+          "winEquivalent": 0.77625
+        },
+        "hybrid": {
+          "n": 400,
+          "winEquivalent": 0.45375
+        },
+        "stars": {
+          "n": 400,
+          "winEquivalent": 0.20625
+        }
+      },
+      "captain:Swampert": {
+        "recruit": {
+          "n": 400,
+          "winEquivalent": 0.84125
+        },
+        "hybrid": {
+          "n": 400,
+          "winEquivalent": 0.36875
+        },
+        "stars": {
+          "n": 400,
+          "winEquivalent": 0.2625
+        }
+      },
+      "deck:1": {
+        "recruit": {
+          "n": 300,
+          "winEquivalent": 0.8733333333333333
+        },
+        "hybrid": {
+          "n": 300,
+          "winEquivalent": 0.44166666666666665
+        },
+        "stars": {
+          "n": 300,
+          "winEquivalent": 0.28833333333333333
+        }
+      },
+      "deck:2": {
+        "recruit": {
+          "n": 300,
+          "winEquivalent": 0.8066666666666666
+        },
+        "hybrid": {
+          "n": 300,
+          "winEquivalent": 0.35833333333333334
+        },
+        "stars": {
+          "n": 300,
+          "winEquivalent": 0.14666666666666667
+        }
+      },
+      "deck:3": {
+        "recruit": {
+          "n": 300,
+          "winEquivalent": 0.8366666666666667
+        },
+        "hybrid": {
+          "n": 300,
+          "winEquivalent": 0.44166666666666665
+        },
+        "stars": {
+          "n": 300,
+          "winEquivalent": 0.27166666666666667
+        }
+      }
+    }
+  }
+}

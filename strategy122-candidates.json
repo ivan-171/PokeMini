@@ -1,0 +1,293 @@
+{
+  "method": "600 nuevas semillas por par, dos lados por semilla, 3 pares por variante, estrategias iguales salvo prioridad de compra, mismos ingresos y formación; no es prueba de dificultad ni autorización de cambio. 32.400 partidas directas. Candidatos no publicados en el motor.",
+  "variants": {
+    "baseline": {
+      "rules": "5 PS + 1 daño; coste base",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.95,
+          "ci95": [
+            0.9325462213073762,
+            0.9674537786926237
+          ],
+          "spent": 18855
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.9816666666666667,
+          "ci95": [
+            0.9711748544877696,
+            0.9921584788455637
+          ],
+          "spent": 18710
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.6670833333333334,
+          "ci95": [
+            0.6304482796837481,
+            0.7037183869829187
+          ],
+          "spent": 18982
+        }
+      }
+    },
+    "a": {
+      "rules": "8 PS + 2 daño; coste base",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.8658333333333333,
+          "ci95": [
+            0.8387842570063526,
+            0.8928824096603141
+          ],
+          "spent": 18928
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.9058333333333334,
+          "ci95": [
+            0.8827315234291385,
+            0.9289351432375282
+          ],
+          "spent": 18702
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.6416666666666667,
+          "ci95": [
+            0.6043242046497324,
+            0.6790091286836011
+          ],
+          "spent": 18730
+        }
+      }
+    },
+    "b": {
+      "rules": "10 PS + 2 daño; coste base",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.855,
+          "ci95": [
+            0.8268974859379903,
+            0.8831025140620097
+          ],
+          "spent": 18966
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.8866666666666667,
+          "ci95": [
+            0.8614916383336652,
+            0.9118416949996683
+          ],
+          "spent": 18820
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.6429166666666667,
+          "ci95": [
+            0.6055600294890933,
+            0.6802733038442401
+          ],
+          "spent": 19195
+        }
+      }
+    },
+    "c": {
+      "rules": "12 PS + 3 daño; coste base",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.7483333333333333,
+          "ci95": [
+            0.714200136621204,
+            0.7824665300454626
+          ],
+          "spent": 19311
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.7991666666666667,
+          "ci95": [
+            0.7674603733571451,
+            0.8308729599761883
+          ],
+          "spent": 18694
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.5991666666666666,
+          "ci95": [
+            0.5609903571971598,
+            0.6373429761361734
+          ],
+          "spent": 18861
+        }
+      }
+    },
+    "d": {
+      "rules": "8 PS + 2 daño; coste base - 1",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.7808333333333334,
+          "ci95": [
+            0.7483148617479458,
+            0.8133518049187209
+          ],
+          "spent": 18816
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.7908333333333334,
+          "ci95": [
+            0.7588835605937401,
+            0.8227831060729267
+          ],
+          "spent": 18758
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.4866666666666667,
+          "ci95": [
+            0.44890648304343395,
+            0.5244268502898994
+          ],
+          "spent": 19982
+        }
+      }
+    },
+    "e": {
+      "rules": "8 PS + 2 daño; coste mitad redondeado arriba",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.7508333333333334,
+          "ci95": [
+            0.7166217425790252,
+            0.7850449240876415
+          ],
+          "spent": 19208
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.7475,
+          "ci95": [
+            0.7131330647544079,
+            0.7818669352455923
+          ],
+          "spent": 19208
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.48833333333333334,
+          "ci95": [
+            0.4508002920805939,
+            0.5258663745860728
+          ],
+          "spent": 20331
+        }
+      }
+    },
+    "f": {
+      "rules": "10 PS + 2 daño; coste mitad redondeado arriba",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.7425,
+          "ci95": [
+            0.7079825479448026,
+            0.7770174520551975
+          ],
+          "spent": 19064
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.7391666666666666,
+          "ci95": [
+            0.7045003790793808,
+            0.7738329542539525
+          ],
+          "spent": 19054
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.49916666666666665,
+          "ci95": [
+            0.46163985564883736,
+            0.5366934776844959
+          ],
+          "spent": 20065
+        }
+      }
+    },
+    "g": {
+      "rules": "5 PS + 1 daño; coste fijo 1",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.73875,
+          "ci95": [
+            0.7047952616195271,
+            0.7727047383804729
+          ],
+          "spent": 19162
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.7404166666666666,
+          "ci95": [
+            0.70653743288769,
+            0.7742959004456432
+          ],
+          "spent": 19162
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.48875,
+          "ci95": [
+            0.45097662330526106,
+            0.526523376694739
+          ],
+          "spent": 19379
+        }
+      }
+    },
+    "h": {
+      "rules": "8 PS + 2 daño; coste fijo 1",
+      "pairs": {
+        "recruit-hybrid": {
+          "n": 1200,
+          "winEquivalent": 0.6479166666666667,
+          "ci95": [
+            0.6107569063028181,
+            0.6850764270305153
+          ],
+          "spent": 18903
+        },
+        "recruit-stars": {
+          "n": 1200,
+          "winEquivalent": 0.6479166666666667,
+          "ci95": [
+            0.6107569063028181,
+            0.6850764270305153
+          ],
+          "spent": 18912
+        },
+        "hybrid-stars": {
+          "n": 1200,
+          "winEquivalent": 0.47833333333333333,
+          "ci95": [
+            0.4403860765919822,
+            0.5162805900746845
+          ],
+          "spent": 19084
+        }
+      }
+    }
+  }
+}

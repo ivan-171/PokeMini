@@ -1,0 +1,42 @@
+(function(root,factory){const v=factory();if(typeof module==='object')module.exports=v;else root.PMStats=v})(globalThis,()=>{
+ const MAX=500,MODE={ranked:'Rápida competitiva',league:'Liga',cup:'Copa',daily:'Reto diario',classic:'Personalizado',quick:'Rápida personalizada',budget:'Presupuesto',local:'Local (J1)'};
+ const mode=g=>g.mode==='local'?'local':g.ranked?'ranked':g.league?'league':g.cup?'cup':g.daily?'daily':g.matchType==='budget'?'budget':g.matchType==='quick'?'quick':'classic';
+ function begin(g){if(!g||g.academy||!g.teams?.[0])return null;if(g.statsTrace)return g.statsTrace;
+  const p=g.teams[0];return g.statsTrace={id:mode(g)+':'+g.seed+':'+(g.ranked?.seq??g.league?.id??g.cup?.id??g.daily?.day??'')+':'+(g.league?.week??g.cup?.stage??g.daily?.attempt??'')+':'+(g.cup?.attempt??''),mode:mode(g),hero:p.hero,deck:Array.isArray(p.deck)?p.deck.slice():null,complete:g.round===1&&g.history.length===0,rounds:[]};
+ }
+ function round(g,out){
+  const t=begin(g);if(!t||![-1,0,1].includes(out?.win)||t.rounds.some(x=>x.r===g.round))return false;
+  const team=g.teams[0].team.map(u=>[u.name,u.star]);t.rounds.push({r:g.round,win:out.win,team});
+  return true;
+ }
+ function record(g,now=Date.now()){
+  const t=g?.statsTrace;if(!t||![-1,0,1].includes(g.winner)||!t.rounds.length)return null;
+  const complete=t.complete&&t.rounds.length===g.round&&t.rounds.every((x,i)=>x.r===i+1);
+  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
+ }
+ function load(raw){return raw?.v===1&&Array.isArray(raw.rows)&&raw.rows.every(r=>typeof r.id==='string'&&Array.isArray(r.rounds)&&MODE[r.mode])?raw:{v:1,total:0,rows:[]}}
+ function add(db,row){
+  if(!row||db.rows.some(x=>x.id===row.id)||db.rows.length>=MAX&&row.at<=Math.min(...db.rows.map(r=>r.at)))return false;
+  db.rows.push(row);db.rows.sort((a,b)=>b.at-a.at);db.total=Math.max(db.total||0,db.rows.length-1)+1;db.rows=db.rows.slice(0,MAX);return true;
+ }
+ function wilson(w,n){if(!n)return 0;let z=1.96,p=w/n;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n)}
+ function aggregate(rows,filter='all'){
+  const history=rows.filter(x=>filter==='all'?x.mode!=='local':x.mode===filter);const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
+  const add=(map,key,row,label)=>{let v=map.get(key);if(!v)map.set(key,v={key,label,n:0,w:0,l:0,d:0});v.n++;if(row.win===0)v.w++;else if(row.win===1)v.l++;else v.d++};
+  for(let row of full){
+   if(row.deck?.length===5)add(maps.decks,row.hero+'|'+row.deck.slice().sort().join(','),row,[row.hero,...row.deck.slice().sort()]);
+   let seen=new Set(),pairs=new Set(),stars=new Set();
+   for(let round of row.rounds){
+    const minis=round.team.filter(u=>u[0]!==row.hero);
+    for(let [name,s] of minis){seen.add(name);if(s>0&&row.purchased)stars.add(name)}
+    for(let i=0;i<minis.length;i++)for(let j=i+1;j<minis.length;j++)pairs.add([minis[i][0],minis[j][0]].sort().join('|'))
+   }
+   for(let name of seen){add(maps.units,name,row,[name]);if(row.purchased)add(maps.purchases,name,row,[name])}
+   for(let key of pairs)add(maps.pairs,key,row,key.split('|'));
+   for(let name of stars)add(maps.stars,name,row,[name]);
+  }
+  const finalize=map=>[...map.values()].map(v=>({...v,rate:v.w/v.n,lower:wilson(v.w,v.n)})).sort((a,b)=>(b.n>=5)-(a.n>=5)||b.lower-a.lower||b.n-a.n||a.key.localeCompare(b.key));
+  return {history,full,win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).map(([k,v])=>[k,finalize(v)]))};
+ }
+ return {MAX,MODE,begin,round,record,load,add,aggregate,wilson};
+});
