@@ -59,6 +59,27 @@ let win=live[0]&&!live[1]?0:live[1]&&!live[0]?1:ratio[0]>ratio[1]?0:ratio[1]>rat
 return {win,frames,ticks:Math.min(t,44),live,ratio,log:log.slice(-30)}
 }
 
+
+// Presentation descriptions only: never used to calculate combat.
+const fxProfiles={
+ Lucario:{basic:['punch','#a9d8ff','Golpe de lucha'],special:['aura','#45d8ff','Esfera Aural']},
+ Gardevoir:{basic:['psychic','#f9a2ff','Pulso psíquico'],special:['healPulse','#a2ffb7','Pulso Cura']},
+ Swampert:{basic:['mud','#d6ae6e','Golpe terrestre'],special:['quake','#f1bd76','Terremoto']},
+ Scyther:{basic:['slash','#e4ffe5','Corte'],special:['doubleSlash','#9cfe8e','Tajo doble']},
+ Snorlax:{basic:['punch','#ffdeae','Placaje'],special:['rest','#b7edff','Descanso']},
+ Greninja:{basic:['water','#62caff','Agua'],special:['shuriken','#75e9ff','Shuriken de Agua']},
+ Ampharos:{basic:['electric','#ffe96c','Descarga'],special:['thunderWave','#fff476','Onda Trueno']},
+ Mamoswine:{basic:['mud','#dab47e','Embestida'],special:['iceFang','#a3eaff','Colmillo Hielo']},
+ Sylveon:{basic:['fairy','#ffb9e8','Pulso de hada'],special:['wish','#ffd3f1','Deseo']},
+ Breloom:{basic:['punch','#f0d9a1','Golpe de lucha'],special:['spore','#c9ed97','Espora']},
+ Magneton:{basic:['electric','#ffe370','Descarga'],special:['spark','#fff8b6','Chispa']},
+ Absol:{basic:['shadowSlash','#c0a3ff','Corte oscuro'],special:['suckerPunch','#d3a6ff','Golpe Bajo']}
+};
+function moveStyle(c){
+ const p=fxProfiles[c.name];const special=Array.isArray(c.labels)&&c.labels.length>0;
+ const row=p?(special?p.special:p.basic):['punch','#fff0d4','Golpe'];
+ return {key:row[0],color:row[1],label:row[2],special};
+}
 function combatCues(frame){
  const byId=new Map(frame.units.map(u=>[u.uid,u])), grouped=new Map();
  for(const e of frame.events||[]){
@@ -90,5 +111,5 @@ function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null
 function cupRecord(c,g){if(!c||!g||g.winner===null||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.winner===null)return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0)p.cups++}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup});p.history=p.history.slice(0,20);return true}
-return {combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
