@@ -1,0 +1,239 @@
+{
+  "total": 9000,
+  "data": {
+    "Lucario/balanced": {
+      "before": {
+        "matches": [
+          17,
+          12,
+          471
+        ],
+        "rounds": [
+          18,
+          12,
+          4470
+        ]
+      },
+      "after": {
+        "matches": [
+          17,
+          12,
+          471
+        ],
+        "rounds": [
+          18,
+          12,
+          4470
+        ]
+      }
+    },
+    "Lucario/assault": {
+      "before": {
+        "matches": [
+          152,
+          39,
+          309
+        ],
+        "rounds": [
+          222,
+          58,
+          4184
+        ]
+      },
+      "after": {
+        "matches": [
+          49,
+          54,
+          397
+        ],
+        "rounds": [
+          53,
+          58,
+          4389
+        ]
+      }
+    },
+    "Lucario/control": {
+      "before": {
+        "matches": [
+          17,
+          114,
+          369
+        ],
+        "rounds": [
+          24,
+          145,
+          4323
+        ]
+      },
+      "after": {
+        "matches": [
+          23,
+          24,
+          453
+        ],
+        "rounds": [
+          24,
+          25,
+          4451
+        ]
+      }
+    },
+    "Gardevoir/balanced": {
+      "before": {
+        "matches": [
+          84,
+          84,
+          332
+        ],
+        "rounds": [
+          100,
+          98,
+          4302
+        ]
+      },
+      "after": {
+        "matches": [
+          84,
+          84,
+          332
+        ],
+        "rounds": [
+          100,
+          98,
+          4302
+        ]
+      }
+    },
+    "Gardevoir/assault": {
+      "before": {
+        "matches": [
+          0,
+          497,
+          3
+        ],
+        "rounds": [
+          80,
+          1202,
+          3081
+        ]
+      },
+      "after": {
+        "matches": [
+          145,
+          137,
+          218
+        ],
+        "rounds": [
+          208,
+          202,
+          4077
+        ]
+      }
+    },
+    "Gardevoir/control": {
+      "before": {
+        "matches": [
+          29,
+          306,
+          165
+        ],
+        "rounds": [
+          134,
+          735,
+          3372
+        ]
+      },
+      "after": {
+        "matches": [
+          101,
+          87,
+          312
+        ],
+        "rounds": [
+          121,
+          108,
+          4267
+        ]
+      }
+    },
+    "Swampert/balanced": {
+      "before": {
+        "matches": [
+          27,
+          48,
+          425
+        ],
+        "rounds": [
+          27,
+          48,
+          4425
+        ]
+      },
+      "after": {
+        "matches": [
+          27,
+          48,
+          425
+        ],
+        "rounds": [
+          27,
+          48,
+          4425
+        ]
+      }
+    },
+    "Swampert/assault": {
+      "before": {
+        "matches": [
+          133,
+          202,
+          165
+        ],
+        "rounds": [
+          276,
+          406,
+          3736
+        ]
+      },
+      "after": {
+        "matches": [
+          115,
+          139,
+          246
+        ],
+        "rounds": [
+          228,
+          256,
+          3960
+        ]
+      }
+    },
+    "Swampert/control": {
+      "before": {
+        "matches": [
+          70,
+          75,
+          355
+        ],
+        "rounds": [
+          94,
+          97,
+          4309
+        ]
+      },
+      "after": {
+        "matches": [
+          69,
+          71,
+          360
+        ],
+        "rounds": [
+          93,
+          92,
+          4315
+        ]
+      }
+    }
+  }
+}

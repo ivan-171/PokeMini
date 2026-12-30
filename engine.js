@@ -35,7 +35,7 @@ let t=0;snap(t,[]);let end=null;
 for(t=1;t<=44;t++){let events=[],alive=a.filter(u=>u.hp>0),damage={},heals={},stuns={},moves=[];
 if(!alive.some(u=>u.side===0)||!alive.some(u=>u.side===1))break;
 for(let u of alive){let d=units[u.name],enemy=alive.filter(v=>v.side!==u.side).sort((v,w)=>dist(u,v)-dist(u,w)||v.hp-w.hp||v.priority-w.priority);let target=enemy[0];if(u.cd>0){u.cd--;continue}if(!target)continue;
-if(dist(u,target)>d.range){let opts=[[u.x,u.y+1],[u.x,u.y-1],[u.x+1,u.y],[u.x-1,u.y]].filter(([x,y])=>x>=0&&x<5&&y>=0&&y<6&&!alive.some(v=>v.x===x&&v.y===y)).map(([x,y])=>({x,y})).sort((v,w)=>dist(v,target)-dist(w,target)||(u.side===0?v.x-w.x:w.x-v.x));if(opts.length&&dist(opts[0],target)<dist(u,target))moves.push({u,...opts[0]});else if(opts.length&&t%2===0)moves.push({u,...opts[0]});continue}
+if(dist(u,target)>d.range){let opts=[[u.x,u.y+1],[u.x,u.y-1],[u.x+1,u.y],[u.x-1,u.y]].filter(([x,y])=>x>=0&&x<5&&y>=0&&y<6&&!alive.some(v=>v.x===x&&v.y===y)).map(([x,y])=>({x,y})).sort((v,w)=>dist(v,target)-dist(w,target)||(u.side===0?v.x-w.x:w.x-v.x)||(u.side===0?v.y-w.y:w.y-v.y));if(opts.length&&dist(opts[0],target)<dist(u,target))moves.push({u,...opts[0]});else if(opts.length&&t%2===0)moves.push({u,...opts[0]});continue}
 u.hits++;u.cd=d.rate-1;let hit=u.atk, label='';
 if(u.name==='Lucario'&&u.hits%3===0){hit+=6;label=d.power}
 if(u.name==='Scyther'&&u.hits%4===0){hit+=3;label=d.power}
