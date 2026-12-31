@@ -1,0 +1,12 @@
+const S=require('./stats122'),a=require('assert/strict'),fs=require('fs');
+const deck=['Greninja','Ampharos','Snorlax','Breloom','Magneton'];
+let serial=0;
+const row=(buy,win,over={})=>({id:'m'+serial++,at:serial,mode:'ranked',complete:true,purchased:true,hero:'Lucario',deck,win,score:win===0?[2,0]:[0,2],difficulty:1,rounds:[{r:1,win,team:[['Lucario',0],...(buy?[['Greninja',0]]:[])]},{r:2,win,team:[['Lucario',0],...(buy?[['Greninja',1]]:[])]}],...over});
+const group=(n,w,buy,over)=>Array.from({length:n},(_,i)=>row(buy,i<w?0:1,over));
+let match=[...group(10,8,true,{}),...group(10,4,false,{}),...group(5,2,true,{difficulty:2}),...group(20,12,false,{difficulty:2}),...group(50,50,true,{mode:'league'}),...group(100,100,false,{mode:'daily',purchased:false}),...group(20,20,false,{hero:'Gardevoir'}),...group(20,20,false,{deck:['Crobat','Ampharos','Snorlax','Breloom','Magneton']}),...group(10,10,false,{complete:false}),...group(10,10,false,{balanceVersion:'new'}),...group(20,20,false,{mode:'local'}),...group(10,10,false,{difficulty:null})];
+const c=S.comparePurchase(match,'Greninja');a.equal(c.withN,15);a.equal(c.withoutN,30);a.equal(c.weight,15);a.equal(c.matched,2);a(c.enough);a(Math.abs(c.withRate-10/15)<1e-10);a(Math.abs(c.withoutRate-7/15)<1e-10);a(Math.abs(c.difference-.2)<1e-10);
+const q=S.aggregate(match,'ranked','1');a.equal(q.history.every(r=>r.mode==='ranked'&&r.difficulty===1),true);a.equal(q.purchases.find(r=>r.key==='Greninja').comparison.withN,10);a.equal(q.purchases.find(r=>r.key==='Greninja').comparison.withoutN,10);
+let small=S.comparePurchase([...group(4,4,true,{}),...group(6,1,false,{})],'Greninja');a(!small.enough);
+let exclusive=S.comparePurchase([...group(40,40,true,{}),...group(40,0,false,{difficulty:2})],'Greninja');a.equal(exclusive.weight,0);a.equal(exclusive.difference,null);
+const template=fs.readFileSync('template.html','utf8');a(template.includes("data-stats-mode"));a(template.includes("data-stats-difficulty"));a(template.includes('data-act="statsExport"'));a(template.includes('class="statDetail"'));a(template.includes('statsHistoryLimit+=30'));a(template.includes('new Blob([JSON.stringify(data,null,2)]'));
+console.log('PASS comparable groups, exact deck availability, no cross-mode/difficulty/rules/captain contamination, insufficient sample, filters, export and detail scaffolding');

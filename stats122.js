@@ -12,7 +12,7 @@
  function record(g,now=Date.now()){
   const t=g?.statsTrace;if(!t||![-1,0,1].includes(g.winner)||!t.rounds.length)return null;
   const complete=t.complete&&t.rounds.length===g.round&&t.rounds.every((x,i)=>x.r===i+1);
-  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
+  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
  }
  function load(raw){return raw?.v===1&&Array.isArray(raw.rows)&&raw.rows.every(r=>typeof r.id==='string'&&Array.isArray(r.rounds)&&MODE[r.mode])?raw:{v:1,total:0,rows:[]}}
  function add(db,row){
@@ -20,8 +20,8 @@
   db.rows.push(row);db.rows.sort((a,b)=>b.at-a.at);db.total=Math.max(db.total||0,db.rows.length-1)+1;db.rows=db.rows.slice(0,MAX);return true;
  }
  function wilson(w,n){if(!n)return 0;let z=1.96,p=w/n;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n)}
- function aggregate(rows,filter='all'){
-  const history=rows.filter(x=>filter==='all'?x.mode!=='local':x.mode===filter);const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
+ function aggregate(rows,filter='all',difficulty='all'){
+  const history=rows.filter(x=>(filter==='all'?x.mode!=='local':x.mode===filter)&&(difficulty==='all'||x.mode!=='local'&&Number.isInteger(x.difficulty)&&x.difficulty===Number(difficulty)));const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
   const add=(map,key,row,label)=>{let v=map.get(key);if(!v)map.set(key,v={key,label,n:0,w:0,l:0,d:0});v.n++;if(row.win===0)v.w++;else if(row.win===1)v.l++;else v.d++};
   for(let row of full){
    if(row.deck?.length===5)add(maps.decks,row.hero+'|'+row.deck.slice().sort().join(','),row,[row.hero,...row.deck.slice().sort()]);
@@ -36,7 +36,29 @@
    for(let name of stars)add(maps.stars,name,row,[name]);
   }
   const finalize=map=>[...map.values()].map(v=>({...v,rate:v.w/v.n,lower:wilson(v.w,v.n)})).sort((a,b)=>(b.n>=5)-(a.n>=5)||b.lower-a.lower||b.n-a.n||a.key.localeCompare(b.key));
-  return {history,full,win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).map(([k,v])=>[k,finalize(v)]))};
+  const purchases=finalize(maps.purchases).map(r=>({...r,comparison:comparePurchase(full,r.key)}));
+  return {history,full,win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
  }
- return {MAX,MODE,begin,round,record,load,add,aggregate,wilson};
+ // Compare only completed accumulative-shop AI matches with the same mode,
+ // difficulty, captain and offered deck. Both groups must have the Pokémon
+ // available before the match. Equal stratum weights on both sides.
+ function comparePurchase(rows,name){
+  const groups=new Map();
+  for(const r of rows){
+   if(!r.complete||!r.purchased||r.mode==='local'||!Number.isInteger(r.difficulty)||!Array.isArray(r.deck)||!r.deck.includes(name))continue;
+   const key=[r.mode,r.difficulty,r.hero,...r.deck.slice().sort(),r.balanceVersion??'legacy'].join('|');
+   const group=groups.get(key)||[{n:0,w:0},{n:0,w:0}];groups.set(key,group);
+   const bought=r.rounds.some(round=>round.team.some(v=>v[0]===name)),cell=group[bought?0:1];
+   cell.n++;cell.w+=Number(r.win===0);
+  }
+  let withN=0,withoutN=0,weight=0,withRate=0,withoutRate=0,matched=0,available=0;
+  for(const [a,b] of groups.values()){
+   available+=a.n+b.n;
+   if(!a.n||!b.n)continue;
+   matched++;const w=Math.min(a.n,b.n);weight+=w;withN+=a.n;withoutN+=b.n;withRate+=w*a.w/a.n;withoutRate+=w*b.w/b.n;
+  }
+  const enough=withN>=5&&withoutN>=5&&weight>=5;
+  return {withN,withoutN,weight,matched,available,enough,withRate:weight?withRate/weight:null,withoutRate:weight?withoutRate/weight:null,difference:weight?(withRate-withoutRate)/weight:null};
+ }
+ return {MAX,MODE,begin,round,record,load,add,aggregate,wilson,comparePurchase};
 });
