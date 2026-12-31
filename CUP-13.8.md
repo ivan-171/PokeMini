@@ -1,0 +1,9 @@
+# Copa 13.8 — navegación y resultados
+
+13.7 reproducida en Chrome: el botón empezar quedaba parcialmente fuera del viewport de 320×568 (530–582 con scroll127), una partida a medias decía «SIGUIENTE COMBATE» sin punto de retorno y el resultado genérico no indicaba si se agotó la copa, si se podían usar revanchas o el siguiente rival. Se jugaron en la versión anterior tres derrotas Difícil (dos revanchas y eliminación) y una Copa Fácil completa ganada (5 rivales), recarga tras comprar Snorlax 2/6 y 2 cristales intactos.
+
+13.8: CTA encima del itinerario, etiqueta de dificultad de copa y del rival real, mazo anunciado actual de cinco minis con fichas que respetan la versión de balance, revanchas restantes, resultado y ronda de partida guardada, CTA continuar/revancha/siguiente diferenciados. Resultado de cada duelo muestra progreso y rival siguiente, última derrota eliminación y última victoria trofeo ganado. Palmarés total y niveles cuando constan; no simula copas antiguas. El tablero indica COPA 1/5 etc. No se toca el motor, reglas, estadísticas ni claves.
+
+90 copas en tres niveles y tres reglas, 470 intentos (107 revanchas), 1746 rondas de jugador, 46 trofeos/44 eliminaciones, perfil rápido 1040/100 intacto; idempotencia de registro y pruebas de reanudación. Los jugadores son artificiales y no evalúa tasas reales. 52 suites pasan.
+
+Preview 6f3c3db79309ef1f702f8b4c039cf4f0bb0dacc5 SHA 47259438d93111a043f599df8a05e77e3bbab5b6bfbe43df65a1b7a22: Chrome 320×568 CTA 314–366, scroll0. Difícil tres derrotas 0–3, 1 revancha, 0 revanchas (segunda ya concedida), eliminación, etapas futuras inalcanzadas, ficha Mamoswine 31PS/5 daño. Fácil compra Ampharos 2/6 3 cristales, recarga y continuar exacto, 4 victorias 3–0 y final Kai 3–2; 393/900 durante temporada. Recarga: 8 filas V3 (5 V, 3 D) sin duplicar, 1 trofeo nivel Fácil; nueva Normal mantiene palmarés y perfil rápido 1040/100. No iPhone físico.
