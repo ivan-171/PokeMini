@@ -1,0 +1,18 @@
+PASS recorded before/after by UID, focus label, nominal amount and multi-impact KO not attributed to last attacker; immutable scene {
+  battles: 800,
+  turns: 18303,
+  focused: 46826,
+  multiple: 23068,
+  singleKO: 2768,
+  multiKO: 5391,
+  clamp: 2450,
+  zero: 1112,
+  mixed: 6687,
+  netUp: 3978,
+  nominalStrips: 46826,
+  oldAmbiguous: 2290,
+  mirror: 1914,
+  self: 3007,
+  sideChecks: 46826,
+  localAria: 46826
+}

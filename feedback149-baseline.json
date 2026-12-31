@@ -1,0 +1,143 @@
+{
+  "n": {
+    "battles": 900,
+    "turns": 21327,
+    "targets": 39915,
+    "cues": 54833,
+    "one": 28118,
+    "multiple": 11797,
+    "oneClamped": 2917,
+    "multipleClamped": 2336,
+    "overkill": 4661,
+    "overheal": 592,
+    "healHit": 3352,
+    "nominalDiff": 5253,
+    "nominalSignDiff": 397,
+    "ko": 5764,
+    "koMulti": 2541,
+    "koLastWrong": 1362,
+    "focusMismatch": 28667,
+    "healingNoGain": 744
+  },
+  "examples": {
+    "soloHeal": {
+      "seed": 1,
+      "frame": 5,
+      "uid": "1Snorlax",
+      "name": "Snorlax",
+      "before": 37,
+      "after": 37,
+      "net": 0,
+      "cues": [
+        [
+          5,
+          "Snorlax",
+          "heal",
+          6
+        ]
+      ],
+      "nominal": 6,
+      "ko": false
+    },
+    "multiKO": {
+      "seed": 1,
+      "frame": 7,
+      "uid": "1Swampert",
+      "name": "Swampert",
+      "before": 2,
+      "after": 0,
+      "net": -2,
+      "cues": [
+        [
+          0,
+          "Gardevoir",
+          "hit",
+          3
+        ],
+        [
+          1,
+          "Mamoswine",
+          "hit",
+          5
+        ],
+        [
+          2,
+          "Magneton",
+          "hit",
+          3
+        ]
+      ],
+      "nominal": -11,
+      "ko": true
+    },
+    "soloKO": {
+      "seed": 1,
+      "frame": 9,
+      "uid": "0Breloom",
+      "name": "Breloom",
+      "before": 1,
+      "after": 0,
+      "net": -1,
+      "cues": [
+        [
+          2,
+          "Snorlax",
+          "hit",
+          4
+        ]
+      ],
+      "nominal": -4,
+      "ko": true
+    },
+    "mixedGain": {
+      "seed": 1,
+      "frame": 17,
+      "uid": "0Gardevoir",
+      "name": "Gardevoir",
+      "before": 18,
+      "after": 20,
+      "net": 2,
+      "cues": [
+        [
+          0,
+          "Gardevoir",
+          "heal",
+          5
+        ],
+        [
+          2,
+          "Magneton",
+          "hit",
+          3
+        ]
+      ],
+      "nominal": 2,
+      "ko": false
+    },
+    "mixedZero": {
+      "seed": 3,
+      "frame": 4,
+      "uid": "0Snorlax",
+      "name": "Snorlax",
+      "before": 25,
+      "after": 25,
+      "net": 0,
+      "cues": [
+        [
+          3,
+          "Snorlax",
+          "heal",
+          6
+        ],
+        [
+          6,
+          "Snorlax",
+          "hit",
+          6
+        ]
+      ],
+      "nominal": 0,
+      "ko": false
+    }
+  }
+}
