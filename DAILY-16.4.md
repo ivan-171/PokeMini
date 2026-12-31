@@ -1,0 +1,27 @@
+# PokéMini 16.4 — Returning to daily challenges
+31 December 2026. A targeted return-flow audit, not a balance change.
+
+## Observed in 16.3 (real Chromium, 320×568 synthetic save)
+- New player: today-specific rival and play CTA at y=485.2–537.0, visible. Selected yesterday, entered challenge and bought Breloom (2/10 budget), returned to lobby.
+- Lobby still reads “Un reto por día”, no indication of saved attempt. Reentering selects Today rather than the saved date. The daily screen offers both “Continuar reto del 30/12/2026” and a prominent “CAMBIAR DE RETO” at y=536.2–588.0 (20px below viewport). Replacing a pending attempt requires confirmation in 16.3, which is correct.
+- Engine already uses local date, deterministic opponent and date-specific records. No opportunity to claim new rewards, change medal criteria or punish absence.
+
+## 16.4 candidate
+- Lobby daily label reflects saved attempt date, today's record, or new challenge.
+- When reopening the daily view, select the saved unfinished attempt by default (including an out-of-window date) rather than suggesting replacement. A date chosen explicitly remains selectable. The secondary replacement action is visually distinct and still requires confirmation.
+- Date status includes day/month; check date rollover on foreground/focus and before starting from daily screen. Rollover never mutates an active match or a saved attempt. If the screen says yesterday is today, refresh before starting; no surprise start. Explicit older selection preserved while valid. Calendar selection keyboard focus restored; if an older active date is outside the visible strip, scroll only the strip to reveal it.
+- A completed attempt outside seven-date window shows “Ver retos recientes” rather than a retry that silently changes day. Existing old games can still be completed and awarded on their original date.
+- No added streaks, timers that punish, telemetry, account sync or new rewards. Engine, stats and storage keys unchanged; rank/profile separate.
+
+## Automated checks
+daily164-test.cjs: VM of actual compiled scripts, isolated fake local date/storage, previous pending, old pending, switch cancel/confirm, foreground rollover, click rollover, yesterday selected, visibility hidden/visible, in-preparation rollover, gold on old date and retry, lobby completed/new date, six calendar boundaries including leap day and DST dates. Exact rank slot and 100 cups/1040 Elo preserved. The existing daily139 suite includes six timezones and 366-day medal/availability checks. Additional UI/browser checks and full regression results recorded below.
+
+### Candidate A real browser
+320×568: 30/12 saved attempt selected on return, lobby explicitly `En curso · 30/12`, continue y475–527. Selecting Today moves emphasis to resume y475–519, secondary switch y526–570 (2.2px clipped). Confirmation dismissed, resumed exact saved Breloom (2/10). Added Greninja, Ampharos and Magneton, arranged, won 1–0 at turn 17 with 39/92 PS (42%, gold). 30/12 3 medals, 31/12 0; reload same totals 1/3/1 and 100 cups/1040 Elo. At 393/900 today's play CTA y540–592 / y562–614. Old attempt 24/12 (8th date on 31/12) selected and strip automatically scrolls 47px so the entire 44px active date is visible. Played Sylveon/Breloom/Magneton/Crobat, won 35% PS gold; expired result “Ver retos recientes” works. No physical iPhone test or real midnight elapsed; time boundaries via VM. A full regression first 74 suites passed; exact embedding guard caught four untrimmed source replacements (not gameplay). B rebuild follows exact canonical template substitution (28 lossless WebP and one PNG test passed), compact -6px for secondary at 320, minute focus-visible refresh and stale calendar-click guard, eliminate duplicate expired-result link. B preview uses independent prefix and fresh iframe query.
+
+### Final B validation
+Preview commit 75f5b38a87f501348d33c9be5adc0d3ee794a861, SHA-256 145dbaab77c5923cc4f3cbd674d176ab0aa5c27e810394cdc429eebdb3da39e9 verified downloaded bytes; isolated pm164b-test- and query. 79 suites completed exit 0. Existing 366 days ×118 legal rosters=43,188 simulated battles; all dates have reachable gold, six timezones, rank preserved. New VM covers minute callback and stale explicit date click in addition to focus, before starting, leap/year and DST date cases. Canonical embed check passes. Engine SHA f19f033b2955d0d3b9956abbdcccb20e626dab0cc0908c1ddfec8a2dca5c4470 and stats fb1fa866e2b828c3dd1bf1e53d13d2ed8a522a0aa4926834b675d447d2e4cc9c unchanged.
+- 320×568 saved 30/12 primary y471.2–523.0; selecting Today resume y471.2–515.2, distinct switch y522.2–566.2, both visible and 44px. Keyboard focus on chosen date. 393×852 resume y540–584, switch y591–635; 900×850 y562–606 and y613–657. No horizontal page overflow.
+- Confirmed switch dialog and canceled. Exact original 2/10 with Breloom, then same actual 17-turn victory 42% and 3 medals on 30/12, 31/12 0. Reload 16.4 (version visible), same 1 won/3 medals/1 gold, 100 cups, Elo1040. Reopened default Today once prior finished.
+- Old 24/12 fixture date revealed entirely after strip scroll 47px; real gold 35%, exactly one visible primary “Ver retos recientes”, no duplicate link, returns Today with old gold in total and no new medal today.
+- No physical iPhone test, timezone/time boundary is VM-controlled not wall clock. No change to competitive scoring/medal criteria or local keys.
