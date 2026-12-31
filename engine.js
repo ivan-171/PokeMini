@@ -21,16 +21,20 @@ Absol:{id:359,cost:3,hp:14,atk:5,range:1,rate:2,role:'Asesino',power:'Golpe bajo
 const heroes=Object.keys(units).filter(n=>!units[n].cost), minis=Object.keys(units).filter(n=>units[n].cost);
 const clone=o=>JSON.parse(JSON.stringify(o));function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function offer(seed,deck=minis){let r=rng(seed),list=[...deck];for(let i=list.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,4)}
-const BALANCE='stars-v2',maxEnergy=12;
-const upgradedRules=p=>p?.balanceVersion===BALANCE;
+const BALANCE='stars-v2',CURRENT_BALANCE='roster-v3',maxEnergy=12;
+const ROSTER_V3=Object.freeze({"Breloom":{"hp":18},"Ampharos":{"atk":5},"Umbreon":{"hp":27}});
+const modernVersion=v=>v===BALANCE||v===CURRENT_BALANCE;
+const upgradedRules=p=>modernVersion(p?.balanceVersion);
+function unitDefinition(n,p=null){const d=units[n],v=p?.balanceVersion===CURRENT_BALANCE?ROSTER_V3[n]:null;return v?{...d,...v}:d;}
+
 function starBonus(p){return upgradedRules(p)?{hp:8,atk:2}:{hp:5,atk:1}}
-function unitStats(n,star=0,p=null){const d=units[n],b=starBonus(p);return {hp:d.hp+star*b.hp,atk:d.atk+star*b.atk,range:d.range,rate:d.rate}}
+function unitStats(n,star=0,p=null){const d=unitDefinition(n,p),b=starBonus(p);return {hp:d.hp+star*b.hp,atk:d.atk+star*b.atk,range:d.range,rate:d.rate}}
 const price=(p,n)=>upgradedRules(p)&&p.team.some(x=>x.name===n)?1:units[n].cost;
 // Only explicit NEW matches get the new economy. Old slots and ongoing seasons
 // without the version marker remain fully legacy, including future rounds.
 function enableBalance(g,version=BALANCE){
- if(!g||version!==BALANCE||g.balanceVersion||g.round!==1||g.history?.length||g.matchType==='budget'||g.daily||g.academy||g.teams.some(p=>p.team.length!==1||p.energy!==6||p.rerolls!==0))return g;
- g.balanceVersion=BALANCE;g.teams.forEach(p=>p.balanceVersion=BALANCE);return g;
+ if(!g||!modernVersion(version)||g.balanceVersion||g.round!==1||g.history?.length||g.matchType==='budget'||g.daily||g.academy||g.teams.some(p=>p.team.length!==1||p.energy!==6||p.rerolls!==0))return g;
+ g.balanceVersion=version;g.teams.forEach(p=>p.balanceVersion=version);return g;
 }
 function validDeck(deck){return Array.isArray(deck)&&deck.length===5&&new Set(deck).size===5&&deck.every(n=>minis.includes(n))}
 const decks={balanced:['Snorlax','Greninja','Ampharos','Breloom','Magneton'],assault:['Scyther','Absol','Mamoswine','Breloom','Greninja'],control:['Mamoswine','Ampharos','Sylveon','Magneton','Snorlax'],elemental:['Arcanine','Crobat','Lapras','Umbreon','Magneton']};
@@ -201,7 +205,7 @@ function resumeReplayCursor(frame,slice,count,last){
 // Normal is a readable opponent; Hard evaluates legal possibilities against
 // invented first-turn opponents or last round's revealed team only.
 function arrangeTeam(p){
- const formation=p.team.slice().sort((a,b)=>units[a.name].range-units[b.name].range||units[b.name].hp-units[a.name].hp);
+ const formation=p.team.slice().sort((a,b)=>units[a.name].range-units[b.name].range||unitDefinition(b.name,p).hp-unitDefinition(a.name,p).hp);
  const slots=[[2,0],[1,0],[3,0],[0,0],[4,0],[2,1],[1,1],[3,1],[2,2],[0,1],[4,1]];
  for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,formation.indexOf(u)).some(v=>v.x===x&&v.y===y));let [x,y]=available.sort((a,b)=>{let s=v=>units[u.name].range>1?(2-v[1])*10+Math.abs(v[0]-2):v[1]*10+Math.abs(v[0]-2);return s(a)-s(b)})[0];move(p,u.name,x,y)}
  return p;
@@ -222,7 +226,7 @@ function playerFormation(p){
 function cpuBuy(p,seed,jitter,rerolls,flavor=0,limit=8){
  const rnd=rng(seed);let attempts=0,bought=0;
  while(attempts++<8&&bought<limit){let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length){if(p.rerolls<rerolls&&p.energy>=3&&reroll(p))continue;break}
- let score=n=>{let u=units[n],already=p.team.find(x=>x.name===n),ranged=p.team.filter(x=>units[x.name].range>1).length,tanks=p.team.filter(x=>units[x.name].hp>=28).length;
+ let score=n=>{let u=unitDefinition(n,p),already=p.team.find(x=>x.name===n),ranged=p.team.filter(x=>units[x.name].range>1).length,tanks=p.team.filter(x=>unitDefinition(x.name,p).hp>=28).length;
   let extra=flavor===1?(u.range>1?1.2:0)+(n==='Greninja'||n==='Magneton'?1:0):flavor===2?(n==='Sylveon'||n==='Snorlax'?1.5:0):0;
   return (u.hp*.17+u.atk*2+(u.range>1?2:0))/u.cost+(already?.25:1)+(u.range>1&&!ranged?2:0)+(u.hp>=28&&!tanks?1.8:0)+extra+rnd()*jitter
  };
@@ -235,7 +239,7 @@ function proposedOpponents(op,seed,version){
   const deck=decks[deckNames[i]],v=op?.team?.length?{hero:op.team[0].name,energy:6,team:clone(op.team),offers:offer((seed+i*3817)>>>0),rerolls:0,seed:(seed+i*881)>>>0}:side(heroes[(seed+i)%heroes.length],(seed+i*3817)>>>0,deck);
   // Guess future purchases from the public pool, never inspect the player's
   // hidden shop, deck, upgrades or current placement.
-  if(version===BALANCE)v.balanceVersion=BALANCE;
+  if(modernVersion(version))v.balanceVersion=version;
   cpuBuy(v,(seed+Math.imul(i+1,33179))>>>0,2,1,i%3);
   arrangeTeam(v);
   if(i===2&&v.team.length){const u=v.team[Math.floor(r()*v.team.length)];move(v,u.name,Math.floor(r()*5),Math.floor(r()*3))}
@@ -263,7 +267,7 @@ function ai(p,op,level,seed){
  if(rnd()<(modern?.4:.18))arrangeTeam(p);
 }
 function coachReason(p,n){
- const u=units[n],existing=p.team.some(t=>t.name===n);
+ const u=unitDefinition(n,p),existing=p.team.some(t=>t.name===n);
  if(existing){const b=starBonus(p);return 'Una estrella suma '+b.hp+' PS y '+b.atk+' de daño'+(upgradedRules(p)?' por 1 cristal.':'.')}
  if(u.range===1&&u.hp>=28)return 'Un tanque aguanta los golpes delante.';
  if(u.range>1)return 'Colócalo detrás de un luchador o tanque.';
@@ -456,13 +460,13 @@ const rivals=[
  {name:'Kai',hero:'Swampert',deck:'control',arena:'Final nocturna',theme:'night'}];
 function newCup(seed,hero,deck,level,version){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;
  const roll=rng((seed^0xcf6a13d1)>>>0),keys=Object.keys(decks),lineup=rivals.map((r,i)=>i===0?r.deck:keys[Math.floor(roll()*keys.length)]);
- return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2,rules:8,lineup,results:[],state:'active',...(version===BALANCE?{balanceVersion:version}:{})}
+ return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2,rules:8,lineup,results:[],state:'active',...(modernVersion(version)?{balanceVersion:version}:{})}
 }
 function cupRivals(c){return rivals.map((r,i)=>({...r,deck:c?.rules===8&&decks[c.lineup?.[i]]?c.lineup[i]:r.deck}))}
 function cupDifficulty(c,i=c.stage){if(c.rules!==8)return c.level===0?(i===4?1:0):c.level===1?(i<2?0:1):(i<2?1:2);
  return [[0,0,0,0,1],[0,0,1,1,1],[1,1,1,2,2]][c.level]?.[i]??1
 }
-function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=cupRivals(c)[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=cupDifficulty(c);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0,...(c.rules===8?{level:c.level,rules:8}:{})};g.arena=r.theme;g.rival=r.name;return c.balanceVersion===BALANCE?enableBalance(g):g}
+function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=cupRivals(c)[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=cupDifficulty(c);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0,...(c.rules===8?{level:c.level,rules:8}:{})};g.arena=r.theme;g.rival=r.name;return modernVersion(c.balanceVersion)?enableBalance(g,c.balanceVersion):g}
 function cupRecord(c,g){if(!c||!g||!validOutcome(g)||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
 // Local ladder: cups unlock harder arenas; Elo measures results against
 // simulated opponents. No online matchmaking claims or hidden rubberbanding.
@@ -510,7 +514,7 @@ function randomDeck(seed){const r=rng((seed^0x9ca02c31)>>>0),pool=randomDeckPool
 function newRankedQuick(p,seed,hero,deck,source='own',version){
  if(!['own','random'].includes(source))return null;
  const chosen=source==='random'?randomDeck(seed):deck;
- const g=newRanked(p,seed,hero,chosen);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return version===BALANCE?enableBalance(g):g
+ const g=newRanked(p,seed,hero,chosen);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return modernVersion(version)?enableBalance(g,version):g
 }
 function rankedAI(p,op,style,seed){
  if(style<=2)return ai(p,op,style,seed);
@@ -572,17 +576,17 @@ function leagueNew(p,seed,hero,deck,level,version){
  }
  for(let i=rivals.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[rivals[i],rivals[j]]=[rivals[j],rivals[i]]}
  for(let i=0;i<rivals.length;i++)teams.push({id:i+1,...rivals[i]});
- const c={id:String(n)+':'+q.seasons,seed:n,rules:82,level,week:0,state:'active',teams,calendar:leagueCalendar(),results:[],...(version===BALANCE?{balanceVersion:version}:{})};q.current=c;return c
+ const c={id:String(n)+':'+q.seasons,seed:n,rules:82,level,week:0,state:'active',teams,calendar:leagueCalendar(),results:[],...(modernVersion(version)?{balanceVersion:version}:{})};q.current=c;return c
 }
 function leagueNext(c){if(!c||c.state!=='active'||c.week<0||c.week>=9)return null;let pair=c.calendar[c.week].find(x=>x.includes(0));return pair?c.teams[pair.find(x=>x!==0)]:null}
 function leagueGame(c){
  const op=leagueNext(c);if(!op)return null;const t=c.teams[0],seed=(c.seed+Math.imul(c.week+1,254831))>>>0,g=fresh(t.hero,op.hero,seed,t.deck,op.deck);
  g.mode='ai';g.matchType='classic';g.difficulty=Math.min(2,op.style);g.rival=op.name;g.arena=rankArenas[c.week%rankArenas.length].theme;
- g.league={id:c.id,week:c.week,rival:op.id,style:op.style,rivalRating:op.rating,playerRating:t.rating};return c.balanceVersion===BALANCE?enableBalance(g):g
+ g.league={id:c.id,week:c.week,rival:op.id,style:op.style,rivalRating:op.rating,playerRating:t.rating};return modernVersion(c.balanceVersion)?enableBalance(g,c.balanceVersion):g
 }
 function leagueSimFixture(c,a,b){
  const t=c.teams[a],u=c.teams[b],seed=(c.seed+Math.imul(c.week+1,274817)+Math.imul(a+1,3449)+Math.imul(b+1,1297))>>>0,g=fresh(t.hero,u.hero,seed,t.deck,u.deck);
- if(c.balanceVersion===BALANCE)enableBalance(g);
+ if(modernVersion(c.balanceVersion))enableBalance(g,c.balanceVersion);
  let prev0=null,prev1=null;
  while(g.winner===null){let s=(g.seed+g.round*191)>>>0||1;rankedAI(g.teams[0],prev1,t.style,(s^0xf01aac2)>>>0);rankedAI(g.teams[1],prev0,u.style,s);prev0=clone(g.teams[0]);prev1=clone(g.teams[1]);
   settle(g,battle(g.teams,(g.seed+g.round*1237)>>>0,false));if(g.winner===null)nextRound(g)
@@ -607,5 +611,5 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||!validOutcome(g))return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {BALANCE,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {BALANCE,CURRENT_BALANCE,modernVersion,unitDefinition,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

@@ -1,0 +1,200 @@
+{
+  "conservative": {
+    "full_rms_base": 0.07262323380152866,
+    "full_rms_candidate": 0.05295641673154697,
+    "full_rms_change_ci": [
+      -0.03175578776183072,
+      -0.00451685451988166
+    ],
+    "fixed_rms_base": 0.09842360128434907,
+    "fixed_rms_candidate": 0.08358837643620107,
+    "fixed_rms_change_ci": [
+      -0.023870636653877057,
+      -0.004694836740004281
+    ],
+    "max_pair_base": 0.15,
+    "max_pair_candidate": 0.13333333333333333,
+    "cost": {
+      "2": {
+        "pairs": 1,
+        "base_rms": 0.14444444444444443,
+        "candidate_rms": 0.05925925925925926,
+        "fixed_base_rms": 0.07685185185185185,
+        "fixed_candidate_rms": 0.05277777777777778
+      },
+      "3": {
+        "pairs": 28,
+        "base_rms": 0.07225189324036817,
+        "candidate_rms": 0.05525741207531546,
+        "fixed_base_rms": 0.10234354022290625,
+        "fixed_candidate_rms": 0.08743278681629925
+      },
+      "4": {
+        "pairs": 3,
+        "base_rms": 0.02407407407407407,
+        "candidate_rms": 0.015640567233728305,
+        "fixed_base_rms": 0.060018763260344894,
+        "fixed_candidate_rms": 0.0474456105715346
+      }
+    },
+    "policy": {
+      "ai": {
+        "n": 90,
+        "base_rms": 0.09693409686896798,
+        "candidate_rms": 0.09435759895992205,
+        "fixed_base_rms": 0.1026169443538372,
+        "fixed_candidate_rms": 0.08339118362376709
+      },
+      "coach": {
+        "n": 90,
+        "base_rms": 0.08551541266034525,
+        "candidate_rms": 0.05678330860211008,
+        "fixed_base_rms": 0.097331288030261,
+        "fixed_candidate_rms": 0.0780964453989464
+      },
+      "simple": {
+        "n": 90,
+        "base_rms": 0.05946326285724346,
+        "candidate_rms": 0.04586751671396843,
+        "fixed_base_rms": 0.11462120586232433,
+        "fixed_candidate_rms": 0.11251393089329752
+      }
+    },
+    "level": {
+      "0": {
+        "n": 54,
+        "base_rms": 0.03211675214238798,
+        "candidate_rms": 0.033384734032073975,
+        "fixed_base_rms": 0.10160494588921112,
+        "fixed_candidate_rms": 0.06881952619870316
+      },
+      "1": {
+        "n": 54,
+        "base_rms": 0.07477604307969025,
+        "candidate_rms": 0.06563632814239734,
+        "fixed_base_rms": 0.13336829209916637,
+        "fixed_candidate_rms": 0.1121043329800775
+      },
+      "2": {
+        "n": 54,
+        "base_rms": 0.11451901487003736,
+        "candidate_rms": 0.0859603917945701,
+        "fixed_base_rms": 0.10373495932757723,
+        "fixed_candidate_rms": 0.11453655985109736
+      },
+      "3": {
+        "n": 54,
+        "base_rms": 0.11947673982003648,
+        "candidate_rms": 0.09025180656818069,
+        "fixed_base_rms": 0.10028118688846166,
+        "fixed_candidate_rms": 0.09191738766790933
+      },
+      "4": {
+        "n": 54,
+        "base_rms": 0.08800863823889063,
+        "candidate_rms": 0.08656602755238497,
+        "fixed_base_rms": 0.09285985733117691,
+        "fixed_candidate_rms": 0.08132794746849072
+      }
+    }
+  },
+  "small-four": {
+    "full_rms_base": 0.07262323380152866,
+    "full_rms_candidate": 0.05782706713186051,
+    "full_rms_change_ci": [
+      -0.02592769179616121,
+      -0.000698395910905702
+    ],
+    "fixed_rms_base": 0.09842360128434907,
+    "fixed_rms_candidate": 0.0783538315378812,
+    "fixed_rms_change_ci": [
+      -0.0305675761345448,
+      -0.00822856009274928
+    ],
+    "max_pair_base": 0.15,
+    "max_pair_candidate": 0.12222222222222222,
+    "cost": {
+      "2": {
+        "pairs": 1,
+        "base_rms": 0.14444444444444443,
+        "candidate_rms": 0.11388888888888889,
+        "fixed_base_rms": 0.07685185185185185,
+        "fixed_candidate_rms": 0.05925925925925926
+      },
+      "3": {
+        "pairs": 28,
+        "base_rms": 0.07225189324036817,
+        "candidate_rms": 0.05746285085083365,
+        "fixed_base_rms": 0.10234354022290625,
+        "fixed_candidate_rms": 0.08081474752542071
+      },
+      "4": {
+        "pairs": 3,
+        "base_rms": 0.02407407407407407,
+        "candidate_rms": 0.022955992570107473,
+        "fixed_base_rms": 0.060018763260344894,
+        "fixed_candidate_rms": 0.05795980743195369
+      }
+    },
+    "policy": {
+      "ai": {
+        "n": 90,
+        "base_rms": 0.09693409686896798,
+        "candidate_rms": 0.0843685697138191,
+        "fixed_base_rms": 0.1026169443538372,
+        "fixed_candidate_rms": 0.08304638094997813
+      },
+      "coach": {
+        "n": 90,
+        "base_rms": 0.08551541266034525,
+        "candidate_rms": 0.05940646502208117,
+        "fixed_base_rms": 0.097331288030261,
+        "fixed_candidate_rms": 0.0695797293366962
+      },
+      "simple": {
+        "n": 90,
+        "base_rms": 0.05946326285724346,
+        "candidate_rms": 0.05399054343923756,
+        "fixed_base_rms": 0.11462120586232433,
+        "fixed_candidate_rms": 0.10530283159817021
+      }
+    },
+    "level": {
+      "0": {
+        "n": 54,
+        "base_rms": 0.03211675214238798,
+        "candidate_rms": 0.029734334672835944,
+        "fixed_base_rms": 0.10160494588921112,
+        "fixed_candidate_rms": 0.06553420216153734
+      },
+      "1": {
+        "n": 54,
+        "base_rms": 0.07477604307969025,
+        "candidate_rms": 0.07030714142818259,
+        "fixed_base_rms": 0.13336829209916637,
+        "fixed_candidate_rms": 0.10348283771878292
+      },
+      "2": {
+        "n": 54,
+        "base_rms": 0.11451901487003736,
+        "candidate_rms": 0.09777181519417999,
+        "fixed_base_rms": 0.10373495932757723,
+        "fixed_candidate_rms": 0.1139561492143297
+      },
+      "3": {
+        "n": 54,
+        "base_rms": 0.11947673982003648,
+        "candidate_rms": 0.10149611698330442,
+        "fixed_base_rms": 0.10028118688846166,
+        "fixed_candidate_rms": 0.0801624748653833
+      },
+      "4": {
+        "n": 54,
+        "base_rms": 0.08800863823889063,
+        "candidate_rms": 0.07768006014304546,
+        "fixed_base_rms": 0.09285985733117691,
+        "fixed_candidate_rms": 0.08701748820061106
+      }
+    }
+  }
+}
