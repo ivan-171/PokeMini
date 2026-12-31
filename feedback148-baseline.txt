@@ -1,0 +1,70 @@
+{
+  battles: 900,
+  turns: 21327,
+  impactTargets: 39915,
+  ko: 5764,
+  control: 1880,
+  heal: 5517,
+  mixed: 3352,
+  multiTargets: 12800,
+  controlPlusStar: 746,
+  adjacentTargets: 17150,
+  stackedAdjacentTargets: 9310,
+  adjacentKoTargets: 3868,
+  koBadgeShouldShowLoss: 5764
+}
+[
+  {
+    seed: 657,
+    i: 5,
+    score: 141,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  },
+  {
+    seed: 27,
+    i: 5,
+    score: 133,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  },
+  {
+    seed: 327,
+    i: 5,
+    score: 133,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  },
+  {
+    seed: 383,
+    i: 7,
+    score: 133,
+    targets: [
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array],
+      [Array], [Array]
+    ]
+  },
+  {
+    seed: 777,
+    i: 5,
+    score: 133,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  },
+  {
+    seed: 99,
+    i: 5,
+    score: 131,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  },
+  {
+    seed: 318,
+    i: 5,
+    score: 131,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  },
+  {
+    seed: 758,
+    i: 5,
+    score: 130,
+    targets: [ [Array], [Array], [Array], [Array], [Array], [Array] ]
+  }
+]

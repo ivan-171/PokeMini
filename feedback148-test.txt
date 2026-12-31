@@ -1,0 +1,11 @@
+PASS exact previous impact semantics and every display label, KO net delta retained, no timer or engine mutation {
+  battles: 600,
+  turns: 14800,
+  rendered: 182208,
+  ko: 23148,
+  positive: 17422,
+  zero: 2964,
+  control: 7214,
+  mixed: 11054,
+  stageTargets: 182208
+}
