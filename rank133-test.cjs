@@ -1,0 +1,19 @@
+const assert=require('node:assert/strict'),E=require('./engine'),R=require('./engine-rank133-reference'),S=require('./stats122'),{draw,neighbors,signature,fields}=require('./rank133-decks.cjs');
+const hits=new Set(),h=new Set();let created=0,olds=0,rounds=0,records=0;
+function profile(seed){let p=E.profile(),q=E.rankedProfile(p),r=E.rng(seed);q.rating=400+Math.floor(r()*2201);q.trophies=Math.floor(r()*5001);q.bestTrophies=q.trophies;q.matches=Math.floor(r()*100);q.history=Array.from({length:Math.min(q.matches,20)},(_,i)=>({seq:q.matches-i,style:Math.floor(r()*5),winner:Math.floor(r()*3)-1}));return p}
+for(let i=1;i<=20000;i++){let seed=(Math.imul(i,0x45d9f3b)^172187)>>>0,p=profile(i),before=JSON.stringify(p),hero=E.heroes[i%3],deck=E.decks.balanced,source=i%2?'own':'random';
+ const g=E.newRankedQuick(p,seed,hero,deck,source,E.CURRENT_BALANCE),r=R.newRankedQuick(p,seed,hero,deck,source,R.CURRENT_BALANCE);
+ const o=g.ranked.opponent,ref=r.ranked.opponent;let op={...o};delete op.roster;assert.deepEqual(op,ref);assert.equal(g.ranked.matchmaker,'adaptive-v2');assert.deepEqual(g.teams[0],r.teams[0]);assert.deepEqual(g.teams[1].deck,draw(ref,seed,'neighbor'));assert.deepEqual(o.roster,g.teams[1].deck);assert(E.validDeck(o.roster));assert.equal(fields(o.roster).cost,fields(E.decks[ref.deck]).cost);assert.equal(fields(o.roster).front,fields(E.decks[ref.deck]).front);assert(o.roster.filter(n=>!E.decks[ref.deck].includes(n)).length<=1);
+ assert.equal(JSON.stringify(p),before);assert.deepEqual(E.newRankedQuick(p,seed,hero,deck,source,E.CURRENT_BALANCE,'adaptive-v1'),r);
+ if(i<=500){let other=E.newRankedQuick(p,seed,'Gardevoir',E.decks.elemental,'own',E.CURRENT_BALANCE);assert.deepEqual(other.ranked.opponent,o);assert.deepEqual(other.teams[1],g.teams[1]);for(let v of [undefined,E.BALANCE])assert.deepEqual(E.newRankedQuick(p,seed,hero,deck,source,v),R.newRankedQuick(p,seed,hero,deck,source,v));}
+ hits.add(signature(o.roster));h.add(o.hero+'|'+signature(o.roster));created++;
+}
+assert.equal(hits.size,32);assert.equal(h.size,96);
+// A 13.2 duel can be saved at any point and resume byte-identical combat.
+for(let i=1;i<=400;i++){let p=profile(i),q=E.clone(p),seed=i*137,ref=R.newRankedQuick(p,seed,E.heroes[i%3],E.decks.balanced,'own',R.CURRENT_BALANCE),g=JSON.parse(JSON.stringify(ref));for(;g.winner===null;){for(let j=0;j<7;j++){let v=E.tacticalAdvice(g.teams[0]).name;if(!v)break;assert(E.buy(g.teams[0],v));assert(R.buy(ref.teams[0],v));}E.playerFormation(g.teams[0]);R.playerFormation(ref.teams[0]);let s=(seed+g.round*191)>>>0||1;E.rankedAI(g.teams[1],g.previousEnemy||null,g.ranked.opponent.style,s);R.rankedAI(ref.teams[1],ref.previousEnemy||null,ref.ranked.opponent.style,s);g.previousEnemy=E.clone(g.teams[0]);ref.previousEnemy=R.clone(ref.teams[0]);let out=E.battle(g.teams,seed+g.round*1237,true),a=R.battle(ref.teams,seed+g.round*1237,true);assert.deepEqual(out,a);assert(E.settle(g,out));assert(R.settle(ref,a));assert.deepEqual(g,ref);assert.equal(E.nextRound(g),R.nextRound(ref));g=JSON.parse(JSON.stringify(g));rounds++;}
+ assert(E.recordRanked(q,g));assert(R.recordRanked(p,ref));assert.deepEqual(q,p);olds++;
+}
+for(let i=1;i<=1000;i++){let p=profile(i),q=E.rankedProfile(p),g=E.newRankedQuick(p,i*137,'Lucario',E.decks.balanced,'own',E.CURRENT_BALANCE),opp=E.clone(g.ranked.opponent),d=E.rankedDelta(q.rating,q.trophies,opp.rating,i%2);
+ g.statsTrace={id:'a'+i,mode:'ranked',hero:'Lucario',deck:E.decks.balanced,complete:true,rounds:[{r:1,win:0,team:[['Lucario',0]]}]};g.winner=i%2;g.score=i%2?[0,2]:[2,0];assert(E.recordRanked(p,g));assert.equal(q.trophies,d.trophies);assert.equal(q.rating,d.rating);assert.equal(q.history[0].matchmaker,'adaptive-v2');assert.equal(S.record(g).matchmaker,'adaptive-v2');assert(!E.recordRanked(p,g));assert.deepEqual(g.ranked.opponent,opp);records++;
+}
+console.log({created,heroDecks:h.size,distinctDecks:hits.size,oldMatches:olds,rounds,records});

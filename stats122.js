@@ -12,7 +12,7 @@
  function record(g,now=Date.now()){
   const t=g?.statsTrace;if(!t||![-1,0,1].includes(g.winner)||!t.rounds.length)return null;
   const complete=t.complete&&t.rounds.length===g.round&&t.rounds.every((x,i)=>x.r===i+1);
-  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,...(g.ranked?.matchmaker==='adaptive-v1'?{matchmaker:'adaptive-v1'}:{}),purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
+  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,...(['adaptive-v1','adaptive-v2'].includes(g.ranked?.matchmaker)?{matchmaker:g.ranked.matchmaker}:{}),purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
  }
  function load(raw){return raw?.v===1&&Array.isArray(raw.rows)&&raw.rows.every(r=>typeof r.id==='string'&&Array.isArray(r.rounds)&&MODE[r.mode])?raw:{v:1,total:0,rows:[]}}
  function add(db,row){
