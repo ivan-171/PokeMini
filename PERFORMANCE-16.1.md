@@ -1,0 +1,22 @@
+# Auditoría 16.1 — transferencia, animación y despliegue
+
+## Control 16.0
+- HTML autónomo: 2.330.588 bytes. GET real Pages con gzip y parámetros nuevos: 1.582.399 bytes en cuatro muestras; TTFB 1,18–3,97s, total 1,24–4,04s. La red de prueba no representa conexión móvil humana.
+- 29 atlas PNG: 1.418.183 bytes de archivos decodificados. Más del 80% del HTML corresponde a atlas base64. Pillow PNG optimize no redujo ninguno. En la repetición Teo (Lucario, Greninja y Ampharos, seed de fixture variada, 29 turnos, 1–0, un superviviente 4/19 PS), se observaron hasta 305 nodos y 797.328 caracteres de data URI de efectos dentro de un solo cuadro SVG. El navegador no expone aquí la API Performance ni medición FPS; se usa coste observable del DOM y tiempo de pared desde Repetir hasta aparición del resultado, con muestreo de la interfaz, no FPS.
+- 320, 393, 900 px Directo 1×: 16.879 / 16.774 / 16.937 ms; 3×: 6.882 / 6.816 / 6.878 ms; Claro 3× a 393: 7.088 ms. Idéntico resultado y tablero final. El 3× no equivale estrictamente a 1/3 por duraciones mínimas de la animación.
+- No se ha reproducido fallo de ritmo en el escenario; no cambiar el cronómetro/engine por intuición.
+
+## Candidato
+- 28 atlas WebP lossless exactos + 1 PNG (shuriken era menor en PNG). Originales `vfx-assets.json` quedan sin modificación. `vfx161-optimize.py` verifica cada píxel RGBA inclusive los transparentes y preserva dimensiones, metadatos de recorte/frames y sprite sheets. No ICC/perfiles/gamma en los PNG originales. Resultado 1.107.714 bytes (−21,89%). Campo histórico `png` mantiene nombre, su valor es data URI con MIME real.
+- HTML autónomo 2.330.588 → 1.916.664 bytes (−17,76%); gzip local nivel 6: 1.580.571 → 1.269.951 (−19,65%). No nuevas peticiones externas ni pérdida del funcionamiento offline. Motor, stats, código de interfaz y claves exactos (salvo etiqueta versión). `vfx161-test.cjs` compara 192 estructuras SVG completas excepto las URI y verifica todos atlas, firma y tamaños.
+- Compatibilidad: [WebKit Safari 14](https://webkit.org/blog/11340/new-webkit-features-in-safari-14/) documenta WebP; Safari físico no comprobado, particularmente SVG data URI. No afirmar FPS ni tiempos de teléfono. La optimización es transferencia y menor material serializado, no aceleración garantizada.
+
+## Mantenimiento del despliegue
+El directorio local tenía más de 320 MiB, con 109 previas/217 MiB y 109 JSON/71 MiB (y fixtures de test). Pages construyó artefactos de ~163 MB, NO es lo que descarga el jugador. No borramos históricos ni alteramos rutas antiguas/configuración Pages. Primera ruta reutilizable `preview-current.html` y `mobile-test-current.html` (nuevo prefijo aislado por cada candidata; comprobar identidad hash, usar parámetro caché; nunca usar claves del juego real). En adelante reemplazar esas dos rutas en commits verificables; no seguir duplicando documento autónomo de 2 MB cada prueba. Las versiones anteriores siguen en sus rutas y los contenidos de la nueva ruta en los commits. No implementar whitelist de Pages hasta poder mantener rutas requeridas/recuperación; dejar como mantenimiento posterior independiente.
+
+## Resultado de candidata verificada
+- Preview actual commit e0037fa3f50fdf373ae6732c11e47e212d422ec8, SHA de preview 47c55bcce2a4af7f1e9edcb8ebac9993c4773ce7844d54094a2f5315155fc2a9. GET real gzip 1.271.732 bytes (fixture cambia prefijos; −19,63% respecto a producción 16.0).
+- Mismo escenario, 320/393/900 px Directo 3×: 6.996 / 6.918 / 6.998 ms; Directo 1×: 16.890 / 17.070 / 17.316 ms; Claro 3× 393: 7.118 ms. Todas final 29 turnos, victoria 1–0, 4 PS, geometría igual; no es una aceleración observada y las diferencias de segundos son pequeñas (<3% en estas observaciones no controladas).
+- Máximo observado de URI empotradas por cuadro: 797.328 → 632.701 caracteres (−20,65%), mismos 305 nodos. Onda Trueno aislada turno 4: 104.948 → 76.178; captura de referencia visual coincidente y acciones/PS nominales/efectivos idénticos.
+- Activadas las 16 animaciones de habilidades desde las fichas Pokédex, inspección de URI/dimensiones, capturas de Esfera Aural, Shuriken de Agua (PNG/WebP), Lanzallamas, Luz Lunar. Repetición y cierre de foco, ronda 2, victoria 2–0, 100 → 125 copas y 1040 → 1061 Elo, exactamente una partida estadística tras recarga.
+- 75 suites completas exit 0, incluyendo 29 atlas pixel-exact, 192 SVG equivalentes y toda persistencia/regresión. El juego conserva motor, reglas, fuentes de sprite PNG y claves. No prueba física Safari, no datos reales.
