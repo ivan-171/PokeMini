@@ -106,3 +106,6 @@ Compact ranked result, 44px replay and requeue controls, validated exact round s
 
 ## 15.7
 Named local deck library (24 snapshots), save current/create/edit/rename/select/delete, preserved old games and ranks; B collapses creation form and returns to lobby when Use succeeds. Next: backup/export of named decks independently (no misleading inclusion in rank backup), and clarify future deck vs pending battle in lobby; test with active and selected differing.
+
+## 15.8 — Auditoría integral
+39 observaciones base, 627 controles/1.672 muestras texto, 0 overflow/controles <24px y 39 alertas de contraste (no únicas), dos candidatos A/B y comprobación Chrome 320/393/900. 12.960 duelos/31.091 rondas en 2 muestras independientes y 5 empates, cero incoherencias detectadas; motor/stats y claves de guardado intactos. Informe ganador corregido, partida actual vs futuro mazo explícitos, contraste, tamaños táctiles y accesibilidad, sin rediseño genérico. Rápida nueva guía real 2–0 (16 copas/1010 Elo, una fila y mazo guardado tras recarga). AUDIT-15.8.md + datos conjuntos. Siguiente: comparar ayuda contextual de Clásica Normal (principiante 1,4–6,5%, simple 59,7–72,2%) para enseñar a reforzar, gastar y ordenar sin nerf; medir y validar candidato independiente, luego copia portátil de biblioteca. Publicar solo mejora reproducible, preservar puntuaciones y no Work/Codex.

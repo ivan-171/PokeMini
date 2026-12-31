@@ -1,0 +1,312 @@
+quick beginner 0 { n: 216, w: 162, d: 0, l: 54, winPct: 75, scorePct: 75 }
+quick beginner 1 {
+  n: 216,
+  w: 115,
+  d: 0,
+  l: 101,
+  winPct: 53.24074074074074,
+  scorePct: 53.24074074074074
+}
+quick beginner 2 {
+  n: 216,
+  w: 87,
+  d: 0,
+  l: 129,
+  winPct: 40.27777777777778,
+  scorePct: 40.27777777777778
+}
+quick simple 0 {
+  n: 216,
+  w: 172,
+  d: 0,
+  l: 44,
+  winPct: 79.62962962962963,
+  scorePct: 79.62962962962963
+}
+quick simple 1 {
+  n: 216,
+  w: 113,
+  d: 0,
+  l: 103,
+  winPct: 52.31481481481482,
+  scorePct: 52.31481481481482
+}
+quick simple 2 { n: 216, w: 108, d: 0, l: 108, winPct: 50, scorePct: 50 }
+quick coach 0 {
+  n: 216,
+  w: 199,
+  d: 0,
+  l: 17,
+  winPct: 92.12962962962963,
+  scorePct: 92.12962962962963
+}
+quick coach 1 {
+  n: 216,
+  w: 165,
+  d: 0,
+  l: 51,
+  winPct: 76.38888888888889,
+  scorePct: 76.38888888888889
+}
+quick coach 2 {
+  n: 216,
+  w: 155,
+  d: 0,
+  l: 61,
+  winPct: 71.75925925925925,
+  scorePct: 71.75925925925925
+}
+classic beginner 0 {
+  n: 216,
+  w: 124,
+  d: 0,
+  l: 92,
+  winPct: 57.407407407407405,
+  scorePct: 57.407407407407405
+}
+classic beginner 1 {
+  n: 216,
+  w: 3,
+  d: 0,
+  l: 213,
+  winPct: 1.3888888888888888,
+  scorePct: 1.3888888888888888
+}
+classic beginner 2 { n: 216, w: 0, d: 0, l: 216, winPct: 0, scorePct: 0 }
+classic simple 0 {
+  n: 216,
+  w: 215,
+  d: 0,
+  l: 1,
+  winPct: 99.53703703703704,
+  scorePct: 99.53703703703704
+}
+classic simple 1 {
+  n: 216,
+  w: 129,
+  d: 0,
+  l: 87,
+  winPct: 59.72222222222222,
+  scorePct: 59.72222222222222
+}
+classic simple 2 {
+  n: 216,
+  w: 55,
+  d: 1,
+  l: 160,
+  winPct: 25.462962962962962,
+  scorePct: 25.694444444444443
+}
+classic coach 0 { n: 216, w: 216, d: 0, l: 0, winPct: 100, scorePct: 100 }
+classic coach 1 {
+  n: 216,
+  w: 195,
+  d: 0,
+  l: 21,
+  winPct: 90.27777777777777,
+  scorePct: 90.27777777777777
+}
+classic coach 2 {
+  n: 216,
+  w: 138,
+  d: 0,
+  l: 78,
+  winPct: 63.888888888888886,
+  scorePct: 63.888888888888886
+}
+budget beginner 0 {
+  n: 216,
+  w: 107,
+  d: 0,
+  l: 109,
+  winPct: 49.53703703703704,
+  scorePct: 49.53703703703704
+}
+budget beginner 1 {
+  n: 216,
+  w: 69,
+  d: 0,
+  l: 147,
+  winPct: 31.944444444444443,
+  scorePct: 31.944444444444443
+}
+budget beginner 2 {
+  n: 216,
+  w: 23,
+  d: 0,
+  l: 193,
+  winPct: 10.648148148148149,
+  scorePct: 10.648148148148149
+}
+budget simple 0 {
+  n: 216,
+  w: 146,
+  d: 0,
+  l: 70,
+  winPct: 67.5925925925926,
+  scorePct: 67.5925925925926
+}
+budget simple 1 {
+  n: 216,
+  w: 105,
+  d: 0,
+  l: 111,
+  winPct: 48.611111111111114,
+  scorePct: 48.611111111111114
+}
+budget simple 2 {
+  n: 216,
+  w: 21,
+  d: 0,
+  l: 195,
+  winPct: 9.722222222222221,
+  scorePct: 9.722222222222221
+}
+budget coach 0 {
+  n: 216,
+  w: 191,
+  d: 0,
+  l: 25,
+  winPct: 88.42592592592592,
+  scorePct: 88.42592592592592
+}
+budget coach 1 {
+  n: 216,
+  w: 129,
+  d: 0,
+  l: 87,
+  winPct: 59.72222222222222,
+  scorePct: 59.72222222222222
+}
+budget coach 2 {
+  n: 216,
+  w: 35,
+  d: 0,
+  l: 181,
+  winPct: 16.203703703703702,
+  scorePct: 16.203703703703702
+}
+rank [ 0, 1000 ] beginner {
+  n: 36,
+  w: 24,
+  d: 0,
+  l: 12,
+  winPct: 66.66666666666667,
+  scorePct: 66.66666666666667
+}
+rank [ 0, 1000 ] simple {
+  n: 36,
+  w: 33,
+  d: 0,
+  l: 3,
+  winPct: 91.66666666666667,
+  scorePct: 91.66666666666667
+}
+rank [ 0, 1000 ] coach { n: 36, w: 36, d: 0, l: 0, winPct: 100, scorePct: 100 }
+rank [ 100, 1040 ] beginner { n: 36, w: 18, d: 0, l: 18, winPct: 50, scorePct: 50 }
+rank [ 100, 1040 ] simple {
+  n: 36,
+  w: 26,
+  d: 0,
+  l: 10,
+  winPct: 72.22222222222223,
+  scorePct: 72.22222222222223
+}
+rank [ 100, 1040 ] coach {
+  n: 36,
+  w: 31,
+  d: 0,
+  l: 5,
+  winPct: 86.11111111111111,
+  scorePct: 86.11111111111111
+}
+rank [ 250, 1150 ] beginner {
+  n: 36,
+  w: 5,
+  d: 0,
+  l: 31,
+  winPct: 13.88888888888889,
+  scorePct: 13.88888888888889
+}
+rank [ 250, 1150 ] simple {
+  n: 36,
+  w: 16,
+  d: 0,
+  l: 20,
+  winPct: 44.44444444444444,
+  scorePct: 44.44444444444444
+}
+rank [ 250, 1150 ] coach {
+  n: 36,
+  w: 23,
+  d: 0,
+  l: 13,
+  winPct: 63.888888888888886,
+  scorePct: 63.888888888888886
+}
+rank [ 450, 1350 ] beginner {
+  n: 36,
+  w: 3,
+  d: 0,
+  l: 33,
+  winPct: 8.333333333333334,
+  scorePct: 8.333333333333334
+}
+rank [ 450, 1350 ] simple {
+  n: 36,
+  w: 11,
+  d: 0,
+  l: 25,
+  winPct: 30.555555555555557,
+  scorePct: 30.555555555555557
+}
+rank [ 450, 1350 ] coach {
+  n: 36,
+  w: 22,
+  d: 0,
+  l: 14,
+  winPct: 61.111111111111114,
+  scorePct: 61.111111111111114
+}
+rank [ 700, 1500 ] beginner {
+  n: 36,
+  w: 1,
+  d: 0,
+  l: 35,
+  winPct: 2.7777777777777777,
+  scorePct: 2.7777777777777777
+}
+rank [ 700, 1500 ] simple {
+  n: 36,
+  w: 13,
+  d: 0,
+  l: 23,
+  winPct: 36.111111111111114,
+  scorePct: 36.111111111111114
+}
+rank [ 700, 1500 ] coach {
+  n: 36,
+  w: 19,
+  d: 0,
+  l: 17,
+  winPct: 52.77777777777778,
+  scorePct: 52.77777777777778
+}
+rank [ 1000, 1650 ] beginner {
+  n: 36,
+  w: 2,
+  d: 0,
+  l: 34,
+  winPct: 5.555555555555555,
+  scorePct: 5.555555555555555
+}
+rank [ 1000, 1650 ] simple { n: 36, w: 9, d: 0, l: 27, winPct: 25, scorePct: 25 }
+rank [ 1000, 1650 ] coach {
+  n: 36,
+  w: 21,
+  d: 0,
+  l: 15,
+  winPct: 58.333333333333336,
+  scorePct: 58.333333333333336
+}
+TOTAL {"terminal":6480,"totalRounds":15522,"ties":1,"bench":{"msMedian":0.09968699999990349,"msP95":0.291229999999814,"maxMs":4.34364000000005,"source":"Node on Dot cloud only, not client frame rate"}}
