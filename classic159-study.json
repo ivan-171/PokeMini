@@ -1,0 +1,424 @@
+{
+  "results": [
+    {
+      "root": 592410,
+      "kind": "varied",
+      "level": 0,
+      "policies": {
+        "beginner": {
+          "n": 432,
+          "w": 237,
+          "d": 0,
+          "l": 195,
+          "score": 54.861111111111114,
+          "energyPerRound": 4.14868804664723,
+          "buyPerRound": 1.9836734693877551
+        },
+        "capArrange": {
+          "n": 432,
+          "w": 275,
+          "d": 0,
+          "l": 157,
+          "score": 63.657407407407405,
+          "energyPerRound": 4.179715302491103,
+          "buyPerRound": 1.9833926453143536
+        },
+        "randomAll": {
+          "n": 432,
+          "w": 428,
+          "d": 0,
+          "l": 4,
+          "score": 99.07407407407408,
+          "energyPerRound": 5.502998001332445,
+          "buyPerRound": 2.8307794803464357
+        },
+        "reinforceOnly": {
+          "n": 432,
+          "w": 426,
+          "d": 0,
+          "l": 6,
+          "score": 98.61111111111111,
+          "energyPerRound": 5.683438155136268,
+          "buyPerRound": 2.7959468902865128
+        },
+        "guided": {
+          "n": 432,
+          "w": 432,
+          "d": 0,
+          "l": 0,
+          "score": 100,
+          "energyPerRound": 5.778267254038179,
+          "buyPerRound": 2.7723935389133625
+        },
+        "simple": {
+          "n": 432,
+          "w": 429,
+          "d": 0,
+          "l": 3,
+          "score": 99.30555555555556,
+          "energyPerRound": 5.568260568260568,
+          "buyPerRound": 2.823977823977824
+        }
+      },
+      "pairedDifferenceDescriptive": {
+        "pp": 45.13888888888889,
+        "seedClusters": 216,
+        "normalApproxClustered95": [
+          38.78922302904039,
+          51.48855474873739
+        ]
+      }
+    },
+    {
+      "root": 592410,
+      "kind": "varied",
+      "level": 1,
+      "policies": {
+        "beginner": {
+          "n": 432,
+          "w": 13,
+          "d": 0,
+          "l": 419,
+          "score": 3.009259259259259,
+          "energyPerRound": 4.204460966542751,
+          "buyPerRound": 1.982651796778191
+        },
+        "capArrange": {
+          "n": 432,
+          "w": 8,
+          "d": 0,
+          "l": 424,
+          "score": 1.8518518518518519,
+          "energyPerRound": 4.215337423312883,
+          "buyPerRound": 1.9828220858895707
+        },
+        "randomAll": {
+          "n": 432,
+          "w": 288,
+          "d": 4,
+          "l": 140,
+          "score": 67.12962962962963,
+          "energyPerRound": 5.0805108273181565,
+          "buyPerRound": 2.782343142698501
+        },
+        "reinforceOnly": {
+          "n": 432,
+          "w": 289,
+          "d": 0,
+          "l": 143,
+          "score": 66.89814814814815,
+          "energyPerRound": 5.253135689851767,
+          "buyPerRound": 2.839794754846066
+        },
+        "guided": {
+          "n": 432,
+          "w": 400,
+          "d": 0,
+          "l": 32,
+          "score": 92.5925925925926,
+          "energyPerRound": 5.400735294117647,
+          "buyPerRound": 2.8186274509803924
+        },
+        "simple": {
+          "n": 432,
+          "w": 316,
+          "d": 7,
+          "l": 109,
+          "score": 73.95833333333333,
+          "energyPerRound": 5.0776536312849165,
+          "buyPerRound": 2.7675977653631283
+        }
+      },
+      "pairedDifferenceDescriptive": {
+        "pp": 89.58333333333334,
+        "seedClusters": 216,
+        "normalApproxClustered95": [
+          85.5766891421905,
+          93.58997752447617
+        ]
+      }
+    },
+    {
+      "root": 592410,
+      "kind": "varied",
+      "level": 2,
+      "policies": {
+        "beginner": {
+          "n": 432,
+          "w": 4,
+          "d": 0,
+          "l": 428,
+          "score": 0.9259259259259259,
+          "energyPerRound": 4.294654498044329,
+          "buyPerRound": 1.9817470664928292
+        },
+        "capArrange": {
+          "n": 432,
+          "w": 2,
+          "d": 0,
+          "l": 430,
+          "score": 0.46296296296296297,
+          "energyPerRound": 4.293136626042335,
+          "buyPerRound": 1.9820397690827454
+        },
+        "randomAll": {
+          "n": 432,
+          "w": 152,
+          "d": 2,
+          "l": 278,
+          "score": 35.416666666666664,
+          "energyPerRound": 5.15702005730659,
+          "buyPerRound": 2.805157593123209
+        },
+        "reinforceOnly": {
+          "n": 432,
+          "w": 177,
+          "d": 3,
+          "l": 252,
+          "score": 41.31944444444444,
+          "energyPerRound": 5.18186936936937,
+          "buyPerRound": 2.8102477477477477
+        },
+        "guided": {
+          "n": 432,
+          "w": 278,
+          "d": 5,
+          "l": 149,
+          "score": 64.93055555555556,
+          "energyPerRound": 5.205215419501134,
+          "buyPerRound": 2.7976190476190474
+        },
+        "simple": {
+          "n": 432,
+          "w": 174,
+          "d": 3,
+          "l": 255,
+          "score": 40.625,
+          "energyPerRound": 5.083982202447164,
+          "buyPerRound": 2.7814238042269186
+        }
+      },
+      "pairedDifferenceDescriptive": {
+        "pp": 64.00462962962963,
+        "seedClusters": 216,
+        "normalApproxClustered95": [
+          57.83089696473834,
+          70.17836229452091
+        ]
+      }
+    },
+    {
+      "root": 859126,
+      "kind": "actualDefaults",
+      "level": 0,
+      "policies": {
+        "beginner": {
+          "n": 432,
+          "w": 271,
+          "d": 0,
+          "l": 161,
+          "score": 62.73148148148148,
+          "energyPerRound": 4.250302297460701,
+          "buyPerRound": 1.9915356711003627
+        },
+        "capArrange": {
+          "n": 432,
+          "w": 328,
+          "d": 0,
+          "l": 104,
+          "score": 75.92592592592592,
+          "energyPerRound": 4.30875,
+          "buyPerRound": 1.99125
+        },
+        "randomAll": {
+          "n": 432,
+          "w": 425,
+          "d": 0,
+          "l": 7,
+          "score": 98.37962962962963,
+          "energyPerRound": 5.548431105047749,
+          "buyPerRound": 2.780354706684857
+        },
+        "reinforceOnly": {
+          "n": 432,
+          "w": 432,
+          "d": 0,
+          "l": 0,
+          "score": 100,
+          "energyPerRound": 5.734532374100719,
+          "buyPerRound": 2.7805755395683454
+        },
+        "guided": {
+          "n": 432,
+          "w": 432,
+          "d": 0,
+          "l": 0,
+          "score": 100,
+          "energyPerRound": 5.792719167904903,
+          "buyPerRound": 2.7555720653789004
+        },
+        "simple": {
+          "n": 432,
+          "w": 429,
+          "d": 0,
+          "l": 3,
+          "score": 99.30555555555556,
+          "energyPerRound": 5.5654885654885655,
+          "buyPerRound": 2.7837837837837838
+        }
+      },
+      "pairedDifferenceDescriptive": {
+        "pp": 37.26851851851852,
+        "seedClusters": 216,
+        "normalApproxClustered95": [
+          31.049878785772307,
+          43.48715825126473
+        ]
+      }
+    },
+    {
+      "root": 859126,
+      "kind": "actualDefaults",
+      "level": 1,
+      "policies": {
+        "beginner": {
+          "n": 432,
+          "w": 20,
+          "d": 0,
+          "l": 412,
+          "score": 4.62962962962963,
+          "energyPerRound": 4.210494203782795,
+          "buyPerRound": 1.9914582062233068
+        },
+        "capArrange": {
+          "n": 432,
+          "w": 10,
+          "d": 0,
+          "l": 422,
+          "score": 2.314814814814815,
+          "energyPerRound": 4.159836065573771,
+          "buyPerRound": 1.9918032786885247
+        },
+        "randomAll": {
+          "n": 432,
+          "w": 271,
+          "d": 0,
+          "l": 161,
+          "score": 62.73148148148148,
+          "energyPerRound": 5.154994259471872,
+          "buyPerRound": 2.777841561423651
+        },
+        "reinforceOnly": {
+          "n": 432,
+          "w": 297,
+          "d": 2,
+          "l": 133,
+          "score": 68.98148148148148,
+          "energyPerRound": 5.179271708683474,
+          "buyPerRound": 2.830812324929972
+        },
+        "guided": {
+          "n": 432,
+          "w": 404,
+          "d": 2,
+          "l": 26,
+          "score": 93.75,
+          "energyPerRound": 5.415584415584416,
+          "buyPerRound": 2.8274582560296846
+        },
+        "simple": {
+          "n": 432,
+          "w": 304,
+          "d": 0,
+          "l": 128,
+          "score": 70.37037037037037,
+          "energyPerRound": 5.1524663677130045,
+          "buyPerRound": 2.798206278026906
+        }
+      },
+      "pairedDifferenceDescriptive": {
+        "pp": 89.12037037037037,
+        "seedClusters": 216,
+        "normalApproxClustered95": [
+          85.0842038904177,
+          93.15653685032305
+        ]
+      }
+    },
+    {
+      "root": 859126,
+      "kind": "actualDefaults",
+      "level": 2,
+      "policies": {
+        "beginner": {
+          "n": 432,
+          "w": 1,
+          "d": 0,
+          "l": 431,
+          "score": 0.23148148148148148,
+          "energyPerRound": 4.309244791666667,
+          "buyPerRound": 1.9908854166666667
+        },
+        "capArrange": {
+          "n": 432,
+          "w": 0,
+          "d": 0,
+          "l": 432,
+          "score": 0,
+          "energyPerRound": 4.27027027027027,
+          "buyPerRound": 1.9912005028284099
+        },
+        "randomAll": {
+          "n": 432,
+          "w": 132,
+          "d": 1,
+          "l": 299,
+          "score": 30.671296296296298,
+          "energyPerRound": 5.2020905923344944,
+          "buyPerRound": 2.7973286875725902
+        },
+        "reinforceOnly": {
+          "n": 432,
+          "w": 157,
+          "d": 2,
+          "l": 273,
+          "score": 36.574074074074076,
+          "energyPerRound": 5.207784773898111,
+          "buyPerRound": 2.8030910131654263
+        },
+        "guided": {
+          "n": 432,
+          "w": 244,
+          "d": 2,
+          "l": 186,
+          "score": 56.71296296296296,
+          "energyPerRound": 5.2044167610419025,
+          "buyPerRound": 2.8069082672706682
+        },
+        "simple": {
+          "n": 432,
+          "w": 181,
+          "d": 3,
+          "l": 248,
+          "score": 42.245370370370374,
+          "energyPerRound": 5.05989010989011,
+          "buyPerRound": 2.746153846153846
+        }
+      },
+      "pairedDifferenceDescriptive": {
+        "pp": 56.481481481481474,
+        "seedClusters": 216,
+        "normalApproxClustered95": [
+          49.917037418034525,
+          63.04592554492843
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "duels": 15552,
+    "rounds": 58891,
+    "draws": 36,
+    "invalid": 0
+  }
+}
