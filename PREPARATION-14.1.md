@@ -1,0 +1,15 @@
+# PokéMini 14.1 — Preparación sin callejones y juego local
+
+## Reproducción en 14.0
+En el navegador (320×568), Arena Presupuesto local permitía seleccionar Scyther, Greninja y Ampharos (3+3+3; 9 cristales), dejando 1 cristal y ningún mini legal para completar. «Completar equipo» y combate se deshabilitaban. Los motivos de bloqueo no se mostraban en las fichas y no había etiqueta de jugador activo en el presupuesto. El CTA estaba entre y864–924 con scroll46, fuera del viewport568. Las reglas existentes exigían exactamente 10, por lo que conservarlas implica evitar las selecciones sin continuación, no permitir luchar con 9.
+
+## Cambio
+La interfaz consulta los 118 equipos válidos existentes y no permite una nueva selección que no sea subconjunto de uno de ellos. Etiquetas explícitas de plazas/saldo/combinación; una partida antigua con un subconjunto sin salida conserva su selección y permite quitar unidades. Completar equipo y combate fijos abajo en móvil; coste/plazas/turno, con explicación antes de la cuadrícula. La primera vista previa aún ocultaba Completar detrás del pie en 320, por eso se trasladó al pie. Jugador activo inequívoco en Presupuesto local, CTAs locales visibles. No altera motor, costes, mazos finales, modo diario, resultado o claves de guardado.
+
+## Pruebas automáticas específicas
+- 381 subconjuntos x 3 capitanes (1.143); 321 sin continuación; 14.859 opciones de interfaz verificadas contra definición matemática; 963 adiciones que serían asequibles pero sin solución bloqueadas en esos estados. 2.229 caminos de adición completados, 468 autocompletados, 1.212 permutaciones de equipos legales alcanzables (118 rosters, todos los órdenes de sus minis).
+- 200 duelos Presupuesto local reales de motor, 422 rondas, 6 empates de duelo y 30 empates de ronda. Tres casos de empate forzado por límite en rápida, clásica y presupuesto. Reanudaciones por serialización, turnos y no duplicación; perfil de prueba 1040 Elo/100 copas intacto.
+- VM de la interfaz: retención exacta y recuperación de un subconjunto 9/10 anterior; intento inválido no muta guardado, auto-completar, traspaso oculto y reanudar conservando ambos equipos.
+
+## Regresión y navegador
+55 suites completas; 5 dirigidas adicionales tras el ajuste final del pie (prep, quality, navegación, prep114 y ui-state90). Vista final aislada SHA256 a14270968503a381cc0155fca2d5b20623629a99bc4002ce6207cf0deb3c350b, commit 141781ea1d6bde03ae75f2dd03b647909b93811c. Chrome 320×568 scroll0, pie 491–568, ambos botones 517–561; 305px de ancho útil, sin desbordamiento. Se seleccionaron Scyther y Greninja (6/10), Ampharos bloqueado, Snorlax legal. Autocompletar 10/10, ordenar, J1→J2 con recarga y pantalla neutral, J2 ve solo Swampert; terminó ronda 1 1–0, recarga en resultado, siguiente ronda J1 mantiene cinco, J2 cinco propios, 2–0 final, recarga un registro Local (J1) clásico de dos rondas y Elo1040/copas100 independientes. 393 y 900 verificados en continuación/estadísticas. Diario 31/12 mismo mecanismo, victoria bronce con 26% PS; no cambia el objetivo de medallas. No prueba iPhone físico.
