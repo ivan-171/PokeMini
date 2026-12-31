@@ -34,6 +34,47 @@
   for(const [a,b] of groups.values()){if(!a.n||!b.n)continue;let w=Math.min(a.n,b.n);weight+=w;recentN+=a.n;previousN+=b.n;recent+=w*a.w/a.n;previous+=w*b.w/b.n;matched++}
   return {eligible:eligible.length,size,enough:weight>=5,weight,recentN,previousN,matched,recent:weight?recent/weight:null,previous:weight?previous/weight:null,difference:weight?(recent-previous)/weight:null};
  }
+ // Captain observations from completed personal matches only. No simulated
+ // results or missing opponent/formation history are reconstructed.
+ const captains=['Lucario','Gardevoir','Swampert'];
+ function captainContext(r){
+  if(!r.complete||!Number.isInteger(r.difficulty)||r.mode==='local'||r.mode==='daily')return null;
+  let composition;
+  if(r.mode==='budget'){
+   const first=r.rounds.find(x=>x.r===1)?.team;
+   if(!Array.isArray(first)||!first.some(x=>x[0]===r.hero))return null;
+   const minis=first.filter(x=>x[0]!==r.hero);
+   if(minis.length<3||minis.length>4||new Set(minis.map(x=>x[0])).size!==minis.length||minis.some(x=>x[1]!==0))return null;
+   composition=minis.map(x=>x[0]).sort();
+  }else{
+   if(!r.purchased||deckKey(r)==='unknown')return null;
+   composition=r.deck.slice().sort();
+  }
+  return JSON.stringify([r.mode,r.difficulty,r.balanceVersion??'legacy',scheme(r),composition]);
+ }
+ function compareCaptains(rows){
+  const valid=rows.filter(r=>r.complete&&captains.includes(r.hero)&&[-1,0,1].includes(r.win));
+  const summary=captains.map(hero=>{
+   const subset=valid.filter(r=>r.hero===hero),n=subset.length,w=subset.filter(r=>r.win===0).length,l=subset.filter(r=>r.win===1).length;
+   return {hero,n,w,l,d:n-w-l,rate:n?w/n:null};
+  });
+  const groups=new Map();
+  for(const r of valid){
+   const key=captainContext(r);if(key===null)continue;
+   const group=groups.get(key)||new Map(),cell=group.get(r.hero)||{n:0,w:0};
+   cell.n++;cell.w+=Number(r.win===0);group.set(r.hero,cell);groups.set(key,group);
+  }
+  const pairs=[];
+  for(let i=0;i<captains.length;i++)for(let j=i+1;j<captains.length;j++){
+   const a=captains[i],b=captains[j];let weight=0,an=0,bn=0,aw=0,bw=0,contexts=0;
+   for(const g of groups.values()){
+    const x=g.get(a),y=g.get(b);if(!x||!y)continue;
+    const w=Math.min(x.n,y.n);weight+=w;an+=x.n;bn+=y.n;aw+=w*x.w/x.n;bw+=w*y.w/y.n;contexts++;
+   }
+   pairs.push({a,b,an,bn,weight,contexts,enough:weight>=5,aRate:weight?aw/weight:null,bRate:weight?bw/weight:null,difference:weight?(aw-bw)/weight:null});
+  }
+  return {summary,pairs,complete:valid.length,excluded:rows.length-valid.length,eligible:valid.filter(r=>captainContext(r)!==null).length};
+ }
  function aggregate(rows,filter='all',difficulty='all',balance='all',matchmaker='all',deck='all'){
   const scoped=rows.filter(x=>(filter==='all'?x.mode!=='local':x.mode===filter)&&(difficulty==='all'||x.mode!=='local'&&Number.isInteger(x.difficulty)&&x.difficulty===Number(difficulty)));
   const balanceCounts={all:scoped.length,legacy:scoped.filter(x=>(x.balanceVersion??'legacy')==='legacy').length,'stars-v2':scoped.filter(x=>x.balanceVersion==='stars-v2').length};const v3=scoped.filter(x=>x.balanceVersion==='roster-v3').length;if(v3)balanceCounts['roster-v3']=v3;
@@ -58,7 +99,7 @@
   }
   const finalize=map=>[...map.values()].map(v=>({...v,rate:v.w/v.n,lower:wilson(v.w,v.n)})).sort((a,b)=>(b.n>=5)-(a.n>=5)||b.lower-a.lower||b.n-a.n||a.key.localeCompare(b.key));
   const purchases=finalize(maps.purchases).map(r=>({...r,comparison:comparePurchase(full,r.key,true)}));
-  return {history,full,balanceCounts,schemeCounts,deckCounts,trend:compareRecent(history),win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
+  return {history,full,balanceCounts,schemeCounts,deckCounts,trend:compareRecent(history),captains:compareCaptains(history),win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
  }
  // Compare only completed accumulative-shop AI matches with the same mode,
  // difficulty, captain and offered deck. Both groups must have the Pokémon
@@ -81,5 +122,5 @@
   const enough=withN>=5&&withoutN>=5&&weight>=5;
   return {withN,withoutN,weight,matched,available,...(detail?{rawWith,rawWithout}:{}),enough,withRate:weight?withRate/weight:null,withoutRate:weight?withoutRate/weight:null,difference:weight?(withRate-withoutRate)/weight:null};
  }
- return {MAX,MODE,begin,round,record,load,add,aggregate,wilson,comparePurchase,compareRecent,deckKey,scheme};
+ return {MAX,MODE,begin,round,record,load,add,aggregate,wilson,comparePurchase,compareRecent,compareCaptains,deckKey,scheme};
 });
