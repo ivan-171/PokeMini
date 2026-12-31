@@ -103,3 +103,6 @@ El ciclo de PokéMini hasta 10.0 queda terminado tras 20 suites y auditoría de 
 
 ## 15.6 
 Compact ranked result, 44px replay and requeue controls, validated exact round sequence. Tested real ranked win/loss, local, cup, league, daily; 70 suites. Next: Iván explicitly requested saved deck library. Support named compositions with captain and five minis, select/use from lobby, preserve active matches and Elo/cups; test storage and reload thoroughly.
+
+## 15.7
+Named local deck library (24 snapshots), save current/create/edit/rename/select/delete, preserved old games and ranks; B collapses creation form and returns to lobby when Use succeeds. Next: backup/export of named decks independently (no misleading inclusion in rank backup), and clarify future deck vs pending battle in lobby; test with active and selected differing.

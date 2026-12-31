@@ -29,7 +29,7 @@ if(newer){A(!b.overlay.hidden);A.deepEqual(get(key),league);A.equal(stored,null)
 if(newer)console.log('cross-mode profile', {preserved:!!get(key).league.current,blocked:!b.overlay.hidden});
 if(newer){
  // Every persisted domain observed; storage event or next user action must catch it.
- const suffixes=['profile-v4','ranked-backup','ranked-backup-previous','v1','ranked-v81','league-v82','cup-v4','cup-game-v90','daily-v80','stats-v122','decks','captains-v90','academy-v50','custom-v90','match-style-v50'];
+ const suffixes=['profile-v4','ranked-backup','ranked-backup-previous','v1','ranked-v81','league-v82','cup-v4','cup-game-v90','daily-v80','stats-v122','decks','captains-v90','academy-v50','custom-v90','match-style-v50','deck-library-v157'];
  let events=0;
  for(let suffix of suffixes)for(let notified of [false,true]){
   seed();const one=ui(),k='pokemini-'+suffix;
