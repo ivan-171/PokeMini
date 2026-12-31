@@ -1,0 +1,11 @@
+PASS own-shop state only, actionable hint and unchanged combat behavior, no hidden opponent or state mutation {
+  states: 5605,
+  buy: 3346,
+  upgrade: 1027,
+  reroll: 113,
+  ready: 2146,
+  empty: 1511,
+  labels: 16815,
+  invalidCoach: 3346,
+  full: 1260
+}
