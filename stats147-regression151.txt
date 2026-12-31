@@ -1,0 +1,2 @@
+PASS 20736 filters, previous aggregation exact, matched captain rates and context exclusion, budget initial roster, no mixed rules, no Simpson shift, 0/5/30/500, persistence and draws
+PASS 32 actual UI tab transitions via VM, no storage mutation

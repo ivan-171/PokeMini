@@ -1,0 +1,10 @@
+PASS exact previous UI results and trend relocated, all filter choices visible and reset preserves ledger {
+  scenarios: 507,
+  tabs: 3549,
+  trends: 507,
+  opened: 507,
+  closed: 3549,
+  reset: 4,
+  visibleCaption: 507,
+  ledgerChecks: 507
+}
