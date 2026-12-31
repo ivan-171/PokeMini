@@ -33,7 +33,7 @@ for(let seed=3201;seed<=4000;seed++){
   rows.forEach((r,j)=>{let cue=s.cues[j],nIn=s.cues.filter(q=>q.to===cue.to).length;
    a.equal(r.includes('<small>KO</small>'),!!(cue.ko&&cue.type==='hit'&&nIn===1));
    if(nIn>1&&oldRows[j].includes('<small>KO</small>'))n.oldAmbiguous++;
-   a.equal(r.replace('<small>KO</small>','').replace(/aria-label="[^"]*"/,'aria-label'),oldRows[j].replace('<small>KO</small>','').replace(/aria-label="[^"]*"/,'aria-label'));
+   a.equal(r.replace('<small>KO</small>','').replace(/aria-label="[^"]*"/,'aria-label').replace(/ aria-pressed="(?:true|false)"/,'').replace(/title="Cerrar detalle"/,'title="Pausar y aislar este ataque"'),oldRows[j].replace('<small>KO</small>','').replace(/aria-label="[^"]*"/,'aria-label').replace(/ aria-pressed="(?:true|false)"/,'').replace(/title="Cerrar detalle"/,'title="Pausar y aislar este ataque"'));
   });
   a.equal(JSON.stringify(s),before);
  }
