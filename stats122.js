@@ -12,7 +12,7 @@
  function record(g,now=Date.now()){
   const t=g?.statsTrace;if(!t||![-1,0,1].includes(g.winner)||!t.rounds.length)return null;
   const complete=t.complete&&t.rounds.length===g.round&&t.rounds.every((x,i)=>x.r===i+1);
-  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
+  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,...(g.ranked?.matchmaker==='adaptive-v1'?{matchmaker:'adaptive-v1'}:{}),purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
  }
  function load(raw){return raw?.v===1&&Array.isArray(raw.rows)&&raw.rows.every(r=>typeof r.id==='string'&&Array.isArray(r.rounds)&&MODE[r.mode])?raw:{v:1,total:0,rows:[]}}
  function add(db,row){
@@ -46,7 +46,7 @@
   const groups=new Map();
   for(const r of rows){
    if(!r.complete||!r.purchased||r.mode==='local'||!Number.isInteger(r.difficulty)||!Array.isArray(r.deck)||!r.deck.includes(name))continue;
-   const key=[r.mode,r.difficulty,r.hero,...r.deck.slice().sort(),r.balanceVersion??'legacy'].join('|');
+   const key=[r.mode,r.difficulty,r.hero,...r.deck.slice().sort(),r.balanceVersion??'legacy',r.matchmaker??'classic'].join('|');
    const group=groups.get(key)||[{n:0,w:0},{n:0,w:0}];groups.set(key,group);
    const bought=r.rounds.some(round=>round.team.some(v=>v[0]===name)),cell=group[bought?0:1];
    cell.n++;cell.w+=Number(r.win===0);

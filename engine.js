@@ -495,11 +495,42 @@ function rankedOpponent(p,seed){
  const hero=heroes[Math.floor(r()*heroes.length)],keys=Object.keys(decks),deck=keys[Math.floor(r()*keys.length)],name=rankNames[Math.floor(r()*rankNames.length)];
  return {rating,style,hero,deck,name}
 }
-function newRanked(p,seed,hero,deck){
+function rankedOpponentAdaptive(p,seed){
+ const q=rankedProfile(p),r=rng((seed^0xabe12b37)>>>0);
+
+ const t=clipRank(q.trophies,0,5000),elo=clipRank(q.rating,400,2600);
+ // Piecewise interpolation gives the entry range a smooth slope, no discontinuity at 50.
+ const points=[[0,0],[50,.12],[100,.32],[250,1],[450,1.8],[700,2.7],[1000,3.55],[1500,4]];
+ let prior=4;
+ for(let i=1;i<points.length;i++){if(t<=points[i][0]){let [a,b]=points[i-1],[c,d]=points[i];prior=b+(d-b)*(t-a)/(c-a);break}}
+ prior=clipRank(prior+.25*(elo-1000)/400,0,4);
+ let target=prior;
+
+ const hist=q.history.slice(0,20).filter(x=>x&&Number.isInteger(x.style)&&x.style>=0&&x.style<=4&&[-1,0,1].includes(x.winner));
+ if(hist.length>=3){
+   // Regularized logistic skill model, inferred only from completed encounters.
+   // Newton steps for strictly concave log likelihood with Gaussian prior.
+   let x=prior;
+   for(let j=0;j<12;j++){
+     let grad=2*(prior-x),curv=2;
+     for(let k=0;k<hist.length;k++){let h=hist[k],w=1-k/40,p=1/(1+Math.exp(-1.7*(x-h.style))),y=h.winner===0?1:h.winner===1?0:.5;
+       grad+=w*1.7*(y-p);curv+=w*1.7*1.7*p*(1-p);}
+     x=clipRank(x+grad/curv,-1,5);
+   }
+   target=clipRank(x-.12,0,4);
+ }
+
+ const lower=Math.floor(target),style=Math.min(4,lower+(r()<target-lower?1:0));
+ // Different difficulty gets a correspondingly different opponent rating.
+ const centers=[870,1100,1380,1680,2030],rating=clipRank(Math.round(centers[style]+(r()-.5)*140),650,2220);
+ const hero=heroes[Math.floor(r()*heroes.length)],keys=Object.keys(decks),deck=keys[Math.floor(r()*keys.length)],name=rankNames[Math.floor(r()*rankNames.length)];
+ return {rating,style,hero,deck,name}
+}
+function newRanked(p,seed,hero,deck,adaptive=false){
  if(!heroes.includes(hero)||!validDeck(deck)||!Number.isFinite(seed))return null;
- const q=rankedProfile(p),r=rankedOpponent(p,seed),a=rankArena(q.trophies),g=fresh(hero,r.hero,seed>>>0,deck,decks[r.deck]);
+ const q=rankedProfile(p),r=adaptive?rankedOpponentAdaptive(p,seed):rankedOpponent(p,seed),a=rankArena(q.trophies),g=fresh(hero,r.hero,seed>>>0,deck,decks[r.deck]);
  g.mode='ai';g.matchType='classic';g.difficulty=Math.min(2,r.style);g.rival=r.name;g.arena=a.theme;
- g.ranked={seq:q.matches+1,rating:q.rating,trophies:q.trophies,opponent:r,arena:a.name};return g
+ g.ranked={seq:q.matches+1,rating:q.rating,trophies:q.trophies,opponent:r,arena:a.name,...(adaptive?{matchmaker:"adaptive-v1"}:{})};return g
 }
 // Shuffle among legal, varied decks: at least two frontline and two ranged,
 // at least one durable mini, one affordable cost-2 mini, no duplicates.
@@ -514,7 +545,7 @@ function randomDeck(seed){const r=rng((seed^0x9ca02c31)>>>0),pool=randomDeckPool
 function newRankedQuick(p,seed,hero,deck,source='own',version){
  if(!['own','random'].includes(source))return null;
  const chosen=source==='random'?randomDeck(seed):deck;
- const g=newRanked(p,seed,hero,chosen);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return modernVersion(version)?enableBalance(g,version):g
+ const g=newRanked(p,seed,hero,chosen,version===CURRENT_BALANCE);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return modernVersion(version)?enableBalance(g,version):g
 }
 function rankedAI(p,op,style,seed){
  if(style<=2)return ai(p,op,style,seed);
@@ -535,7 +566,7 @@ function recordRanked(p,g){
  const d=rankedDelta(q.rating,q.trophies,a.opponent.rating,g.winner);
  Object.assign(q,{rating:d.rating,trophies:d.trophies,bestTrophies:Math.max(q.bestTrophies||0,d.trophies),matches:q.matches+1});
  if(g.winner===0)q.wins++;else if(g.winner===1)q.losses++;else q.draws++;
- q.history.unshift({seq:a.seq,rival:a.opponent.name,hero:a.opponent.hero,opponentRating:a.opponent.rating,style:a.opponent.style,eloDelta:d.eloDelta,trophyDelta:d.trophyDelta,score:[...g.score],winner:g.winner,rating:q.rating,trophies:q.trophies,format:a.format==='bo3'?'bo3':'classic',source:a.source||'own'});
+ q.history.unshift({seq:a.seq,rival:a.opponent.name,hero:a.opponent.hero,opponentRating:a.opponent.rating,style:a.opponent.style,eloDelta:d.eloDelta,trophyDelta:d.trophyDelta,score:[...g.score],winner:g.winner,rating:q.rating,trophies:q.trophies,format:a.format==='bo3'?'bo3':'classic',source:a.source||'own',...(a.matchmaker==='adaptive-v1'?{matchmaker:a.matchmaker}:{})});
  q.history=q.history.slice(0,20);return true
 }
 // The league is an offline, deterministic round-robin season: ten entrants,
@@ -611,5 +642,5 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||!validOutcome(g))return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {BALANCE,CURRENT_BALANCE,modernVersion,unitDefinition,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {BALANCE,CURRENT_BALANCE,modernVersion,unitDefinition,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,rankedOpponentAdaptive,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

@@ -1,0 +1,715 @@
+{
+  "start": 10311000,
+  "grid": [
+    {
+      "v": "base",
+      "policy": "beginner",
+      "at0": 67.5,
+      "at50": 30.83,
+      "cliff": [
+        -36.67,
+        -45.83,
+        -27.5
+      ],
+      "style0": 0,
+      "style50": 0.69
+    },
+    {
+      "v": "base",
+      "policy": "simple",
+      "at0": 97.5,
+      "at50": 75.42,
+      "cliff": [
+        -22.08,
+        -29.58,
+        -14.58
+      ],
+      "style0": 0,
+      "style50": 0.69
+    },
+    {
+      "v": "base",
+      "policy": "coach",
+      "at0": 100,
+      "at50": 86.67,
+      "cliff": [
+        -13.33,
+        -20,
+        -7.5
+      ],
+      "style0": 0,
+      "style50": 0.69
+    },
+    {
+      "v": "adapt2",
+      "policy": "beginner",
+      "at0": 64.17,
+      "at50": 57.5,
+      "cliff": [
+        -6.67,
+        -11.67,
+        -2.5
+      ],
+      "style0": 0.06,
+      "style50": 0.18
+    },
+    {
+      "v": "adapt2",
+      "policy": "simple",
+      "at0": 94.17,
+      "at50": 90.83,
+      "cliff": [
+        -3.33,
+        -7.5,
+        0
+      ],
+      "style0": 0.06,
+      "style50": 0.18
+    },
+    {
+      "v": "adapt2",
+      "policy": "coach",
+      "at0": 99.17,
+      "at50": 96.67,
+      "cliff": [
+        -2.5,
+        -5.83,
+        0
+      ],
+      "style0": 0.06,
+      "style50": 0.18
+    }
+  ],
+  "tracks": [
+    {
+      "v": "base",
+      "policy": "beginner",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 18,
+      "win": 41,
+      "first": 51.94,
+      "last": 35.83,
+      "max": 6,
+      "worst": 10,
+      "five": 17,
+      "style": 0.55,
+      "master": 0,
+      "finalT": 95,
+      "finalR": 920,
+      "calibration": -2.23,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "beginner",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 18,
+      "win": 27.33,
+      "first": 6.39,
+      "last": 36.94,
+      "max": 18,
+      "worst": 30,
+      "five": 18,
+      "style": 0.98,
+      "master": 0,
+      "finalT": 95,
+      "finalR": 926,
+      "calibration": -9.75,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "beginner",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 18,
+      "win": 8.28,
+      "first": 3.61,
+      "last": 21.94,
+      "max": 36,
+      "worst": 75,
+      "five": 18,
+      "style": 2.97,
+      "master": 46.56,
+      "finalT": 72,
+      "finalR": 1124,
+      "calibration": -14.06,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "simple",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 18,
+      "win": 49.06,
+      "first": 67.78,
+      "last": 38.19,
+      "max": 5,
+      "worst": 10,
+      "five": 13,
+      "style": 1.99,
+      "master": 15.33,
+      "finalT": 289,
+      "finalR": 1369,
+      "calibration": 16.61,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "simple",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 18,
+      "win": 37.58,
+      "first": 42.22,
+      "last": 36.25,
+      "max": 7,
+      "worst": 13,
+      "five": 17,
+      "style": 3.04,
+      "master": 41.33,
+      "finalT": 494,
+      "finalR": 1729,
+      "calibration": 14.8,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "simple",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 18,
+      "win": 30.72,
+      "first": 31.39,
+      "last": 29.72,
+      "max": 11,
+      "worst": 19,
+      "five": 17,
+      "style": 4,
+      "master": 99.94,
+      "finalT": 919,
+      "finalR": 2002,
+      "calibration": 13.43,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "coach",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 18,
+      "win": 64.42,
+      "first": 84.72,
+      "last": 53.75,
+      "max": 4,
+      "worst": 9,
+      "five": 6,
+      "style": 3.1,
+      "master": 56.33,
+      "finalT": 1133,
+      "finalR": 2174,
+      "calibration": 36.03,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "coach",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 18,
+      "win": 57.81,
+      "first": 66.39,
+      "last": 52.64,
+      "max": 4,
+      "worst": 10,
+      "five": 7,
+      "style": 3.81,
+      "master": 84.22,
+      "finalT": 1335,
+      "finalR": 2217,
+      "calibration": 30.25,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "base",
+      "policy": "coach",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 18,
+      "win": 55.36,
+      "first": 57.22,
+      "last": 52.64,
+      "max": 4,
+      "worst": 10,
+      "five": 7,
+      "style": 4,
+      "master": 100,
+      "finalT": 1546,
+      "finalR": 2225,
+      "calibration": 19.89,
+      "winDiff": [
+        0,
+        0,
+        0
+      ],
+      "maxDiff": [
+        0,
+        0,
+        0
+      ],
+      "finalTDiff": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "beginner",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 18,
+      "win": 53.5,
+      "first": 57.5,
+      "last": 50,
+      "max": 4,
+      "worst": 6,
+      "five": 8,
+      "style": 0.32,
+      "master": 0,
+      "finalT": 250,
+      "finalR": 956,
+      "calibration": -1.13,
+      "winDiff": [
+        12.5,
+        11.78,
+        13.17
+      ],
+      "maxDiff": [
+        -1.78,
+        -2.61,
+        -1
+      ],
+      "finalTDiff": [
+        160.44,
+        143.11,
+        176.39
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "beginner",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 18,
+      "win": 47.78,
+      "first": 36.94,
+      "last": 50,
+      "max": 5,
+      "worst": 7,
+      "five": 13,
+      "style": 0.45,
+      "master": 0,
+      "finalT": 261,
+      "finalR": 956,
+      "calibration": -8.92,
+      "winDiff": [
+        20.44,
+        19.67,
+        21.17
+      ],
+      "maxDiff": [
+        -13.28,
+        -15.39,
+        -11.06
+      ],
+      "finalTDiff": [
+        175.78,
+        161.89,
+        188.94
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "beginner",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 18,
+      "win": 38.78,
+      "first": 11.11,
+      "last": 46.94,
+      "max": 15,
+      "worst": 20,
+      "five": 18,
+      "style": 0.78,
+      "master": 2.67,
+      "finalT": 329,
+      "finalR": 943,
+      "calibration": -20.01,
+      "winDiff": [
+        30.5,
+        29.72,
+        31.28
+      ],
+      "maxDiff": [
+        -28.83,
+        -36.83,
+        -21.17
+      ],
+      "finalTDiff": [
+        260.83,
+        240.06,
+        279.61
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "simple",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 18,
+      "win": 59.56,
+      "first": 71.11,
+      "last": 53.33,
+      "max": 4,
+      "worst": 8,
+      "five": 7,
+      "style": 1.44,
+      "master": 0.94,
+      "finalT": 385,
+      "finalR": 1241,
+      "calibration": 10.52,
+      "winDiff": [
+        10.5,
+        9.14,
+        11.89
+      ],
+      "maxDiff": [
+        -1.33,
+        -2.5,
+        -0.28
+      ],
+      "finalTDiff": [
+        0.06,
+        -58.89,
+        56.67
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "simple",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 18,
+      "win": 52.42,
+      "first": 52.5,
+      "last": 51.11,
+      "max": 5,
+      "worst": 8,
+      "five": 11,
+      "style": 1.88,
+      "master": 3.83,
+      "finalT": 480,
+      "finalR": 1264,
+      "calibration": 4.37,
+      "winDiff": [
+        14.83,
+        12.17,
+        17.36
+      ],
+      "maxDiff": [
+        -3.61,
+        -4.78,
+        -2.44
+      ],
+      "finalTDiff": [
+        -29.78,
+        -120.83,
+        56.39
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "simple",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 18,
+      "win": 43.53,
+      "first": 34.44,
+      "last": 46.67,
+      "max": 6,
+      "worst": 11,
+      "five": 18,
+      "style": 2.43,
+      "master": 18.11,
+      "finalT": 596,
+      "finalR": 1270,
+      "calibration": -5.8,
+      "winDiff": [
+        12.81,
+        8.86,
+        16.67
+      ],
+      "maxDiff": [
+        -3.61,
+        -5.28,
+        -1.89
+      ],
+      "finalTDiff": [
+        -255.33,
+        -320.61,
+        -185.28
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "coach",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 18,
+      "win": 67.75,
+      "first": 81.81,
+      "last": 63.06,
+      "max": 4,
+      "worst": 7,
+      "five": 9,
+      "style": 2.83,
+      "master": 34.06,
+      "finalT": 978,
+      "finalR": 1905,
+      "calibration": 27.78,
+      "winDiff": [
+        3.33,
+        0.78,
+        5.94
+      ],
+      "maxDiff": [
+        -0.11,
+        -1.22,
+        0.89
+      ],
+      "finalTDiff": [
+        -146.17,
+        -216.5,
+        -77.72
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "coach",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 18,
+      "win": 62.83,
+      "first": 67.78,
+      "last": 62.78,
+      "max": 4,
+      "worst": 6,
+      "five": 6,
+      "style": 3.28,
+      "master": 48.44,
+      "finalT": 1125,
+      "finalR": 1967,
+      "calibration": 21.43,
+      "winDiff": [
+        5.03,
+        1.39,
+        8.75
+      ],
+      "maxDiff": [
+        -0.72,
+        -1.72,
+        0.11
+      ],
+      "finalTDiff": [
+        -132.56,
+        -218.28,
+        -50.06
+      ]
+    },
+    {
+      "v": "adapt2",
+      "policy": "coach",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 18,
+      "win": 59.61,
+      "first": 60,
+      "last": 62.22,
+      "max": 4,
+      "worst": 8,
+      "five": 9,
+      "style": 3.68,
+      "master": 72,
+      "finalT": 1455,
+      "finalR": 1987,
+      "calibration": 11.53,
+      "winDiff": [
+        4.25,
+        0.75,
+        7.44
+      ],
+      "maxDiff": [
+        -0.28,
+        -0.89,
+        0.28
+      ],
+      "finalTDiff": [
+        -133.17,
+        -217.39,
+        -54.28
+      ]
+    }
+  ]
+}
