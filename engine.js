@@ -397,11 +397,13 @@ const budgetRosters=[];
 function buildBudget(hero,names,seed){
  let q=side(hero,seed);delete q.deck;refreshBudget(q);for(let n of names)budgetAdd(q,n);arrangeTeam(q);return q;
 }
-function aiBudget(p,op,level,seed){
+function aiBudget(p,op,level,seed,version){
+ // A seeded first-round mix broadens the rival pool without changing later counters.
+ const hardSpread=version==='diverse-v1'&&level===2&&!op?.team?.length&&rng((seed^0xf18a226d)>>>0)()<.65?1.5:.5;
  const r=rng(seed^0x6249ac31),options=budgetRosters;
  const value=z=>{let team=[p.hero,...z.names],front=team.filter(n=>units[n].range===1).length,dist=team.length-front,tank=team.some(n=>units[n].range===1&&units[n].hp>=28);
   return z.cost*.45+team.reduce((v,n)=>{let u=units[n];return v+u.hp*.055+u.atk/u.rate*.85+u.range*.18},0)+(front&&dist?2:0)+(tank?1.3:0)};
- let ranked=options.map(z=>({z,s:value(z)+r()*(level===0?9:level===1?2.8:.5)})).sort((a,b)=>b.s-a.s);
+ let ranked=options.map(z=>({z,s:value(z)+r()*(level===0?9:level===1?2.8:hardSpread)})).sort((a,b)=>b.s-a.s);
  let candidate;
  if(level===0){const pool=options;candidate=buildBudget(p.hero,pool[Math.floor(r()*pool.length)].names,seed);for(let u of [...candidate.team])move(candidate,u.name,Math.floor(r()*5),Math.floor(r()*3))}
  else if(level===1){

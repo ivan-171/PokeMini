@@ -1,0 +1,37 @@
+Seed block 14615109 n 144 variants ['base', 'j15', 'j28', 'wide', 'near']
+
+ beginner
+base playerWin 10.76% diff 0.00 pp CI [0.00,0.00] initial unique 25 max 42 effective 17.8 all distinct 30 repeat 20.5% rounds 629
+  by captain: {'Gardevoir': 12.5, 'Lucario': 8.33, 'Swampert': 11.46}
+j15 playerWin 8.68% diff -2.08 pp CI [-5.90,1.39] initial unique 45 max 22 effective 34.8 all distinct 56 repeat 8.5% rounds 631
+  by captain: {'Gardevoir': 6.25, 'Lucario': 11.46, 'Swampert': 8.33}
+j28 playerWin 6.60% diff -4.17 pp CI [-8.33,-0.35] initial unique 57 max 12 effective 45.5 all distinct 72 repeat 6.6% rounds 634
+  by captain: {'Gardevoir': 4.17, 'Lucario': 7.29, 'Swampert': 8.33}
+wide playerWin 7.64% diff -3.12 pp CI [-7.64,0.69] initial unique 50 max 18 effective 39.5 all distinct 62 repeat 9.4% rounds 627
+  by captain: {'Gardevoir': 4.17, 'Lucario': 10.42, 'Swampert': 8.33}
+near playerWin 8.33% diff -2.43 pp CI [-6.94,1.74] initial unique 50 max 16 effective 40.0 all distinct 66 repeat 3.8% rounds 632
+  by captain: {'Gardevoir': 7.29, 'Lucario': 10.42, 'Swampert': 7.29}
+
+ simple
+base playerWin 13.54% diff 0.00 pp CI [0.00,0.00] initial unique 25 max 42 effective 17.8 all distinct 27 repeat 29.7% rounds 696
+  by captain: {'Gardevoir': 7.29, 'Lucario': 16.67, 'Swampert': 16.67}
+j15 playerWin 13.19% diff -0.35 pp CI [-5.56,4.86] initial unique 45 max 22 effective 34.8 all distinct 56 repeat 8.8% rounds 688
+  by captain: {'Gardevoir': 14.58, 'Lucario': 12.5, 'Swampert': 12.5}
+j28 playerWin 13.19% diff -0.35 pp CI [-5.21,4.51] initial unique 57 max 12 effective 45.5 all distinct 76 repeat 5.6% rounds 702
+  by captain: {'Gardevoir': 15.62, 'Lucario': 13.54, 'Swampert': 10.42}
+wide playerWin 10.42% diff -3.12 pp CI [-7.64,1.04] initial unique 50 max 18 effective 39.5 all distinct 66 repeat 5.9% rounds 698
+  by captain: {'Gardevoir': 14.58, 'Lucario': 8.33, 'Swampert': 8.33}
+near playerWin 8.68% diff -4.86 pp CI [-9.38,-1.04] initial unique 50 max 16 effective 40.0 all distinct 66 repeat 5.9% rounds 681
+  by captain: {'Gardevoir': 8.33, 'Lucario': 11.46, 'Swampert': 6.25}
+
+ coach
+base playerWin 22.92% diff 0.00 pp CI [0.00,0.00] initial unique 25 max 42 effective 17.8 all distinct 28 repeat 24.8% rounds 719
+  by captain: {'Gardevoir': 4.17, 'Lucario': 30.21, 'Swampert': 34.38}
+j15 playerWin 14.93% diff -7.99 pp CI [-14.24,-2.43] initial unique 45 max 22 effective 34.8 all distinct 55 repeat 8.5% rounds 701
+  by captain: {'Gardevoir': 9.38, 'Lucario': 25.0, 'Swampert': 10.42}
+j28 playerWin 12.85% diff -10.07 pp CI [-17.01,-3.47] initial unique 57 max 12 effective 45.5 all distinct 76 repeat 7.6% rounds 697
+  by captain: {'Gardevoir': 8.33, 'Lucario': 21.88, 'Swampert': 8.33}
+wide playerWin 8.33% diff -14.58 pp CI [-20.49,-9.38] initial unique 50 max 18 effective 39.5 all distinct 65 repeat 9.4% rounds 683
+  by captain: {'Gardevoir': 2.08, 'Lucario': 20.83, 'Swampert': 2.08}
+near playerWin 9.38% diff -13.54 pp CI [-19.79,-7.29] initial unique 50 max 16 effective 40.0 all distinct 66 repeat 7.7% rounds 691
+  by captain: {'Gardevoir': 3.12, 'Lucario': 19.79, 'Swampert': 5.21}

@@ -12,7 +12,7 @@
  function record(g,now=Date.now()){
   const t=g?.statsTrace;if(!t||![-1,0,1].includes(g.winner)||!t.rounds.length)return null;
   const complete=t.complete&&t.rounds.length===g.round&&t.rounds.every((x,i)=>x.r===i+1);
-  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,...(['adaptive-v1','adaptive-v2'].includes(g.ranked?.matchmaker)?{matchmaker:g.ranked.matchmaker}:{}),purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
+  return {...t,complete,at:Number.isFinite(t.at)?t.at:now,win:g.winner,score:g.score.slice(),balanceVersion:g.balanceVersion??'legacy',difficulty:g.ranked?.opponent?.style??g.league?.style??g.difficulty??null,opponent:g.ranked?.opponent?.rating??g.league?.rivalRating??null,...(['adaptive-v1','adaptive-v2'].includes(g.ranked?.matchmaker)?{matchmaker:g.ranked.matchmaker}:{}),...(t.mode==='budget'&&g.budgetAI==='diverse-v1'?{budgetAI:g.budgetAI}:{}),purchased:!['daily','budget'].includes(t.mode)&&g.matchType!=='budget'};
  }
  function load(raw){return raw?.v===1&&Array.isArray(raw.rows)&&raw.rows.every(r=>typeof r.id==='string'&&Array.isArray(r.rounds)&&MODE[r.mode])?raw:{v:1,total:0,rows:[]}}
  function add(db,row){
@@ -21,7 +21,7 @@
  }
  function wilson(w,n){if(!n)return 0;let z=1.96,p=w/n;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n)}
  const deckKey=r=>Array.isArray(r.deck)&&r.deck.length===5&&new Set(r.deck).size===5?r.hero+'|'+r.deck.slice().sort().join(','):'unknown';
- const scheme=r=>r.mode==='ranked'?r.matchmaker??'classic':'other';
+ const scheme=r=>r.mode==='ranked'?r.matchmaker??'classic':r.mode==='budget'&&r.budgetAI==='diverse-v1'?'budget-diverse-v1':'other';
  const comparableKey=r=>r.complete&&r.mode!=='local'&&Number.isInteger(r.difficulty)&&deckKey(r)!=='unknown'?[r.mode,r.difficulty,deckKey(r),r.balanceVersion??'legacy',scheme(r)].join('|'):null;
  // Same-size time windows, only complete outcomes and identical context strata.
  // The difference is descriptive; difficulty may be chosen by the player's history.
