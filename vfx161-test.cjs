@@ -9,5 +9,5 @@ for(const name of Object.keys(E.fxProfiles))for(const special of [false,true])fo
  assert.equal(strip(a.combatFX([c],{animate,ms})),strip(b.combatFX([c],{animate,ms}))); total++;
 }
 let html=read('index.html');for(const [key,file] of [['/*ENGINE*/','engine.js'],['/*STATS*/','stats122.js'],['/*SPRITES*/','sprites.json'],['/*VFX_SPRITES*/','vfx-assets-161.json']]){assert(html.includes(read(file).trim()));}
-assert(html.includes('Versión 16.1'));assert.equal(changed,28);
+let expected=src; for(const [key,file] of [['/*ENGINE*/','engine.js'],['/*STATS*/','stats122.js'],['/*SPRITES*/','sprites.json'],['/*VFX_SPRITES*/','vfx-assets-161.json']]) expected=expected.replace(key,read(file).trim());assert.equal(html,expected);assert.equal(changed,28);
 console.log('PASS',changed,'lossless WebP, one smaller PNG retained,',total,'exact SVG structures, full build embedded');
