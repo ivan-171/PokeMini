@@ -20,8 +20,29 @@
   db.rows.push(row);db.rows.sort((a,b)=>b.at-a.at);db.total=Math.max(db.total||0,db.rows.length-1)+1;db.rows=db.rows.slice(0,MAX);return true;
  }
  function wilson(w,n){if(!n)return 0;let z=1.96,p=w/n;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n)}
- function aggregate(rows,filter='all',difficulty='all',balance='all'){
-  const scoped=rows.filter(x=>(filter==='all'?x.mode!=='local':x.mode===filter)&&(difficulty==='all'||x.mode!=='local'&&Number.isInteger(x.difficulty)&&x.difficulty===Number(difficulty)));const balanceCounts={all:scoped.length,legacy:scoped.filter(x=>(x.balanceVersion??'legacy')==='legacy').length,'stars-v2':scoped.filter(x=>x.balanceVersion==='stars-v2').length};const v3=scoped.filter(x=>x.balanceVersion==='roster-v3').length;if(v3)balanceCounts['roster-v3']=v3;const history=scoped.filter(x=>balance==='all'||(x.balanceVersion??'legacy')===balance);const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
+ const deckKey=r=>Array.isArray(r.deck)&&r.deck.length===5&&new Set(r.deck).size===5?r.hero+'|'+r.deck.slice().sort().join(','):'unknown';
+ const scheme=r=>r.mode==='ranked'?r.matchmaker??'classic':'other';
+ const comparableKey=r=>r.complete&&r.mode!=='local'&&Number.isInteger(r.difficulty)&&deckKey(r)!=='unknown'?[r.mode,r.difficulty,deckKey(r),r.balanceVersion??'legacy',scheme(r)].join('|'):null;
+ // Same-size time windows, only complete outcomes and identical context strata.
+ // The difference is descriptive; difficulty may be chosen by the player's history.
+ function compareRecent(rows){
+  const eligible=rows.filter(r=>comparableKey(r)&&Number.isFinite(r.at)).slice().sort((a,b)=>b.at-a.at||a.id.localeCompare(b.id));
+  const size=Math.min(20,Math.floor(eligible.length/2)),groups=new Map();
+  if(size<10)return {eligible:eligible.length,size,enough:false,weight:0};
+  for(let i=0;i<2*size;i++){let r=eligible[i],key=comparableKey(r),cells=groups.get(key)||[{n:0,w:0},{n:0,w:0}];let c=cells[i<size?0:1];c.n++;c.w+=Number(r.win===0);groups.set(key,cells)}
+  let weight=0,recentN=0,previousN=0,recent=0,previous=0,matched=0;
+  for(const [a,b] of groups.values()){if(!a.n||!b.n)continue;let w=Math.min(a.n,b.n);weight+=w;recentN+=a.n;previousN+=b.n;recent+=w*a.w/a.n;previous+=w*b.w/b.n;matched++}
+  return {eligible:eligible.length,size,enough:weight>=5,weight,recentN,previousN,matched,recent:weight?recent/weight:null,previous:weight?previous/weight:null,difference:weight?(recent-previous)/weight:null};
+ }
+ function aggregate(rows,filter='all',difficulty='all',balance='all',matchmaker='all',deck='all'){
+  const scoped=rows.filter(x=>(filter==='all'?x.mode!=='local':x.mode===filter)&&(difficulty==='all'||x.mode!=='local'&&Number.isInteger(x.difficulty)&&x.difficulty===Number(difficulty)));
+  const balanceCounts={all:scoped.length,legacy:scoped.filter(x=>(x.balanceVersion??'legacy')==='legacy').length,'stars-v2':scoped.filter(x=>x.balanceVersion==='stars-v2').length};const v3=scoped.filter(x=>x.balanceVersion==='roster-v3').length;if(v3)balanceCounts['roster-v3']=v3;
+  const byRules=scoped.filter(x=>balance==='all'||(x.balanceVersion??'legacy')===balance);
+  const schemeCounts={all:byRules.length,classic:0,'adaptive-v1':0,'adaptive-v2':0,other:0};
+  for(const r of byRules){const key=scheme(r);schemeCounts[key]=(schemeCounts[key]||0)+1}
+  const byScheme=byRules.filter(x=>matchmaker==='all'||scheme(x)===matchmaker),deckCounts={};
+  for(const r of byScheme){const key=deckKey(r);deckCounts[key]=(deckCounts[key]||0)+1}
+  const history=byScheme.filter(r=>deck==='all'||deckKey(r)===deck);const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
   const add=(map,key,row,label)=>{let v=map.get(key);if(!v)map.set(key,v={key,label,n:0,w:0,l:0,d:0});v.n++;if(row.win===0)v.w++;else if(row.win===1)v.l++;else v.d++};
   for(let row of full){
    if(row.deck?.length===5)add(maps.decks,row.hero+'|'+row.deck.slice().sort().join(','),row,[row.hero,...row.deck.slice().sort()]);
@@ -36,29 +57,29 @@
    for(let name of stars)add(maps.stars,name,row,[name]);
   }
   const finalize=map=>[...map.values()].map(v=>({...v,rate:v.w/v.n,lower:wilson(v.w,v.n)})).sort((a,b)=>(b.n>=5)-(a.n>=5)||b.lower-a.lower||b.n-a.n||a.key.localeCompare(b.key));
-  const purchases=finalize(maps.purchases).map(r=>({...r,comparison:comparePurchase(full,r.key)}));
-  return {history,full,balanceCounts,win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
+  const purchases=finalize(maps.purchases).map(r=>({...r,comparison:comparePurchase(full,r.key,true)}));
+  return {history,full,balanceCounts,schemeCounts,deckCounts,trend:compareRecent(history),win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
  }
  // Compare only completed accumulative-shop AI matches with the same mode,
  // difficulty, captain and offered deck. Both groups must have the Pokémon
  // available before the match. Equal stratum weights on both sides.
- function comparePurchase(rows,name){
+ function comparePurchase(rows,name,detail=false){
   const groups=new Map();
   for(const r of rows){
    if(!r.complete||!r.purchased||r.mode==='local'||!Number.isInteger(r.difficulty)||!Array.isArray(r.deck)||!r.deck.includes(name))continue;
-   const key=[r.mode,r.difficulty,r.hero,...r.deck.slice().sort(),r.balanceVersion??'legacy',r.matchmaker??'classic'].join('|');
+   const key=comparableKey(r);if(!key)continue;
    const group=groups.get(key)||[{n:0,w:0},{n:0,w:0}];groups.set(key,group);
    const bought=r.rounds.some(round=>round.team.some(v=>v[0]===name)),cell=group[bought?0:1];
    cell.n++;cell.w+=Number(r.win===0);
   }
-  let withN=0,withoutN=0,weight=0,withRate=0,withoutRate=0,matched=0,available=0;
+  let withN=0,withoutN=0,weight=0,withRate=0,withoutRate=0,matched=0,available=0,rawWith=0,rawWithout=0;
   for(const [a,b] of groups.values()){
-   available+=a.n+b.n;
+   available+=a.n+b.n;rawWith+=a.n;rawWithout+=b.n;
    if(!a.n||!b.n)continue;
    matched++;const w=Math.min(a.n,b.n);weight+=w;withN+=a.n;withoutN+=b.n;withRate+=w*a.w/a.n;withoutRate+=w*b.w/b.n;
   }
   const enough=withN>=5&&withoutN>=5&&weight>=5;
-  return {withN,withoutN,weight,matched,available,enough,withRate:weight?withRate/weight:null,withoutRate:weight?withoutRate/weight:null,difference:weight?(withRate-withoutRate)/weight:null};
+  return {withN,withoutN,weight,matched,available,...(detail?{rawWith,rawWithout}:{}),enough,withRate:weight?withRate/weight:null,withoutRate:weight?withoutRate/weight:null,difference:weight?(withRate-withoutRate)/weight:null};
  }
- return {MAX,MODE,begin,round,record,load,add,aggregate,wilson,comparePurchase};
+ return {MAX,MODE,begin,round,record,load,add,aggregate,wilson,comparePurchase,compareRecent,deckKey,scheme};
 });
