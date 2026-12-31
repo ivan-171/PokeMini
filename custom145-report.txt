@@ -1,0 +1,84 @@
+
+ custom145-14503001.json 180
+quick beginner 0 match 78.33 CI [72.22, 83.89] first 78.47 last 78.33 orient -1.11 different first 34 top ('Ampharos,Swampert', 28) all rosters 36 rounds 1.01 delta -
+quick beginner 1 match 51.67 CI [44.72, 58.89] first 53.61 last 51.67 orient -1.11 different first 22 top ('Breloom,Greninja,Lucario', 44) all rosters 26 rounds 1.04 delta [-26.67, [-34.44, -19.17]]
+quick beginner 2 match 43.61 CI [36.94, 50.28] first 43.89 last 43.61 orient -2.78 different first 18 top ('Breloom,Greninja,Lucario', 66) all rosters 24 rounds 1.04 delta [-8.06, [-14.72, -1.11]]
+quick simple 0 match 78.89 CI [72.78, 84.44] first 78.61 last 78.89 orient -1.11 different first 34 top ('Ampharos,Swampert', 28) all rosters 35 rounds 1.01 delta -
+quick simple 1 match 55.28 CI [48.33, 62.22] first 54.58 last 55.28 orient 1.67 different first 22 top ('Breloom,Greninja,Lucario', 44) all rosters 29 rounds 1.06 delta [-23.61, [-31.67, -15.28]]
+quick simple 2 match 47.5 CI [40.56, 55.0] first 47.92 last 47.5 orient 1.11 different first 18 top ('Breloom,Greninja,Lucario', 66) all rosters 26 rounds 1.08 delta [-7.78, [-15.28, 0.0]]
+quick coach 0 match 89.72 CI [85.56, 93.89] first 89.58 last 89.72 orient 0.56 different first 34 top ('Ampharos,Swampert', 28) all rosters 35 rounds 1.0 delta -
+quick coach 1 match 68.61 CI [61.94, 75.28] first 67.78 last 68.61 orient -0.56 different first 22 top ('Breloom,Greninja,Lucario', 44) all rosters 30 rounds 1.05 delta [-21.11, [-29.44, -13.06]]
+quick coach 2 match 63.89 CI [56.67, 70.56] first 63.61 last 63.89 orient 0 different first 18 top ('Breloom,Greninja,Lucario', 66) all rosters 21 rounds 1.04 delta [-4.72, [-12.78, 3.06]]
+classic beginner 0 match 60.83 CI [53.89, 67.5] first 78.47 last 60.83 orient -1.67 different first 34 top ('Ampharos,Swampert', 28) all rosters 86 rounds 3.88 delta -
+classic beginner 1 match 3.06 CI [0.83, 5.56] first 53.61 last 3.06 orient -0.56 different first 22 top ('Breloom,Greninja,Lucario', 44) all rosters 62 rounds 3.84 delta [-57.78, [-64.72, -50.28]]
+classic beginner 2 match 0.0 CI [0.0, 0.0] first 43.89 last 0 orient 0 different first 18 top ('Breloom,Greninja,Lucario', 66) all rosters 47 rounds 3.56 delta [-3.06, [-5.56, -0.83]]
+classic simple 0 match 99.72 CI [99.17, 100.0] first 78.61 last 99.72 orient 0.56 different first 34 top ('Ampharos,Swampert', 28) all rosters 86 rounds 3.36 delta -
+classic simple 1 match 72.78 CI [66.11, 78.89] first 54.58 last 73.06 orient 1.11 different first 22 top ('Breloom,Greninja,Lucario', 44) all rosters 62 rounds 4.17 delta [-26.94, [-33.61, -20.83]]
+classic simple 2 match 38.06 CI [30.83, 45.0] first 47.92 last 38.47 orient -0.56 different first 18 top ('Breloom,Greninja,Lucario', 66) all rosters 47 rounds 4.18 delta [-34.72, [-41.94, -27.5]]
+classic coach 0 match 100.0 CI [100.0, 100.0] first 89.58 last 100 orient 0 different first 34 top ('Ampharos,Swampert', 28) all rosters 86 rounds 3.17 delta -
+classic coach 1 match 91.11 CI [86.67, 95.0] first 67.78 last 91.11 orient -1.11 different first 22 top ('Breloom,Greninja,Lucario', 44) all rosters 62 rounds 3.77 delta [-8.89, [-13.33, -5.0]]
+classic coach 2 match 56.67 CI [49.44, 63.89] first 63.61 last 56.67 orient -1.67 different first 18 top ('Breloom,Greninja,Lucario', 66) all rosters 48 rounds 4.12 delta [-34.44, [-42.22, -26.67]]
+budget beginner 0 match 45.56 CI [38.61, 52.5] first 50.97 last 45.56 orient 1.11 different first 135 top ('Absol,Gardevoir,Greninja,Snorlax', 8) all rosters 243 rounds 2.41 delta -
+budget beginner 1 match 32.22 CI [26.11, 38.33] first 34.31 last 32.22 orient 4.44 different first 138 top ('Absol,Crobat,Lapras,Lucario', 8) all rosters 235 rounds 2.34 delta [-13.33, [-21.11, -5.83]]
+budget beginner 2 match 10.56 CI [6.67, 14.72] first 16.25 last 10.56 orient 2.22 different first 26 top ('Breloom,Greninja,Magneton,Scyther,Swampert', 72) all rosters 28 rounds 2.17 delta [-21.67, [-27.5, -15.83]]
+budget simple 0 match 65.56 CI [58.61, 72.22] first 63.89 last 65.56 orient 0 different first 135 top ('Absol,Gardevoir,Greninja,Snorlax', 8) all rosters 244 rounds 2.46 delta -
+budget simple 1 match 49.17 CI [41.67, 56.11] first 51.11 last 49.17 orient -0.56 different first 138 top ('Absol,Crobat,Lapras,Lucario', 8) all rosters 240 rounds 2.49 delta [-16.39, [-25.28, -7.78]]
+budget simple 2 match 20.0 CI [14.44, 26.11] first 38.75 last 20.28 orient -1.11 different first 26 top ('Breloom,Greninja,Magneton,Scyther,Swampert', 72) all rosters 28 rounds 2.42 delta [-29.17, [-36.94, -21.67]]
+budget coach 0 match 86.94 CI [82.5, 91.11] first 79.44 last 86.94 orient 1.67 different first 135 top ('Absol,Gardevoir,Greninja,Snorlax', 8) all rosters 237 rounds 2.36 delta -
+budget coach 1 match 68.33 CI [61.94, 75.28] first 67.22 last 68.19 orient 1.11 different first 138 top ('Absol,Crobat,Lapras,Lucario', 8) all rosters 236 rounds 2.48 delta [-18.61, [-26.39, -10.28]]
+budget coach 2 match 20.56 CI [14.72, 26.39] first 42.78 last 20.56 orient -1.11 different first 26 top ('Breloom,Greninja,Magneton,Scyther,Swampert', 72) all rosters 30 rounds 2.59 delta [-47.78, [-55.83, -39.72]]
+rounds 23436 matches 9720
+normal coach vs simple quick 13.33 [5.56, 21.39]
+normal captain quick beginner {'Lucario': 64.17, 'Gardevoir': 40.0, 'Swampert': 50.83}
+normal captain quick simple {'Lucario': 68.33, 'Gardevoir': 41.67, 'Swampert': 55.83}
+normal captain quick coach {'Lucario': 83.33, 'Gardevoir': 58.33, 'Swampert': 64.17}
+normal coach vs simple classic 18.33 [11.67, 25.28]
+normal captain classic beginner {'Lucario': 3.33, 'Gardevoir': 3.33, 'Swampert': 2.5}
+normal captain classic simple {'Lucario': 77.5, 'Gardevoir': 57.5, 'Swampert': 83.33}
+normal captain classic coach {'Lucario': 93.33, 'Gardevoir': 83.33, 'Swampert': 96.67}
+normal coach vs simple budget 19.17 [10.56, 27.78]
+normal captain budget beginner {'Lucario': 39.17, 'Gardevoir': 26.67, 'Swampert': 30.83}
+normal captain budget simple {'Lucario': 64.17, 'Gardevoir': 45.83, 'Swampert': 37.5}
+normal captain budget coach {'Lucario': 80.0, 'Gardevoir': 60.83, 'Swampert': 64.17}
+
+ custom145-14573001.json 360
+quick beginner 0 match 80.69 CI [76.81, 84.58] first 80.69 last 80.69 orient 0.28 different first 35 top ('Breloom,Lucario', 46) all rosters 42 rounds 1.02 delta -
+quick beginner 1 match 48.06 CI [42.92, 53.06] first 50.35 last 48.06 orient -2.22 different first 23 top ('Ampharos,Breloom,Swampert', 66) all rosters 37 rounds 1.07 delta [-32.64, [-38.33, -26.67]]
+quick beginner 2 match 37.08 CI [32.36, 42.36] first 38.54 last 37.08 orient -1.39 different first 20 top ('Breloom,Greninja,Lucario', 144) all rosters 30 rounds 1.05 delta [-10.97, [-16.25, -5.83]]
+quick simple 0 match 80.42 CI [76.39, 84.31] first 80.14 last 80.42 orient 1.39 different first 35 top ('Breloom,Lucario', 46) all rosters 39 rounds 1.01 delta -
+quick simple 1 match 55.28 CI [50.28, 60.28] first 54.31 last 55.28 orient -1.11 different first 23 top ('Ampharos,Breloom,Swampert', 66) all rosters 38 rounds 1.07 delta [-25.14, [-31.11, -19.31]]
+quick simple 2 match 42.36 CI [37.5, 47.36] first 42.99 last 42.36 orient 0.28 different first 20 top ('Breloom,Greninja,Lucario', 144) all rosters 37 rounds 1.09 delta [-12.92, [-18.33, -7.36]]
+quick coach 0 match 91.39 CI [88.61, 94.03] first 90.76 last 91.39 orient 1.11 different first 35 top ('Breloom,Lucario', 46) all rosters 38 rounds 1.01 delta -
+quick coach 1 match 72.64 CI [67.92, 77.22] first 71.88 last 72.64 orient 0.28 different first 23 top ('Ampharos,Breloom,Swampert', 66) all rosters 31 rounds 1.03 delta [-18.75, [-24.03, -13.47]]
+quick coach 2 match 61.67 CI [56.53, 66.53] first 60.76 last 61.67 orient -0.56 different first 20 top ('Breloom,Greninja,Lucario', 144) all rosters 26 rounds 1.05 delta [-10.97, [-16.67, -5.42]]
+classic beginner 0 match 64.03 CI [59.17, 68.75] first 80.69 last 64.03 orient 0.28 different first 35 top ('Breloom,Lucario', 46) all rosters 92 rounds 3.9 delta -
+classic beginner 1 match 5.83 CI [3.61, 8.19] first 50.35 last 5.83 orient -1.11 different first 23 top ('Ampharos,Breloom,Swampert', 66) all rosters 68 rounds 3.73 delta [-58.19, [-62.92, -53.06]]
+classic beginner 2 match 0.69 CI [0.14, 1.53] first 38.54 last 0.69 orient -0.28 different first 20 top ('Breloom,Greninja,Lucario', 144) all rosters 54 rounds 3.53 delta [-5.14, [-7.64, -2.92]]
+classic simple 0 match 99.86 CI [99.58, 100.0] first 80.14 last 99.86 orient 0.28 different first 35 top ('Breloom,Lucario', 46) all rosters 92 rounds 3.32 delta -
+classic simple 1 match 70.42 CI [65.83, 75.0] first 54.31 last 70.14 orient -0.83 different first 23 top ('Ampharos,Breloom,Swampert', 66) all rosters 68 rounds 4.1 delta [-29.44, [-34.17, -25.0]]
+classic simple 2 match 36.25 CI [31.46, 41.32] first 42.99 last 36.81 orient 0.0 different first 20 top ('Breloom,Greninja,Lucario', 144) all rosters 54 rounds 4.17 delta [-34.17, [-39.79, -28.54]]
+classic coach 0 match 100.0 CI [100.0, 100.0] first 90.76 last 100 orient 0 different first 35 top ('Breloom,Lucario', 46) all rosters 92 rounds 3.15 delta -
+classic coach 1 match 90.42 CI [87.36, 93.33] first 71.88 last 90.42 orient 0.0 different first 23 top ('Ampharos,Breloom,Swampert', 66) all rosters 68 rounds 3.67 delta [-9.58, [-12.64, -6.67]]
+classic coach 2 match 54.17 CI [48.96, 59.31] first 60.76 last 53.89 orient -0.83 different first 20 top ('Breloom,Greninja,Lucario', 144) all rosters 54 rounds 4.05 delta [-36.25, [-41.32, -31.18]]
+budget beginner 0 match 50.28 CI [45.56, 55.0] first 51.25 last 50.28 orient -2.78 different first 234 top ('Breloom,Greninja,Lucario,Magneton,Sylveon', 16) all rosters 323 rounds 2.48 delta -
+budget beginner 1 match 31.81 CI [27.22, 36.39] first 34.31 last 31.81 orient -1.39 different first 209 top ('Lucario,Mamoswine,Scyther,Sylveon', 14) all rosters 305 rounds 2.37 delta [-18.47, [-24.17, -13.19]]
+budget beginner 2 match 10.69 CI [7.78, 13.89] first 22.15 last 10.69 orient 0.83 different first 30 top ('Breloom,Greninja,Magneton,Scyther,Swampert', 102) all rosters 33 rounds 2.18 delta [-21.11, [-25.69, -16.53]]
+budget simple 0 match 64.72 CI [59.86, 69.44] first 62.78 last 64.72 orient 0.56 different first 234 top ('Breloom,Greninja,Lucario,Magneton,Sylveon', 16) all rosters 325 rounds 2.41 delta -
+budget simple 1 match 47.36 CI [42.22, 52.5] first 50.56 last 47.36 orient -0.28 different first 209 top ('Lucario,Mamoswine,Scyther,Sylveon', 14) all rosters 303 rounds 2.43 delta [-17.36, [-23.61, -10.83]]
+budget simple 2 match 13.54 CI [10.21, 16.94] first 34.93 last 13.33 orient 0.14 different first 30 top ('Breloom,Greninja,Magneton,Scyther,Swampert', 102) all rosters 32 rounds 2.36 delta [-33.82, [-39.38, -28.26]]
+budget coach 0 match 86.81 CI [83.33, 90.14] first 78.12 last 86.81 orient -0.28 different first 234 top ('Breloom,Greninja,Lucario,Magneton,Sylveon', 16) all rosters 318 rounds 2.31 delta -
+budget coach 1 match 63.19 CI [58.06, 67.92] first 60.83 last 63.19 orient -0.56 different first 209 top ('Lucario,Mamoswine,Scyther,Sylveon', 14) all rosters 308 rounds 2.49 delta [-23.61, [-29.72, -17.64]]
+budget coach 2 match 20.0 CI [16.11, 24.17] first 41.39 last 19.86 orient -0.28 different first 30 top ('Breloom,Greninja,Magneton,Scyther,Swampert', 102) all rosters 32 rounds 2.48 delta [-43.19, [-48.89, -37.22]]
+rounds 46470 matches 19440
+normal coach vs simple quick 17.36 [11.81, 23.06]
+normal captain quick beginner {'Lucario': 57.5, 'Gardevoir': 50.0, 'Swampert': 36.67}
+normal captain quick simple {'Lucario': 62.5, 'Gardevoir': 46.67, 'Swampert': 56.67}
+normal captain quick coach {'Lucario': 87.92, 'Gardevoir': 56.25, 'Swampert': 73.75}
+normal coach vs simple classic 20.0 [15.28, 25.0]
+normal captain classic beginner {'Lucario': 8.33, 'Gardevoir': 5.83, 'Swampert': 3.33}
+normal captain classic simple {'Lucario': 73.33, 'Gardevoir': 61.25, 'Swampert': 76.67}
+normal captain classic coach {'Lucario': 95.0, 'Gardevoir': 82.92, 'Swampert': 93.33}
+normal coach vs simple budget 15.83 [9.31, 22.08]
+normal captain budget beginner {'Lucario': 35.42, 'Gardevoir': 29.17, 'Swampert': 30.83}
+normal captain budget simple {'Lucario': 61.25, 'Gardevoir': 35.42, 'Swampert': 45.42}
+normal captain budget coach {'Lucario': 77.92, 'Gardevoir': 49.58, 'Swampert': 62.08}
