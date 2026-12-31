@@ -486,7 +486,7 @@
 .statRow,.statHistory{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #d5c9b2}.statRoster{flex:0 0 58px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center}.statRoster img{width:26px;height:26px;object-fit:contain;image-rendering:pixelated}.statRoster:has(img:only-child) img{width:43px;height:43px}.statName,.statHistory div{flex:1;min-width:0}.statName b{font-size:12px;overflow-wrap:anywhere;display:block}.statName small,.statHistory small{font-size:10px;color:#655d55;display:block}.statRow>strong{font-variant-numeric:tabular-nums;font-size:19px;min-width:42px;text-align:right}.statMeter{height:4px;background:#dfd3bf;margin-top:5px}.statMeter i{display:block;height:4px;background:#bb8338}.statHistory img{width:38px;height:38px;object-fit:contain}.statHistory span{width:18px;text-align:center;font-weight:800}.statWin{color:#226655}.statLoss{color:#a34842}.statEmpty{padding:26px 8px;text-align:center;color:#65584b;font-size:14px}.statsPage .flat{width:100%;margin:12px 0 5px}
 
 .statSelects{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;padding:10px 0}.statSelects label{font-size:11px;font-weight:800;color:#625b50;display:grid;gap:4px;min-width:0}.statSelects select{min-width:0;width:100%;min-height:44px;background:#fffaf0;color:#252235;font:700 13px system-ui;border:1px solid #ad9c84;border-radius:4px;padding:7px}.statsTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;overflow:visible;padding:4px 0}.statsTabs button{min-width:0;font-size:12px;min-height:44px}.statCompare{margin-top:5px;font-size:10px;display:flex;flex-wrap:wrap;gap:3px 8px;line-height:1.35;color:#60574e}.statCompare strong{font-size:11px}.statDetail{border-bottom:1px solid #d5c9b2}.statDetail summary{cursor:pointer;list-style:none;border:0;min-height:55px}.statDetail summary::-webkit-details-marker{display:none}.statDetail summary::after{content:'›';font-weight:800;color:#876128}.statDetail[open] summary::after{content:'⌄'}.statMatchDetail{font-size:11px;padding:0 0 11px;color:#625b50}.statRound{border-top:1px solid #dfd3bf;margin-top:8px;padding:8px 0}.statRound>b{font-size:12px;color:#252235}.statRound>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 0}.statRound span{text-align:center;min-width:0;font-size:10px}.statRound img{width:38px;height:38px;object-fit:contain;display:block;margin:auto}.statRound small{overflow-wrap:anywhere;font-size:10px}
-</style>
+.starRule{font-size:10px;font-weight:700;color:#79531e;white-space:nowrap;margin-left:5px}@media(max-width:350px){.starRule{font-size:9px;margin-left:3px}}</style>
 <body><main id="app"></main><script>(function(root,factory){const v=factory();if(typeof module==='object')module.exports=v;else root.Engine=v})(globalThis,()=>{
 const units={
 Lucario:{id:448,cost:0,hp:30,atk:5,range:1,rate:2,role:'Capitán · luchador',power:'Esfera aural',desc:'Cada tres golpes, 6 de daño adicional al objetivo.'},
@@ -510,7 +510,17 @@ Absol:{id:359,cost:3,hp:14,atk:5,range:1,rate:2,role:'Asesino',power:'Golpe bajo
 const heroes=Object.keys(units).filter(n=>!units[n].cost), minis=Object.keys(units).filter(n=>units[n].cost);
 const clone=o=>JSON.parse(JSON.stringify(o));function rng(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function offer(seed,deck=minis){let r=rng(seed),list=[...deck];for(let i=list.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list.slice(0,4)}
-const maxEnergy=12,price=(p,n)=>{let u=p.team.find(x=>x.name===n);return u?units[n].cost:units[n].cost};
+const BALANCE='stars-v2',maxEnergy=12;
+const upgradedRules=p=>p?.balanceVersion===BALANCE;
+function starBonus(p){return upgradedRules(p)?{hp:8,atk:2}:{hp:5,atk:1}}
+function unitStats(n,star=0,p=null){const d=units[n],b=starBonus(p);return {hp:d.hp+star*b.hp,atk:d.atk+star*b.atk,range:d.range,rate:d.rate}}
+const price=(p,n)=>upgradedRules(p)&&p.team.some(x=>x.name===n)?1:units[n].cost;
+// Only explicit NEW matches get the new economy. Old slots and ongoing seasons
+// without the version marker remain fully legacy, including future rounds.
+function enableBalance(g,version=BALANCE){
+ if(!g||version!==BALANCE||g.balanceVersion||g.round!==1||g.history?.length||g.matchType==='budget'||g.daily||g.academy||g.teams.some(p=>p.team.length!==1||p.energy!==6||p.rerolls!==0))return g;
+ g.balanceVersion=BALANCE;g.teams.forEach(p=>p.balanceVersion=BALANCE);return g;
+}
 function validDeck(deck){return Array.isArray(deck)&&deck.length===5&&new Set(deck).size===5&&deck.every(n=>minis.includes(n))}
 const decks={balanced:['Snorlax','Greninja','Ampharos','Breloom','Magneton'],assault:['Scyther','Absol','Mamoswine','Breloom','Greninja'],control:['Mamoswine','Ampharos','Sylveon','Magneton','Snorlax'],elemental:['Arcanine','Crobat','Lapras','Umbreon','Magneton']};
 function side(hero,seed,deck){let d=validDeck(deck)?[...deck]:null;return {hero,energy:6,team:[{name:hero,star:0,x:2,y:1}],offers:offer(seed,d||minis),rerolls:0,seed,...(d?{deck:d}:{})}}
@@ -522,7 +532,7 @@ function reroll(p){if(p.rerolls>=2||p.energy<1)return false;p.energy--;p.rerolls
 function nextRound(g){if(!g||g.winner!==null||g.phase!=='result')return false;g.round++;g.active=0;g.phase='prep';if(g.matchType==='budget'&&!g.cup){g.teams.forEach(refreshBudget);return true}for(let p of g.teams){p.energy=Math.min(maxEnergy,p.energy+6);p.seed=(g.seed+Math.imul(g.round,83492791))>>>0;p.offers=offer(p.seed,p.deck||minis);p.rerolls=0}return true}
 const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 const coords=(x,y,s)=>s===0?{x,y:3+y}:{x:4-x,y:2-y}; // front row y=0, center territory mirrored
-function battle(teams,seed,record=true){let r=rng(seed),a=[];for(let s=0;s<2;s++)for(let u of teams[s].team){let d=units[u.name];a.push({...u,...coords(u.x,u.y,s),side:s,uid:s+u.name,hp:d.hp+u.star*5,max:d.hp+u.star*5,atk:d.atk+u.star,cd:0,hits:0,priority:r()})}
+function battle(teams,seed,record=true){let r=rng(seed),a=[];for(let s=0;s<2;s++)for(let u of teams[s].team){let d=unitStats(u.name,u.star,teams[s]);a.push({...u,...coords(u.x,u.y,s),side:s,uid:s+u.name,hp:d.hp,max:d.hp,atk:d.atk,cd:0,hits:0,priority:r()})}
 const frames=[], log=[];function snap(t,events){if(record)frames.push({t,units:a.map(({uid,name,side,x,y,hp,max,star})=>({uid,name,side,x,y,hp:Math.max(0,hp),max,star})),events})}
 function evt(events,type,u,v,n,label){events.push({type,from:u.uid,to:v.uid,n,label});if(record&&label)log.push({t,txt:u.name+' · '+label})}
 let t=0;snap(t,[]);let end=null;
@@ -695,12 +705,13 @@ function cpuBuy(p,seed,jitter,rerolls,flavor=0,limit=8){
  let choices=opts.map(n=>[n,score(n)]).sort((a,b)=>b[1]-a[1]);if(buy(p,choices[0][0]))bought++;
  }return p;
 }
-function proposedOpponents(op,seed){
+function proposedOpponents(op,seed,version){
  let samples=[],r=rng(seed^0x26ac0d7b),deckNames=Object.keys(decks);
  for(let i=0;i<3;i++){
   const deck=decks[deckNames[i]],v=op?.team?.length?{hero:op.team[0].name,energy:6,team:clone(op.team),offers:offer((seed+i*3817)>>>0),rerolls:0,seed:(seed+i*881)>>>0}:side(heroes[(seed+i)%heroes.length],(seed+i*3817)>>>0,deck);
   // Guess future purchases from the public pool, never inspect the player's
   // hidden shop, deck, upgrades or current placement.
+  if(version===BALANCE)v.balanceVersion=BALANCE;
   cpuBuy(v,(seed+Math.imul(i+1,33179))>>>0,2,1,i%3);
   arrangeTeam(v);
   if(i===2&&v.team.length){const u=v.team[Math.floor(r()*v.team.length)];move(v,u.name,Math.floor(r()*5),Math.floor(r()*3))}
@@ -708,7 +719,7 @@ function proposedOpponents(op,seed){
  }return samples;
 }
 function hardAI(p,op,seed,search=3){
- const scenarios=proposedOpponents(op,seed),r=rng(seed^0x6a764f2d);
+ const scenarios=proposedOpponents(op,seed,p.balanceVersion),r=rng(seed^0x6a764f2d);
  const metric=q=>{const values=scenarios.map((v,i)=>{let out=battle([v,q],(seed+Math.imul(i+1,99173))>>>0,false);return out.ratio[1]-out.ratio[0]+(out.win===1?.4:out.win===0?-.4:0)});return .8*values.reduce((a,b)=>a+b,0)/values.length+.2*Math.min(...values)};
  let best=null,high=-Infinity;
  for(let i=0;i<search;i++){
@@ -721,13 +732,15 @@ function hardAI(p,op,seed,search=3){
 }
 function ai(p,op,level,seed){
  if(level===2){hardAI(p,op,seed);return;}
- const rnd=rng(seed);cpuBuy(p,seed,level===0?13:11,0,0,level===0&&p.team.length===1&&rnd()<.5?1:p.energy>=10?3:2);
+ const rnd=rng(seed),modern=upgradedRules(p);
+ if(modern&&level===1)cpuBuy(p,seed,9,0,0,3);
+ else cpuBuy(p,seed,level===0?13:11,0,0,level===0&&p.team.length===1&&rnd()<.5?1:p.energy>=10?3:2);
  if(level===0){for(let u of [...p.team])move(p,u.name,Math.floor(rnd()*5),Math.floor(rnd()*3));return}
- if(rnd()<.18)arrangeTeam(p);
+ if(rnd()<(modern?.4:.18))arrangeTeam(p);
 }
 function coachReason(p,n){
  const u=units[n],existing=p.team.some(t=>t.name===n);
- if(existing)return 'Una estrella suma 5 PS y 1 de daño.';
+ if(existing){const b=starBonus(p);return 'Una estrella suma '+b.hp+' PS y '+b.atk+' de daño'+(upgradedRules(p)?' por 1 cristal.':'.')}
  if(u.range===1&&u.hp>=28)return 'Un tanque aguanta los golpes delante.';
  if(u.range>1)return 'Colócalo detrás de un luchador o tanque.';
  return 'Amplía el equipo: más objetivos para el rival.';
@@ -887,15 +900,15 @@ const rivals=[
  {name:'Ámbar',hero:'Lucario',deck:'assault',arena:'Volcán',theme:'ember'},
  {name:'Nerea',hero:'Gardevoir',deck:'balanced',arena:'Cala',theme:'reef'},
  {name:'Kai',hero:'Swampert',deck:'control',arena:'Final nocturna',theme:'night'}];
-function newCup(seed,hero,deck,level){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;
+function newCup(seed,hero,deck,level,version){if(!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;
  const roll=rng((seed^0xcf6a13d1)>>>0),keys=Object.keys(decks),lineup=rivals.map((r,i)=>i===0?r.deck:keys[Math.floor(roll()*keys.length)]);
- return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2,rules:8,lineup,results:[],state:'active'}
+ return {id:String(seed>>>0),seed:seed>>>0,hero,deck:[...deck],level,stage:0,attempt:0,lives:2,rules:8,lineup,results:[],state:'active',...(version===BALANCE?{balanceVersion:version}:{})}
 }
 function cupRivals(c){return rivals.map((r,i)=>({...r,deck:c?.rules===8&&decks[c.lineup?.[i]]?c.lineup[i]:r.deck}))}
 function cupDifficulty(c,i=c.stage){if(c.rules!==8)return c.level===0?(i===4?1:0):c.level===1?(i<2?0:1):(i<2?1:2);
  return [[0,0,0,0,1],[0,0,1,1,1],[1,1,1,2,2]][c.level]?.[i]??1
 }
-function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=cupRivals(c)[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=cupDifficulty(c);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0,...(c.rules===8?{level:c.level,rules:8}:{})};g.arena=r.theme;g.rival=r.name;return g}
+function cupGame(c){if(!c||c.state!=='active'||c.stage<0||c.stage>=5)return null;let r=cupRivals(c)[c.stage],g=fresh(c.hero,r.hero,(c.seed+Math.imul(c.stage+1,17431)+Math.imul(c.attempt||0,91771))>>>0,c.deck,decks[r.deck]);g.mode='ai';g.difficulty=cupDifficulty(c);g.cup={id:c.id,stage:c.stage,attempt:c.attempt||0,...(c.rules===8?{level:c.level,rules:8}:{})};g.arena=r.theme;g.rival=r.name;return c.balanceVersion===BALANCE?enableBalance(g):g}
 function cupRecord(c,g){if(!c||!g||!validOutcome(g)||c.state!=='active'||g.cup?.id!==c.id||g.cup.stage!==c.stage||g.cup.attempt!==(c.attempt||0))return false;c.results[c.stage]={rival:rivals[c.stage].name,score:[...g.score],won:g.winner===0};if(g.winner!==0){if(c.lives>0){c.lives--;c.attempt++;c.results[c.stage].retry=true}else c.state='lost'}else{c.attempt=0;if(++c.stage===5)c.state='won'}return true}
 // Local ladder: cups unlock harder arenas; Elo measures results against
 // simulated opponents. No online matchmaking claims or hidden rubberbanding.
@@ -940,10 +953,10 @@ const randomDeckPool=[];
  for(let k=i;k<minis.length;k++)build(k+1,[...chosen,minis[k]])
 })(0,[]);
 function randomDeck(seed){const r=rng((seed^0x9ca02c31)>>>0),pool=randomDeckPool.length?randomDeckPool:Object.values(decks);return [...pool[Math.floor(r()*pool.length)]]}
-function newRankedQuick(p,seed,hero,deck,source='own'){
+function newRankedQuick(p,seed,hero,deck,source='own',version){
  if(!['own','random'].includes(source))return null;
  const chosen=source==='random'?randomDeck(seed):deck;
- const g=newRanked(p,seed,hero,chosen);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return g
+ const g=newRanked(p,seed,hero,chosen);if(!g)return null;g.ranked.format='bo3';g.ranked.source=source;g.ranked.ready=true;return version===BALANCE?enableBalance(g):g
 }
 function rankedAI(p,op,style,seed){
  if(style<=2)return ai(p,op,style,seed);
@@ -996,7 +1009,7 @@ function leagueTable(c){
  for(let i=0;i<rows.length;i++){let a=rows[i],b=rows[i-1];a.place=i&&a.points===b.points&&a.diff===b.diff&&a.for===b.for?b.place:i+1}
  return rows
 }
-function leagueNew(p,seed,hero,deck,level){
+function leagueNew(p,seed,hero,deck,level,version){
  const q=leagueProfile(p);if(q.current?.state==='active'||!heroes.includes(hero)||!validDeck(deck)||![0,1,2].includes(level))return null;
  const n=seed>>>0,r=rng(n^0x2a8869),rules=leagueLevels[level],names=leagueNames.slice(),keys=Object.keys(decks),teams=[{id:0,name:'Tú',hero,deck:[...deck],rating:q.rating,initial:q.rating,style:null}],rivals=[];
  for(let i=0;i<9;i++){
@@ -1005,16 +1018,17 @@ function leagueNew(p,seed,hero,deck,level){
  }
  for(let i=rivals.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[rivals[i],rivals[j]]=[rivals[j],rivals[i]]}
  for(let i=0;i<rivals.length;i++)teams.push({id:i+1,...rivals[i]});
- const c={id:String(n)+':'+q.seasons,seed:n,rules:82,level,week:0,state:'active',teams,calendar:leagueCalendar(),results:[]};q.current=c;return c
+ const c={id:String(n)+':'+q.seasons,seed:n,rules:82,level,week:0,state:'active',teams,calendar:leagueCalendar(),results:[],...(version===BALANCE?{balanceVersion:version}:{})};q.current=c;return c
 }
 function leagueNext(c){if(!c||c.state!=='active'||c.week<0||c.week>=9)return null;let pair=c.calendar[c.week].find(x=>x.includes(0));return pair?c.teams[pair.find(x=>x!==0)]:null}
 function leagueGame(c){
  const op=leagueNext(c);if(!op)return null;const t=c.teams[0],seed=(c.seed+Math.imul(c.week+1,254831))>>>0,g=fresh(t.hero,op.hero,seed,t.deck,op.deck);
  g.mode='ai';g.matchType='classic';g.difficulty=Math.min(2,op.style);g.rival=op.name;g.arena=rankArenas[c.week%rankArenas.length].theme;
- g.league={id:c.id,week:c.week,rival:op.id,style:op.style,rivalRating:op.rating,playerRating:t.rating};return g
+ g.league={id:c.id,week:c.week,rival:op.id,style:op.style,rivalRating:op.rating,playerRating:t.rating};return c.balanceVersion===BALANCE?enableBalance(g):g
 }
 function leagueSimFixture(c,a,b){
  const t=c.teams[a],u=c.teams[b],seed=(c.seed+Math.imul(c.week+1,274817)+Math.imul(a+1,3449)+Math.imul(b+1,1297))>>>0,g=fresh(t.hero,u.hero,seed,t.deck,u.deck);
+ if(c.balanceVersion===BALANCE)enableBalance(g);
  let prev0=null,prev1=null;
  while(g.winner===null){let s=(g.seed+g.round*191)>>>0||1;rankedAI(g.teams[0],prev1,t.style,(s^0xf01aac2)>>>0);rankedAI(g.teams[1],prev0,u.style,s);prev0=clone(g.teams[0]);prev1=clone(g.teams[1]);
   settle(g,battle(g.teams,(g.seed+g.round*1237)>>>0,false));if(g.winner===null)nextRound(g)
@@ -1039,7 +1053,7 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||!validOutcome(g))return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {BALANCE,starBonus,unitStats,enableBalance,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });;
 (function(root,factory){const v=factory();if(typeof module==='object')module.exports=v;else root.PMStats=v})(globalThis,()=>{
  const MAX=500,MODE={ranked:'Rápida competitiva',league:'Liga',cup:'Copa',daily:'Reto diario',classic:'Personalizado',quick:'Rápida personalizada',budget:'Presupuesto',local:'Local (J1)'};
@@ -1236,7 +1250,7 @@ function menu(){
  const sceneTheme=arenaVisualTheme(a.theme,a.name);
  const featured=deck1.filter(n=>n!==h1).slice(0,2);
  const modes='<div class="lobbyModes"><button class="lobbyMode leagueMode" data-act="league">'+lobbyIcon('league')+'<span><b>Liga</b><small>'+(lc?.state==='active'?'Jornada '+(lc.week+1)+'/9':'9 jornadas')+'</small></span><i>›</i></button><button class="lobbyMode cupMode" data-act="cup">'+trophyIcon()+'<span><b>Copa</b><small>'+(cup?.state==='active'?'Rival '+(cup.stage+1)+'/5':'5 rivales')+'</small></span><i>›</i></button></div>';
- app.innerHTML='<header class="lobbyTop"><div class="brand"><i class="pokeMark" aria-hidden="true"></i>POKÉ<span>MINI</span></div><button data-act="help" aria-label="Cómo jugar">?</button></header>'+storageNotice()+'<section class="lobby"><button class="lobbyRank" data-act="ranked" aria-label="Progreso de copas, '+q.trophies+' copas, Elo '+q.rating+'">'+trophyIcon()+'<span><strong>'+q.trophies+' <small>copas</small></strong><span>'+esc(a.name)+'</span></span><span class="rankMiniElo"><b>Elo '+q.rating+'</b><small>Progreso ›</small></span></button><section class="lobbyStage '+sceneTheme+'" aria-label="Tu capitán '+esc(h1)+'"><div class="stageName"><small>ARENA '+String(a.index+1).padStart(2,'0')+'</small><b>'+esc(a.name)+'</b></div>' +arenaArt(sceneTheme)+ '<span class="stageHalo"></span>'+img(featured[0]||'Scyther','stageFighter left')+img(featured[1]||'Greninja','stageFighter right')+img(h1,'stageFighter captain')+'<div class="stageBase"><b>'+esc(h1)+'</b><small>Tu capitán</small></div></section><section class="lobbyPlay"><div class="lobbyPlayHeading"><div><h1>'+label+'</h1><p>'+style+'</p></div><small>IA local</small></div>'+(active?'<button class="lobbyBattle" data-act="rankStart" data-n="own">'+lobbyIcon('play')+'<span><b>Continuar partida</b><small>Tu progreso está guardado</small></span><i>›</i></button>':'<div class="lobbyActions"><button class="lobbyBattle" data-act="rankStart" data-n="own" aria-label="Jugar partida rápida con mi mazo">'+lobbyIcon('play')+'<span><b>Mi mazo</b><small>Jugar</small></span></button><button class="lobbyRandom" data-act="rankStart" data-n="random" aria-label="Jugar partida rápida con mazo aleatorio">'+lobbyIcon('shuffle')+'<span><b>Aleatorio</b><small>Jugar</small></span></button></div>')+'</section><button class="lobbyDeck" data-act="deck" data-n="1" aria-label="Editar mi mazo y capitán"><div><b>Mi mazo</b><small>Editar ›</small></div><span class="lobbyMiniRow">'+deck1.map(n=>img(n)).join('')+'</span></button>'+modes+'<div class="lobbyUtility"><button data-act="daily">'+lobbyIcon('calendar')+'<span><b>Reto diario</b><small>'+(dc.best?'Hoy · '+dc.best+'/3 medallas':'Un reto por día')+'</small></span><i>›</i></button><button data-act="custom">'+lobbyIcon('swords')+'<span><b>Combate personalizado</b><small>'+(customActive?'Ronda '+g.round+' guardada':'Reglas y rival a elegir')+'</small></span><i>›</i></button></div><nav class="lobbyTools" aria-label="Más opciones"><button data-act="academy">'+lobbyIcon('book')+'<b>Academia</b><small>'+academyDone.length+'/'+E.academyLessons.length+'</small></button><button data-act="dex">'+lobbyIcon('cards')+'<b>Pokédex</b><small>16 Pokémon</small></button><button data-act="stats">'+lobbyIcon('medal')+'<b>Estadísticas</b><small>Tu trayectoria</small></button></nav><p class="footnote">Proyecto fan no oficial · Versión 12.3</p></section>';window.scrollTo(0,0)
+ app.innerHTML='<header class="lobbyTop"><div class="brand"><i class="pokeMark" aria-hidden="true"></i>POKÉ<span>MINI</span></div><button data-act="help" aria-label="Cómo jugar">?</button></header>'+storageNotice()+'<section class="lobby"><button class="lobbyRank" data-act="ranked" aria-label="Progreso de copas, '+q.trophies+' copas, Elo '+q.rating+'">'+trophyIcon()+'<span><strong>'+q.trophies+' <small>copas</small></strong><span>'+esc(a.name)+'</span></span><span class="rankMiniElo"><b>Elo '+q.rating+'</b><small>Progreso ›</small></span></button><section class="lobbyStage '+sceneTheme+'" aria-label="Tu capitán '+esc(h1)+'"><div class="stageName"><small>ARENA '+String(a.index+1).padStart(2,'0')+'</small><b>'+esc(a.name)+'</b></div>' +arenaArt(sceneTheme)+ '<span class="stageHalo"></span>'+img(featured[0]||'Scyther','stageFighter left')+img(featured[1]||'Greninja','stageFighter right')+img(h1,'stageFighter captain')+'<div class="stageBase"><b>'+esc(h1)+'</b><small>Tu capitán</small></div></section><section class="lobbyPlay"><div class="lobbyPlayHeading"><div><h1>'+label+'</h1><p>'+style+'</p></div><small>IA local</small></div>'+(active?'<button class="lobbyBattle" data-act="rankStart" data-n="own">'+lobbyIcon('play')+'<span><b>Continuar partida</b><small>Tu progreso está guardado</small></span><i>›</i></button>':'<div class="lobbyActions"><button class="lobbyBattle" data-act="rankStart" data-n="own" aria-label="Jugar partida rápida con mi mazo">'+lobbyIcon('play')+'<span><b>Mi mazo</b><small>Jugar</small></span></button><button class="lobbyRandom" data-act="rankStart" data-n="random" aria-label="Jugar partida rápida con mazo aleatorio">'+lobbyIcon('shuffle')+'<span><b>Aleatorio</b><small>Jugar</small></span></button></div>')+'</section><button class="lobbyDeck" data-act="deck" data-n="1" aria-label="Editar mi mazo y capitán"><div><b>Mi mazo</b><small>Editar ›</small></div><span class="lobbyMiniRow">'+deck1.map(n=>img(n)).join('')+'</span></button>'+modes+'<div class="lobbyUtility"><button data-act="daily">'+lobbyIcon('calendar')+'<span><b>Reto diario</b><small>'+(dc.best?'Hoy · '+dc.best+'/3 medallas':'Un reto por día')+'</small></span><i>›</i></button><button data-act="custom">'+lobbyIcon('swords')+'<span><b>Combate personalizado</b><small>'+(customActive?'Ronda '+g.round+' guardada':'Reglas y rival a elegir')+'</small></span><i>›</i></button></div><nav class="lobbyTools" aria-label="Más opciones"><button data-act="academy">'+lobbyIcon('book')+'<b>Academia</b><small>'+academyDone.length+'/'+E.academyLessons.length+'</small></button><button data-act="dex">'+lobbyIcon('cards')+'<b>Pokédex</b><small>16 Pokémon</small></button><button data-act="stats">'+lobbyIcon('medal')+'<b>Estadísticas</b><small>Tu trayectoria</small></button></nav><p class="footnote">Proyecto fan no oficial · Versión 12.4</p></section>';window.scrollTo(0,0)
 }
 function customPage(scroll=true){
  syncOutcome();screen='custom';stopTimers();playing=false;
@@ -1399,8 +1413,8 @@ function scoutSnapshot(game){
 function tacticalLine(p){
  const u=p.team.find(x=>x.name===selected);
  if(!u)return '';
- const d=E.units[u.name];
- return '<div class="tacticalLine"><strong>'+esc(u.name)+'</strong><em>'+ (d.hp+u.star*5)+' PS · '+(d.atk+u.star)+' daño</em><i class="reachSwatch" aria-hidden="true"></i> Alcance '+d.range+'</div>';
+ const d=E.unitStats(u.name,u.star,p);
+ return '<div class="tacticalLine"><strong>'+esc(u.name)+'</strong><em>'+ d.hp+' PS · '+d.atk+' daño</em><i class="reachSwatch" aria-hidden="true"></i> Alcance '+d.range+'</div>';
 }
 function scoutButton(fallback){return scoutSnapshot(g)?.length?'<button class="scoutBtn" data-act="scout">Rival anterior</button>':'<span>'+fallback+'</span>'}
 function scoutPage(){
@@ -1414,22 +1428,22 @@ function formationKey(p){return g.seed+':'+g.round+':'+g.active+':'+p.team.map(u
 function rankLoadout(p){return g?.ranked?.format==='bo3'?'<div class="matchDeck"><span><b>'+(g.ranked.source==='random'?'Mazo aleatorio':'Mi mazo')+'</b><small>Rival oculto · Elo '+g.ranked.opponent.rating+'</small></span><div>'+p.deck.map(n=>'<button data-act="inspect" data-n="'+n+'" aria-label="Ficha en mazo de '+n+'">'+img(n)+'</button>').join('')+'</div></div>':''}
 
 function shopState(p,n){
- const u=E.units[n],mine=p.team.find(x=>x.name===n),allowed=E.canBuy(p,n);
- let reason=mine&&mine.star>=2?'★ Máximo':!mine&&p.team.length>=6?'Equipo lleno':p.energy<u.cost?'Faltan '+(u.cost-p.energy)+' ✦':null;
- return {allowed,reason,label:reason||(mine?'Mejora ★'+(mine.star+1):u.role),cost:u.cost,
+ const u=E.units[n],mine=p.team.find(x=>x.name===n),allowed=E.canBuy(p,n),cost=E.price(p,n),bonus=E.starBonus(p);
+ let reason=mine&&mine.star>=2?'★ Máximo':!mine&&p.team.length>=6?'Equipo lleno':p.energy<cost?'Faltan '+(cost-p.energy)+' ✦':null;
+ return {allowed,reason,label:reason||(mine?'Mejora ★'+(mine.star+1):u.role),cost,
   upgrade:!!mine&&mine.star<2,nextStar:mine&&mine.star<2?mine.star+1:null,
-  hpGain:mine?mine.star<2?5:0:u.hp,atkGain:mine?mine.star<2?1:0:u.atk,slotsGain:mine?0:1};
+  hpGain:mine?mine.star<2?bonus.hp:0:u.hp,atkGain:mine?mine.star<2?bonus.atk:0:u.atk,slotsGain:mine?0:1};
 
 }
 // Display only: compare known legal purchase effects, never reveal the next roll.
 function shopRerollState(p){
  const remaining=Math.max(0,2-p.rerolls),allowed=remaining>0&&p.energy>=1,after=Math.max(0,p.energy-1);
  const pool=p.deck||E.minis;
- const possible=allowed&&pool.some(n=>{const mine=p.team.find(x=>x.name===n);return E.units[n].cost<=after&&(mine?mine.star<2:p.team.length<6)});
+ const possible=allowed&&pool.some(n=>{const mine=p.team.find(x=>x.name===n);return E.price(p,n)<=after&&(mine?mine.star<2:p.team.length<6)});
  return {remaining,allowed,after,possible,reason:remaining===0?'Sin renovaciones':p.energy<1?'Sin cristales':null};
 }
 function shopCoachText(p,coaching){
- if(coaching.name)return coaching.reason+(p.team.length<4&&p.offers.some(n=>E.canBuy(p,n)&&!p.team.some(t=>t.name===n))?' Prioriza ampliar el equipo al principio.':'');
+ if(coaching.name)return coaching.reason+(p.balanceVersion!==E.BALANCE&&p.team.length<4&&p.offers.some(n=>E.canBuy(p,n)&&!p.team.some(t=>t.name===n))?' Prioriza ampliar el equipo al principio.':'');
  const r=shopRerollState(p);
  if(r.possible)return 'Puedes renovar por 1 ✦; quedarían '+r.after+'. No garantiza una compra.';
  if(r.allowed)return 'Renovar ahora no permite comprar. Guarda tus cristales.';
@@ -1465,7 +1479,7 @@ function firstGuideHTML(step){
  return '<div class="firstGuide" role="status"><span class="firstGuideStep">'+step.step+'/3</span><span><b>'+esc(step.title)+'</b><small>'+esc(step.text)+'</small></span><button data-act="dismissFirstGuide" aria-label="Ocultar ayuda inicial" title="Ocultar ayuda inicial">×</button></div>';
 }
 function prep(){screen='prep';if(g.matchType==='budget'&&!g.cup)return prepBudget();let p=g.teams[g.active];let coaching=E.tacticalAdvice(p),canUndo=formationUndo?.key===formationKey(p),firstGuide=firstBattleStep(g,p,E.rankedProfile(profile),selected,firstGuideDismissed),roll=shopRerollState(p);let pieces=p.team.map(u=>({...u,y:u.y+3}));let note=selected?'<b>'+selected+':</b> toca una casilla libre o intercambia con otro Pokémon.':preview?'<b>'+preview+' · '+E.units[preview].power+'</b> '+E.units[preview].desc:'Toca un Pokémon para moverlo. Compra otro para añadirlo o subirlo de estrella.';
-app.innerHTML=headBar()+score()+'<section class="arena '+(visualBattleTheme(g)||g.arena||'')+(visualBattleTheme(g)?' themedArena':'')+'">'+arenaDecoration(visualBattleTheme(g))+(g.cup?'<span class="arenaName">'+E.cupRivals(cup)[g.cup.stage].arena+'</span>':'')+board(pieces,true)+'<p class="phasebar">'+(g.mode==='local'?'Jugador '+(g.active+1)+' ·':'')+' '+(g.ranked?.format==='bo3'?esc(g.ranked.arena)+' · formación oculta':'PREPARACIÓN · formación oculta')+'</p>'+tacticalLine(p)+'<div class="formationTools">'+scoutButton('▲ Frente &nbsp;·&nbsp; ▼ Retaguardia')+'<button data-act="arrangeTeam" aria-label="Ordenar formación">Ordenar formación</button>'+(canUndo?'<button data-act="undoFormation" aria-label="Deshacer formación">↶</button>':'')+'</div></section><section class="shop"><div class="shophead"><strong>Tienda'+shopCapacity(p)+'</strong><span class="energy">'+p.energy+'</span><button class="reroll shopRoll" data-act="reroll" aria-label="'+esc(roll.reason||'Renovar por 1 cristal; quedan '+roll.remaining+' renovaciones y '+roll.after+' cristales después')+'" '+(!roll.allowed?'disabled':'')+'><b>↻ 1 ✦</b><small>'+roll.remaining+' restantes</small></button></div>'+rankLoadout(p)+firstGuideHTML(firstGuide)+'<div class="offer">'+p.offers.map(n=>{let st=shopState(p,n);return '<div class="shopslot"><button aria-label="Ver ficha de '+n+'" title="'+E.units[n].role+' · '+E.units[n].range+' alcance" class="infoPin" data-act="inspect" data-n="'+n+'">i</button><button class="stock '+(coaching.name===n?'recommended':'')+'" data-act="buy" data-n="'+n+'" '+(!st.allowed?'disabled':'')+'><em>'+st.cost+'</em>'+img(n)+n+shopCardSubtitle(p,n,st)+'</button></div>'}).join('')+Array.from({length:4-p.offers.length},()=>'<span class="stock blank">✓</span>').join('')+'</div>'+(firstGuide?'':'<div class="coachLine">'+(coaching.name?'<b>Consejo · '+esc(coaching.name)+'</b> · ':'')+esc(shopCoachText(p,coaching))+'</div>')+'<div class="stats">'+note+'</div></section><div class="dock"><button class="action" data-act="fight">'+(g.mode==='local'&&g.active===0?'LISTO · PASAR TURNO':'¡COMBATIR!')+'</button></div>'
+app.innerHTML=headBar()+score()+'<section class="arena '+(visualBattleTheme(g)||g.arena||'')+(visualBattleTheme(g)?' themedArena':'')+'">'+arenaDecoration(visualBattleTheme(g))+(g.cup?'<span class="arenaName">'+E.cupRivals(cup)[g.cup.stage].arena+'</span>':'')+board(pieces,true)+'<p class="phasebar">'+(g.mode==='local'?'Jugador '+(g.active+1)+' ·':'')+' '+(g.ranked?.format==='bo3'?esc(g.ranked.arena)+' · formación oculta':'PREPARACIÓN · formación oculta')+'</p>'+tacticalLine(p)+'<div class="formationTools">'+scoutButton('▲ Frente &nbsp;·&nbsp; ▼ Retaguardia')+'<button data-act="arrangeTeam" aria-label="Ordenar formación">Ordenar formación</button>'+(canUndo?'<button data-act="undoFormation" aria-label="Deshacer formación">↶</button>':'')+'</div></section><section class="shop"><div class="shophead"><strong>Tienda'+shopCapacity(p)+(p.balanceVersion===E.BALANCE?'<small class="starRule" title="Cada estrella: +8 PS y +2 daño">★ 1 ✦</small>':'')+'</strong><span class="energy">'+p.energy+'</span><button class="reroll shopRoll" data-act="reroll" aria-label="'+esc(roll.reason||'Renovar por 1 cristal; quedan '+roll.remaining+' renovaciones y '+roll.after+' cristales después')+'" '+(!roll.allowed?'disabled':'')+'><b>↻ 1 ✦</b><small>'+roll.remaining+' restantes</small></button></div>'+rankLoadout(p)+firstGuideHTML(firstGuide)+'<div class="offer">'+p.offers.map(n=>{let st=shopState(p,n);return '<div class="shopslot"><button aria-label="Ver ficha de '+n+'" title="'+E.units[n].role+' · '+E.units[n].range+' alcance" class="infoPin" data-act="inspect" data-n="'+n+'">i</button><button class="stock '+(coaching.name===n?'recommended':'')+'" data-act="buy" data-n="'+n+'" '+(!st.allowed?'disabled':'')+'><em>'+st.cost+'</em>'+img(n)+n+shopCardSubtitle(p,n,st)+'</button></div>'}).join('')+Array.from({length:4-p.offers.length},()=>'<span class="stock blank">✓</span>').join('')+'</div>'+(firstGuide?'':'<div class="coachLine">'+(coaching.name?'<b>Consejo · '+esc(coaching.name)+'</b> · ':'')+esc(shopCoachText(p,coaching))+'</div>')+'<div class="stats">'+note+'</div></section><div class="dock"><button class="action" data-act="fight">'+(g.mode==='local'&&g.active===0?'LISTO · PASAR TURNO':'¡COMBATIR!')+'</button></div>'
 }
 function prepBudget(){
  const p=g.teams[g.active],cost=E.budgetCost(p),ready=E.budgetReady(p),canUndo=formationUndo?.key===formationKey(p);
@@ -1477,7 +1491,7 @@ function prepBudget(){
  app.innerHTML=headBar()+score()+'<section class="arena budgetArena"><div class="budgetBanner"><b>'+(g.daily?'RETO · 10 CRISTALES':'ARENA · 10 CRISTALES')+'</b><span>'+cost+'/10 · '+(p.team.length-1)+'/4 minis</span></div><div class="budgetMeter">'+bar+'</div>'+board(pieces,true)+'<p class="phasebar">▲ Frente · ▼ Retaguardia</p>'+tacticalLine(p)+'<div class="formationTools">'+scoutButton(g.daily?'Una sola batalla':'Sin ingresos entre rondas')+'<button data-act="arrangeTeam">Ordenar formación</button>'+(canUndo?'<button data-act="undoFormation" aria-label="Deshacer formación">↶</button>':'')+'</div></section><section class="budgetShop"><div class="budgetShopHead"><b>Tu selección</b><button class="budgetDex" data-act="dex">Habilidades ›</button><span>✦ '+p.energy+' libres</span></div><div class="budgetGrid">'+opts+'</div><button class="budgetComplete" data-act="budgetComplete" '+(ready||!E.budgetCompletion(p)?.length?'disabled':'')+'>Completar equipo</button><p class="budgetHint">'+esc(E.budgetAdvice(p))+'</p></section><div class="dock"><button class="action" data-act="fight" '+(ready?'':'disabled')+'>'+(ready?(g.mode==='local'&&g.active===0?'LISTO · PASAR TURNO':'¡COMBATIR!'):'COMPLETA LOS 10 CRISTALES')+'</button></div>'
 }
 function handoff(){screen='handoff';app.innerHTML=headBar()+score()+'<div class="shield"><div style="font-size:55px">✦</div><h2>Jugador 2</h2><p>Pasa el móvil. La formación del jugador 1 queda oculta.</p><button class="action" data-act="handoff">Estoy listo</button></div>'}
-function startMatch(){if(g&&g.winner===null&&!confirm('¿Empezar una partida nueva? La partida actual se sustituirá.'))return;let enemyDeck=mode==="local"?deck2:(h2==="Gardevoir"?E.decks.control:h2==="Lucario"?E.decks.assault:E.decks.balanced);g=E.fresh(h1,h2,Math.floor(Math.random()*4294967296),deck1,enemyDeck);g.mode=mode;g.matchType=matchStyle;if(matchStyle==='budget')E.initBudgetGame(g);g.difficulty=difficulty;selected=null;preview=null;save();prep()}
+function startMatch(){if(g&&g.winner===null&&!confirm('¿Empezar una partida nueva? La partida actual se sustituirá.'))return;let enemyDeck=mode==="local"?deck2:(h2==="Gardevoir"?E.decks.control:h2==="Lucario"?E.decks.assault:E.decks.balanced);g=E.fresh(h1,h2,Math.floor(Math.random()*4294967296),deck1,enemyDeck);g.mode=mode;g.matchType=matchStyle;if(matchStyle==='budget')E.initBudgetGame(g);else E.enableBalance(g);g.difficulty=difficulty;selected=null;preview=null;save();prep()}
 function fight(){if(g.phase!=='prep'||(g.matchType==='budget'&&!g.cup&&!E.budgetReady(g.teams[g.active])))return;formationUndo=null;if(g.mode==='local'&&g.active===0){g.active=1;g.phase='handoff';save();selected=null;preview=null;handoff();return}
 if(g.mode==='ai'&&!g.daily){let seed=(g.seed+g.round*191)>>>0||1;if(g.matchType==='budget'&&!g.cup)E.aiBudget(g.teams[1],g.previousEnemy||null,g.difficulty,seed);else if(g.league)E.rankedAI(g.teams[1],g.previousEnemy||null,g.league.style,seed);else if(g.ranked)E.rankedAI(g.teams[1],g.previousEnemy||null,g.ranked.opponent.style,seed);else E.ai(g.teams[1],g.previousEnemy||null,g.difficulty,seed)}
 g.previousEnemy=E.clone(g.teams[0]);let out=E.battle(g.teams,(g.seed+g.round*1237)>>>0,true);PMStats.round(g,out);E.settle(g,out);if(g.winner!==null&&g.statsTrace)g.statsTrace.at=Date.now();save();syncOutcome();frame=0;focusCue=-1;autoSlice=0;playbackCache=null;hitStamp=null;playing=true;viewBattle();schedule()}
@@ -1664,7 +1678,7 @@ function leaguePage(scroll=true){
  const next=active?'<div class="leagueNext"><span>PRÓXIMO RIVAL</span><div>'+img(op.hero)+'<section><b>'+esc(op.name)+'</b><small>Elo '+op.rating+' · '+E.rankStyles[op.style]+'</small></section><strong>J'+(c.week+1)+'</strong></div><button class="action leagueCTA" data-act="leagueStart">'+(leagueGame?.winner===null&&leagueGame.league.id===c.id&&leagueGame.league.week===c.week?'CONTINUAR JORNADA':'JUGAR JORNADA')+'</button></div>':'<div class="leagueNext"><span>NUEVA TEMPORADA</span><div>'+img(h1)+'<section><b>'+esc(h1)+' · tu capitán</b><small>Escuadrón fijo durante las nueve jornadas.</small></section></div><div class="choices leagueLevels">'+E.leagueLevels.map((x,i)=>'<button data-act="leagueLevel" data-n="'+i+'" class="pick '+(leagueLevel===i?'sel':'')+'" aria-pressed="'+(leagueLevel===i)+'">'+x.label+'</button>').join('')+'</div><button class="action leagueCTA" data-act="leagueNew">INICIAR TEMPORADA</button></div>';
  app.innerHTML=headBar()+banner+next+(c?'<div class="leagueTabs"><button data-act="leagueTab" data-n="table" class="'+(leagueTab==='table'?'on':'')+'" aria-pressed="'+(leagueTab==='table')+'">Clasificación</button><button data-act="leagueTab" data-n="schedule" class="'+(leagueTab==='schedule'?'on':'')+'" aria-pressed="'+(leagueTab==='schedule')+'">Calendario</button></div><section class="leagueContent">'+(leagueTab==='table'?leagueStandings(c):leagueFixtures(c))+'</section>':'<p class="leagueHow">Cada jornada juegas un duelo real. Los otros cuatro encuentros se simulan con el mismo motor y todos actualizan su propio Elo. La liga no altera tu escalera de copas.</p>')+(q.hall.length?'<section class="leagueHall"><h3>Temporadas anteriores</h3>'+q.hall.slice(0,4).map(x=>'<div><b>'+E.leagueLevels[x.level].label+' · '+x.place+'º'+(x.shared?' compartido':'')+'</b><small>'+x.points+' pts · Elo '+x.rating+'</small></div>').join('')+'</section>':'')+'<button class="flat leagueBack" data-act="home">Volver al menú</button>';if(scroll)window.scrollTo(0,0)
 }
-function leagueNewUI(){let c=E.leagueNew(profile,Math.floor(Math.random()*4294967296),h1,deck1,leagueLevel);if(!c)return leaguePage();leagueWeek=null;leagueTab='table';persistProfile();leaguePage()}
+function leagueNewUI(){let c=E.leagueNew(profile,Math.floor(Math.random()*4294967296),h1,deck1,leagueLevel,E.BALANCE);if(!c)return leaguePage();leagueWeek=null;leagueTab='table';persistProfile();leaguePage()}
 function leagueStart(){
  const c=E.leagueProfile(profile).current;if(!c||c.state!=='active')return leaguePage();leagueMain=g;g=leagueGame?.winner===null&&leagueGame.league.id===c.id&&leagueGame.league.week===c.week?leagueGame:E.leagueGame(c);
  if(!g){g=leagueMain;leagueMain=null;return leaguePage()}save();if(g.league.ready)resume();else leagueReady();window.scrollTo(0,0)
@@ -1727,7 +1741,7 @@ function rankedPage(){
 }
 function rankedStart(source='own'){
  if(g?.ranked)return resume();const q=reconcileRank();if(rankedGame?.winner===null&&rankedGame.ranked.seq<=q.matches)rankedGame=null;backupRank();rankedMain=g;
- g=rankedGame?.winner===null?rankedGame:E.newRankedQuick(profile,Math.floor(Math.random()*4294967296),h1,deck1,source==='random'?'random':'own');
+ g=rankedGame?.winner===null?rankedGame:E.newRankedQuick(profile,Math.floor(Math.random()*4294967296),h1,deck1,source==='random'?'random':'own',E.BALANCE);
  if(!g){g=rankedMain;rankedMain=null;return menu()}g.ranked.ready=true;save();resume();window.scrollTo(0,0)
 }
 function rankedResult(){
@@ -1762,7 +1776,7 @@ function leaveCup(){syncOutcome();save();stopTimers();playing=false;g=cupMain;cu
 function cupPage(){if(g?.cup)leaveCup();syncOutcome();screen='cup';stopTimers();playing=false;let ongoing=cup?.state==='active',heading=ongoing?'Copa en curso':cup?.state==='won'?'¡Campeón de la copa!':cup?.state==='lost'?'Copa terminada':'Copa PokéMini';let subtitle=ongoing?['Fácil','Normal','Difícil'][cup.level]+' · '+cup.stage+' de 5 victorias · '+(cup.lives||0)+' revanchas':cup?.state==='won'?'Cinco victorias. Trofeo conseguido.':cup?.state==='lost'?'Puedes volver a competir con otro escuadrón.':'Cinco rivales · dos revanchas · escuadrones variables.';app.innerHTML=headBar()+'<section class="cupTop"><h2>🏆 '+heading+'</h2><p>'+subtitle+'</p></section><div class="cupSteps">'+E.cupRivals(ongoing||cup?.state==='won'||cup?.state==='lost'?cup:null).map((r,i)=>{let item=cup?.results?.[i],active=ongoing&&i===cup.stage;return '<div class="cupStage '+(active?'active ':item?.won?'done':'')+'"><i class="pin"></i>'+img(r.hero)+'<div><strong>'+r.name+' '+(active?'<span class="cupBadge">SIGUIENTE</span>':'')+'</strong><small>'+r.arena+' · '+r.hero+(cup?.rules===8?' · '+({balanced:'Equilibrado',assault:'Asalto',control:'Control',elemental:'Elemental'}[r.deck]||'')+' · '+['Fácil','Normal','Difícil'][E.cupDifficulty(cup,i)]:'')+'</small></div><b class="medal">'+(item?(item.won?'✓ ':item.retry?'↻ ':'✕ ')+item.score.join('–'):(i+1)+'/5')+'</b></div>'}).join('')+'</div><div class="dock">'+(!ongoing?'<div class="choices">'+['Fácil','Normal','Difícil'].map((x,i)=>'<button data-act="cuplevel" data-n="'+i+'" class="pick '+(cupLevel===i?'sel':'')+'">'+x+'</button>').join('')+'</div>':'')+'<p class="hint">'+(ongoing?'Tu equipo permanece fijo; los rivales y sus escuadrones están anunciados.':'Capitán actual: '+h1+' · con tu escuadrón guardado.')+'</p><button class="action" data-act="'+(ongoing?'cupcontinue':'cupnew')+'">'+(ongoing?(cup.results[cup.stage]?.retry?'REINTENTAR COMBATE':'SIGUIENTE COMBATE'):'EMPEZAR COPA')+'</button><button class="flat" data-act="home">Volver</button></div>'}
 function cupStart(isNew){
  if(g?.cup)leaveCup();
- if(isNew){cup=E.newCup(Math.floor(Math.random()*4294967296),h1,deck1,cupLevel);persistProfile()}
+ if(isNew){cup=E.newCup(Math.floor(Math.random()*4294967296),h1,deck1,cupLevel,E.BALANCE);persistProfile()}
  if(!cup||cup.state!=='active')return cupPage();cupMain=g;
  if(cupGame&&cupGame.winner===null&&cupGame.cup?.id===cup.id&&cupGame.cup.stage===cup.stage&&cupGame.cup.attempt===(cup.attempt||0))g=cupGame;
  else g=E.cupGame(cup);
@@ -1811,13 +1825,13 @@ Crobat:['impact','Golpe rápido','Cada 3 ataques · +3 daño','Ataca cada pulso 
 Lapras:['control','Daño y retraso','Cada 3 ataques · +3 daño y retraso','El impacto especial retrasa al objetivo un pulso.'],
 Umbreon:['self','Curación propia','Cada 3 ataques · +4 PS','Recupera sus propios PS durante el combate.']
 };
-function cardStats(n,star=0){const u=E.units[n];return {hp:u.hp+star*5,atk:u.atk+star,range:u.range,rate:u.rate}}
+function cardStats(n,star=0,p=null){return E.unitStats(n,star,p)}
 function cardRange(r){let cells='';for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){let d=Math.abs(x)+Math.abs(y);cells+='<i class="'+(d===0?'center':d<=r?'in':'out')+'"></i>'}return '<span class="cardRange" aria-hidden="true">'+cells+'</span>'}
 function cardFilter(n,k){const u=E.units[n],t=TACTICAL_CARD[n][0];return k==='all'||k==='new'&&NEW_MINIS.includes(n)||k==='hero'&&!u.cost||k==='front'&&u.range===1||k==='back'&&u.range>1||k==='heal'&&(t==='heal'||t==='self')||k==='control'&&t==='control'||k==='area'&&t==='area'}
 function cardTag(n){let t=TACTICAL_CARD[n];return '<span class="tactTag '+t[0]+'">'+t[1]+'</span>'}
 function cardQuickStats(n,star=0){let v=cardStats(n,star);return '<span class="quickStats" aria-label="'+v.hp+' PS, '+v.atk+' daño, '+v.range+' alcance"><span>♥ '+v.hp+'</span><span>⚔ '+v.atk+'</span><span>◎ '+v.range+'</span></span>'}
 function dex(){if(screen!=='dex'){dexBack=screen;dexOrigin={act:document.activeElement?.dataset?.act,n:document.activeElement?.dataset?.n,y:window.scrollY||0}}screen='dex';let types=[['all','Todos'],['hero','Capitanes'],['front','Cercano'],['back','Distancia'],['heal','Curación'],['control','Control'],['area','Área / doble'],['new','Nuevos']];let items=Object.entries(E.units).filter(([n])=>cardFilter(n,filter));app.innerHTML=headBar()+'<section class="dexhero"><h2>Pokédex de arena</h2><p>♥ PS · ⚔ Daño base · ◎ Alcance</p></section><div class="filters dexFilters" aria-label="Filtrar Pokémon">'+types.map(([k,t])=>'<button data-act="filter" data-n="'+k+'" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'sel':'')+'">'+t+'</button>').join('')+'</div><div class="dexCount">'+items.length+' Pokémon</div><div class="dexList">'+items.map(([n,u])=>'<button class="dexRow" data-act="inspect" data-n="'+n+'" aria-label="Ficha de '+n+'">'+img(n)+'<span class="dexIdentity"><strong>'+n+'</strong><small>'+u.role.split(' · ').at(-1)+'</small>'+cardTag(n)+'</span><span class="dexRight"><b>'+(u.cost?'✦ '+u.cost:'♛ Capitán')+'</b>'+cardQuickStats(n)+'</span><span class="dexNext">›</span></button>').join('')+'</div><div class="dock"><button class="action" data-act="dexback">VOLVER</button></div>';window.scrollTo(0,0)}
-function inspect(n){let u=E.units[n];if(!u)return;let d=document.createElement('div'),t=TACTICAL_CARD[n],mine=screen==='prep'?g?.teams?.[g.active]?.team.find(x=>x.name===n):null,star=mine?.star||0,v=cardStats(n,star),next=u.cost&&star<2?cardStats(n,star+1):null,upgrade=mine&&next&&g.matchType!=='budget'?'<div class="upgradeCard"><b>Mejora siguiente · ★ '+(star+1)+'</b><span>'+v.hp+'→'+next.hp+' PS · '+v.atk+'→'+next.atk+' daño · ✦ '+u.cost+'</span></div>':mine?'<div class="upgradeCard"><b>'+(!u.cost?'Capitán':star>=2?'Estrellas al máximo':'Arena sin mejoras')+'</b><span>Estadísticas de tu unidad actual</span></div>':'<div class="upgradeCard"><b>Estadísticas base</b><span>'+(!u.cost?'Capitán sin coste':'Cada estrella: +5 PS y +1 daño')+'</span></div>';d.className='sheet tacticalSheet';d.innerHTML='<article aria-label="Ficha de '+n+'"><div class="profile">'+img(n)+'<div><h2>'+n+'</h2><small>'+u.role+' · '+(u.cost?'✦ '+u.cost:'♛ Gratis')+(star?' · ★ '+star:'')+'</small>'+cardTag(n)+'</div><button class="closeCard" data-act="close" aria-label="Cerrar ficha">×</button></div><div class="cardNumbers"><div><small>PS</small><strong>'+v.hp+'</strong></div><div><small>Daño base</small><strong>'+v.atk+'</strong></div><div><small>Ataca cada</small><strong>'+v.rate+'</strong><small>'+(v.rate===1?'pulso':'pulsos')+'</small></div></div><div class="reachCard">'+cardRange(v.range)+'<div><strong>Alcance '+v.range+'</strong><small>Distancia por casillas. Sin diagonales directas.</small></div></div>'+upgrade+'<div class="powerline">'+u.power+'</div><div class="abilityCadence">'+t[2]+'</div><div class="abilityLive">'+abilityPreview(n)+'</div><button class="demoReplay" data-act="demoReplay" data-n="'+n+'">↻ Ver animación</button><p class="abilitydesc">'+t[3]+'</p><button class="action" data-act="close">LISTO</button></article>';openSheet(d)}
+function inspect(n){let u=E.units[n];if(!u)return;let d=document.createElement('div'),t=TACTICAL_CARD[n],side=(screen==='prep'||screen==='dex'&&dexBack==='prep')?g?.teams?.[g.active]:null,mine=side?.team.find(x=>x.name===n),star=mine?.star||0,v=cardStats(n,star,side),next=u.cost&&star<2?cardStats(n,star+1,side):null,upgrade=mine&&next&&g.matchType!=='budget'?'<div class="upgradeCard"><b>Mejora siguiente · ★ '+(star+1)+'</b><span>'+v.hp+'→'+next.hp+' PS · '+v.atk+'→'+next.atk+' daño · ✦ '+E.price(side,n)+'</span></div>':mine?'<div class="upgradeCard"><b>'+(!u.cost?'Capitán':star>=2?'Estrellas al máximo':'Arena sin mejoras')+'</b><span>Estadísticas de tu unidad actual</span></div>':'<div class="upgradeCard"><b>Estadísticas base</b><span>'+(!u.cost?'Capitán sin coste':(side?(side.balanceVersion===E.BALANCE?'Cada estrella: 1 ✦ · +8 PS y +2 daño':'Cada estrella: +5 PS y +1 daño'):'Nuevas partidas: estrella 1 ✦ · +8 PS y +2 daño; reglas clásicas en retos y Academia.'))+'</span></div>';d.className='sheet tacticalSheet';d.innerHTML='<article aria-label="Ficha de '+n+'"><div class="profile">'+img(n)+'<div><h2>'+n+'</h2><small>'+u.role+' · '+(u.cost?'✦ '+u.cost:'♛ Gratis')+(star?' · ★ '+star:'')+'</small>'+cardTag(n)+'</div><button class="closeCard" data-act="close" aria-label="Cerrar ficha">×</button></div><div class="cardNumbers"><div><small>PS</small><strong>'+v.hp+'</strong></div><div><small>Daño base</small><strong>'+v.atk+'</strong></div><div><small>Ataca cada</small><strong>'+v.rate+'</strong><small>'+(v.rate===1?'pulso':'pulsos')+'</small></div></div><div class="reachCard">'+cardRange(v.range)+'<div><strong>Alcance '+v.range+'</strong><small>Distancia por casillas. Sin diagonales directas.</small></div></div>'+upgrade+'<div class="powerline">'+u.power+'</div><div class="abilityCadence">'+t[2]+'</div><div class="abilityLive">'+abilityPreview(n)+'</div><button class="demoReplay" data-act="demoReplay" data-n="'+n+'">↻ Ver animación</button><p class="abilitydesc">'+t[3]+'</p><button class="action" data-act="close">LISTO</button></article>';openSheet(d)}
 
 function dexReturn(){
  const target=dexBack,origin=dexOrigin;dexOrigin=null;
@@ -1865,7 +1879,7 @@ function rules(){
  if(document.querySelector('.sheet')){closeSheet();return}
  const v=currentRules(),d=document.createElement('div');d.className='sheet rulesSheet';
  const first=v.academy?'Elige una de dos formaciones':v.budget?'Elige 10 cristales exactos':'Compra con cristales';
- const sub=v.academy?'Compara ambas decisiones en el mismo combate.':v.budget?'Sin ingresos entre rondas. Puedes cambiar los minis.':'6 por ronda · repetir Pokémon sube una estrella.';
+ const sub=v.academy?'Compara ambas decisiones en el mismo combate.':v.budget?'Sin ingresos entre rondas. Puedes cambiar los minis.':'6 por ronda · repetir Pokémon sube una estrella'+(g?.balanceVersion===E.BALANCE?' por 1 cristal.':'.');
  const goal=v.wins===1?'Gana una ronda.':'Primero en ganar '+v.wins+' rondas.';
  d.innerHTML='<article><h2>En tres pasos</h2><div class="rulesart">'+img('Lucario')+'<b>VS</b>'+img('Swampert')+'</div><div class="howrow"><span class="howstep">1</span><div>'+first+'<small>'+sub+'</small></div></div><div class="howrow"><span class="howstep">2</span><div>Coloca tu equipo<small>Tanques delante, tiradores detrás. Consulta el alcance o usa Ordenar formación.</small></div></div><div class="howrow"><span class="howstep">3</span><div>¡Combate automático!<small>'+goal+' Máximo '+v.limit+' '+(v.limit===1?'ronda':'rondas')+'.</small></div></div><button class="action" data-act="close">ENTENDIDO</button>'+(screen==='dex'?'':'<button class="flat" data-act="dex">Abrir Pokédex</button>')+'</article>';openSheet(d)
 }
@@ -1873,7 +1887,7 @@ app.addEventListener('click',ev=>{let b=ev.target.closest('[data-act]');if(!b||b
  const scene=E.battleScene(g.last.frames,frame),parts=plan(scene.cues),step=E.resumeReplayCursor(frame,autoSlice,parts.length,g.last.frames.length-1);
  if(step.frame!==frame){playbackCache=null;hitStamp=null;}
  frame=step.frame;autoSlice=step.slice;playing=step.playing;focusCue=-1;
- }viewBattle();schedule()}else if(a==='skip'&&screen==='battle'){playing=false;stopTimers();frame=g.last.frames.length-1;focusCue=-1;autoSlice=-1;playbackCache=null;hitStamp=null;viewBattle()}else if(a==='next'){if(E.nextRound(g)){selected=null;preview=null;save();prep()}}else if(a==='finish')result();else if(a==='rematch'){let previous=g,seed=Math.floor(Math.random()*4294967296);g=E.fresh(previous.teams[0].hero,previous.teams[1].hero,seed,previous.teams[0].deck,previous.teams[1].deck);g.mode=previous.mode;g.matchType=['quick','budget'].includes(previous.matchType)?previous.matchType:'classic';g.difficulty=previous.difficulty;if(g.matchType==='budget')E.initBudgetGame(g);selected=null;preview=null;save();prep();}});
+ }viewBattle();schedule()}else if(a==='skip'&&screen==='battle'){playing=false;stopTimers();frame=g.last.frames.length-1;focusCue=-1;autoSlice=-1;playbackCache=null;hitStamp=null;viewBattle()}else if(a==='next'){if(E.nextRound(g)){selected=null;preview=null;save();prep()}}else if(a==='finish')result();else if(a==='rematch'){let previous=g,seed=Math.floor(Math.random()*4294967296);g=E.fresh(previous.teams[0].hero,previous.teams[1].hero,seed,previous.teams[0].deck,previous.teams[1].deck);g.mode=previous.mode;g.matchType=['quick','budget'].includes(previous.matchType)?previous.matchType:'classic';g.difficulty=previous.difficulty;if(g.matchType==='budget')E.initBudgetGame(g);else E.enableBalance(g);selected=null;preview=null;save();prep();}});
 app.addEventListener('keydown',sheetKeys);
 app.addEventListener('change',ev=>{if(ev.target.matches?.('[data-replay-seek]'))jumpMoment(+ev.target.value,true);if(ev.target.matches?.('[data-stats-mode]')){statsFilter=Object.hasOwn(PMStats.MODE,ev.target.value)?ev.target.value:'all';if(statsFilter==='local')statsDifficulty='all';statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-mode]')?.focus({preventScroll:true})}if(ev.target.matches?.('[data-stats-difficulty]')){statsDifficulty=['0','1','2','3','4'].includes(ev.target.value)?ev.target.value:'all';statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-difficulty]')?.focus({preventScroll:true})}});
 menu();})();

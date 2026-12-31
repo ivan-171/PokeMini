@@ -13,11 +13,12 @@ for(const [name,u] of Object.entries(E.units)){
  a.equal(v.hp,u.hp+star*5);a.equal(v.atk,u.atk+star);a.equal(v.range,u.range);a.equal(v.rate,u.rate);
  const actual=E.battle([{team:[{name,star,x:2,y:0}]},{team:[{name:'Snorlax',star:2,x:2,y:0}]}],199,true).frames[0].units[0];
  a.equal(v.hp,actual.max);tested++;
+ const side={balanceVersion:E.BALANCE};const modern=c.cardStats(name,star,side);a.equal(modern.hp,u.hp+star*8);a.equal(modern.atk,u.atk+star*2);a.equal(modern.hp,E.battle([{...side,team:[{name,star,x:2,y:0}]},{...side,team:[{name:'Snorlax',star:2,x:2,y:0}]}],199,true).frames[0].units[0].max);tested++;
  }
  a(c.cardFilter(name,'front')=== (u.range===1));a(c.cardFilter(name,'back')=== (u.range>1));a(c.cardFilter(name,'heal')===['self','heal'].includes(kind));a(c.cardFilter(name,'control')===(kind==='control'));a(c.cardFilter(name,'area')===(kind==='area'));
  let html=c.cardRange(u.range);a.equal((html.match(/class="in"/g)||[]).length,2*u.range*(u.range+1));a.equal((html.match(/class="center"/g)||[]).length,1);
 }
-a(s.includes("screen==='prep'?g?.teams?.[g.active]?.team.find"));a(s.includes("g.matchType!=='budget'"));a(s.includes("esc(st.reason||p.team.some(x=>x.name===n)?st.label:TACTICAL_CARD[n][1])"));
+a(s.includes("screen==='prep'||screen==='dex'&&dexBack==='prep'"));a(s.includes("mine=side?.team.find"));a(s.includes("g.matchType!=='budget'"));a(s.includes("esc(st.reason||p.team.some(x=>x.name===n)?st.label:TACTICAL_CARD[n][1])"));
 const crypto=require('node:crypto');
 const keys=x=>[...x.matchAll(/['"]pokemini-[a-zA-Z0-9-]+['"]/g)].map(m=>m[0]).filter(k=>!k.includes('pokemini-first-guide-v120')&&!k.includes('pokemini-stats-v122')).sort();
 a.equal(crypto.createHash('sha256').update(JSON.stringify(keys(s))).digest('hex'),'eee726b73136dd4ff46605cd9359a7a9f5777b7eebefc6f9db616bf33fb1d450');
