@@ -1,0 +1,3 @@
+rank simultaneous starts { a: 3213022043, b: 1870133138, same: false, blocked: false }
+custom stale purchase { first: 'Greninja', second: 'Sylveon', same: false, blocked: false }
+cross-mode profile lost league true
