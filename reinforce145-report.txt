@@ -1,0 +1,12 @@
+Difficulty 0 paired seeds 360
+none win 0.6611111111111111 difference_pp 0.0 CI_pp [0.0, 0.0] extra purchases 0.0 assists 0.0 final balance 6.1819444444444445
+first win 0.6611111111111111 difference_pp 0.0 CI_pp [0.0, 0.0] extra purchases 0.0 assists 0.0 final balance 6.1819444444444445
+every win 0.9888888888888889 difference_pp 32.77777777777778 CI_pp [28.19, 37.5] extra purchases 2.683333333333333 assists 1.9708333333333334 final balance 1.1666666666666667
+Difficulty 1 paired seeds 360
+none win 0.03611111111111111 difference_pp 0.0 CI_pp [0.0, 0.0] extra purchases 0.0 assists 0.0 final balance 6.468055555555556
+first win 0.03611111111111111 difference_pp 0.0 CI_pp [0.0, 0.0] extra purchases 0.0 assists 0.0 final balance 6.468055555555556
+every win 0.6479166666666667 difference_pp 61.18055555555556 CI_pp [56.25, 66.18] extra purchases 3.4805555555555556 assists 2.4833333333333334 final balance 3.4138888888888888
+Difficulty 2 paired seeds 360
+none win 0.002777777777777778 difference_pp 0.0 CI_pp [0.0, 0.0] extra purchases 0.0 assists 0.0 final balance 6.054166666666666
+first win 0.002777777777777778 difference_pp 0.0 CI_pp [0.0, 0.0] extra purchases 0.0 assists 0.0 final balance 6.054166666666666
+every win 0.3451388888888889 difference_pp 34.236111111111114 CI_pp [29.58, 39.03] extra purchases 3.4194444444444443 assists 2.4472222222222224 final balance 3.1069444444444443
