@@ -1,0 +1,1897 @@
+{
+  "c2": [],
+  "c6": [
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Absol",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 1,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 0,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 0,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Absol",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 1,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Absol",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 1,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Absol",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 1,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 0,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 0,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 0,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 2,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 2,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 2,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 2,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 2,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Lucario",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 2,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Snorlax",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Magneton",
+          "x": 3,
+          "y": 2,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Scyther",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Crobat",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Umbreon",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 1,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Scyther",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Crobat",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Scyther",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Crobat",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Breloom",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Scyther",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Crobat",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 3,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Lapras",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Crobat",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "A": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Arcanine",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "B": [
+        {
+          "name": "Gardevoir",
+          "x": 2,
+          "y": 2,
+          "star": 0
+        },
+        {
+          "name": "Mamoswine",
+          "x": 4,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Ampharos",
+          "x": 4,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "enemy": [
+        {
+          "name": "Swampert",
+          "x": 2,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Lapras",
+          "x": 1,
+          "y": 0,
+          "star": 0
+        },
+        {
+          "name": "Crobat",
+          "x": 3,
+          "y": 1,
+          "star": 0
+        }
+      ],
+      "a": [
+        [
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          24,
+          0
+        ]
+      ],
+      "b": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

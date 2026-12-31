@@ -1,0 +1,278 @@
+[
+  {
+    "lesson": "Protege a tus tiradores",
+    "correct": 0,
+    "choices": [
+      {
+        "choice": "Lucario delante",
+        "stats": [
+          [
+            1024,
+            0,
+            0
+          ],
+          [
+            1024,
+            0,
+            0
+          ]
+        ],
+        "ratio": [
+          0.27586206896551724,
+          0
+        ],
+        "ticks": 12
+      },
+      {
+        "choice": "Lucario detrás",
+        "stats": [
+          [
+            0,
+            1024,
+            0
+          ],
+          [
+            0,
+            1024,
+            0
+          ]
+        ],
+        "ratio": [
+          0,
+          0.27419354838709675
+        ],
+        "ticks": 9
+      }
+    ]
+  },
+  {
+    "lesson": "¿Estrellas o refuerzo?",
+    "correct": 0,
+    "choices": [
+      {
+        "choice": "Dos estrellas · 2",
+        "stats": [
+          [
+            1024,
+            0,
+            0
+          ],
+          [
+            1024,
+            0,
+            0
+          ]
+        ],
+        "ratio": [
+          0.1827956989247312,
+          0
+        ],
+        "ticks": 19
+      },
+      {
+        "choice": "Breloom · 2",
+        "stats": [
+          [
+            0,
+            1024,
+            0
+          ],
+          [
+            0,
+            1024,
+            0
+          ]
+        ],
+        "ratio": [
+          0,
+          0.08571428571428572
+        ],
+        "ticks": 22
+      }
+    ]
+  },
+  {
+    "lesson": "Alcance frente a curación",
+    "correct": 0,
+    "choices": [
+      {
+        "choice": "Greninja · distancia",
+        "stats": [
+          [
+            1024,
+            0,
+            0
+          ],
+          [
+            1024,
+            0,
+            0
+          ]
+        ],
+        "ratio": [
+          0.07142857142857142,
+          0
+        ],
+        "ticks": 43
+      },
+      {
+        "choice": "Absol · primer golpe",
+        "stats": [
+          [
+            0,
+            1024,
+            0
+          ],
+          [
+            0,
+            1024,
+            0
+          ]
+        ],
+        "ratio": [
+          0,
+          0.15555555555555556
+        ],
+        "ticks": 44
+      }
+    ]
+  },
+  {
+    "lesson": "Gana el primer choque",
+    "correct": 1,
+    "choices": [
+      {
+        "choice": "Gardevoir delante",
+        "stats": [
+          [
+            0,
+            1024,
+            0
+          ],
+          [
+            0,
+            1024,
+            0
+          ]
+        ],
+        "ratio": [
+          0,
+          0.08771929824561403
+        ],
+        "ticks": 13
+      },
+      {
+        "choice": "Mamoswine delante",
+        "stats": [
+          [
+            1024,
+            0,
+            0
+          ],
+          [
+            1024,
+            0,
+            0
+          ]
+        ],
+        "ratio": [
+          0.2465753424657534,
+          0
+        ],
+        "ticks": 16
+      }
+    ]
+  },
+  {
+    "lesson": "Evita el daño de área",
+    "correct": 0,
+    "choices": [
+      {
+        "choice": "Equipo separado",
+        "stats": [
+          [
+            1024,
+            0,
+            0
+          ],
+          [
+            1024,
+            0,
+            0
+          ]
+        ],
+        "ratio": [
+          0.375,
+          0
+        ],
+        "ticks": 13
+      },
+      {
+        "choice": "Equipo junto",
+        "stats": [
+          [
+            0,
+            1024,
+            0
+          ],
+          [
+            0,
+            1024,
+            0
+          ]
+        ],
+        "ratio": [
+          0,
+          0.24675324675324675
+        ],
+        "ticks": 17
+      }
+    ]
+  },
+  {
+    "lesson": "Controla el ritmo",
+    "correct": 1,
+    "choices": [
+      {
+        "choice": "Arcanine · daño",
+        "stats": [
+          [
+            0,
+            1024,
+            0
+          ],
+          [
+            0,
+            1024,
+            0
+          ]
+        ],
+        "ratio": [
+          0,
+          0.04477611940298507
+        ],
+        "ticks": 25
+      },
+      {
+        "choice": "Ampharos · control",
+        "stats": [
+          [
+            1024,
+            0,
+            0
+          ],
+          [
+            1024,
+            0,
+            0
+          ]
+        ],
+        "ratio": [
+          0.1095890410958904,
+          0
+        ],
+        "ticks": 31
+      }
+    ]
+  }
+]

@@ -337,9 +337,29 @@ const academyLessons=[
   choices:[{label:'Arcanine · daño',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Umbreon',1,0),lessonUnit('Arcanine',3,1)]},{label:'Ampharos · control',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Umbreon',1,0),lessonUnit('Ampharos',3,1)]}],
   correct:1,tip:'Aquí Onda Trueno retrasa a Swampert y da tiempo a Gardevoir para curar. Arcanine hace daño extra, pero no retrasa ataques.'}
 ];
-function academyBattle(index,choice){
- const l=academyLessons[index];if(!l||!l.choices[choice])return null;
+// Keep legacy scenarios callable for reproducibility. New Academy sessions use
+// exactly the same published roster and star economy as new ranked duels.
+const academyCurrentLessons=clone(academyLessons);
+academyCurrentLessons[1]={
+ title:'¿Estrellas o refuerzo?',goal:'Te quedan 2 cristales. Mejora a Snorlax y Magneton (1 cada uno) o recluta a Breloom (2).',seed:58201,
+ enemy:[lessonUnit('Lucario',2,0),lessonUnit('Scyther',1,0,1),lessonUnit('Greninja',3,2)],
+ choices:[{label:'Dos estrellas · 2',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Snorlax',1,0,1),lessonUnit('Magneton',3,2,1)]},{label:'Breloom · 2',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Snorlax',1,0),lessonUnit('Magneton',3,2),lessonUnit('Breloom',3,0)]}],
+ correct:0,tip:'Cada estrella suma 8 PS y 2 de daño por 1 cristal. Aquí las dos mejoras ganan; sumar un cuarto Pokémon no basta. Depende de la formación.'
+};
+academyCurrentLessons[4]={
+ ...academyCurrentLessons[4],
+ choices:[{label:'Equipo separado',team:[lessonUnit('Lucario',2,1),lessonUnit('Umbreon',0,0),lessonUnit('Greninja',4,2)]},{label:'Equipo junto',team:[lessonUnit('Lucario',2,1),lessonUnit('Umbreon',2,0),lessonUnit('Greninja',3,0)]}],
+ tip:'Con los mismos Pokémon, Terremoto alcanza a un aliado a la vez en la formación separada y a dos juntos. En este duelo gana la formación separada.'
+};
+academyCurrentLessons[5]={
+ ...academyCurrentLessons[5],
+ choices:[{label:'Arcanine · daño',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Umbreon',0,0),lessonUnit('Arcanine',4,1)]},{label:'Ampharos · control',team:[lessonUnit('Gardevoir',2,2),lessonUnit('Umbreon',0,0),lessonUnit('Ampharos',4,1)]}],
+ tip:'Aquí Onda Trueno retrasa a Swampert en el pulso 5. Gardevoir sobrevive y gana el combate. Arcanine tiene un especial de daño directo que no retrasa.'
+};
+function academyBattle(index,choice,version){
+ const l=(version===CURRENT_BALANCE?academyCurrentLessons:academyLessons)[index];if(!l||!l.choices[choice])return null;
  const teams=[{hero:l.choices[choice].team[0].name,team:clone(l.choices[choice].team)},{hero:l.enemy[0].name,team:clone(l.enemy)}];
+ if(version===CURRENT_BALANCE)teams.forEach(p=>p.balanceVersion=version);
  return {teams,out:battle(teams,l.seed,true),lesson:l};
 }
 // Budget arena: both sides have the same visible pool and ten crystals.
@@ -660,5 +680,5 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||!validOutcome(g))return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {BALANCE,CURRENT_BALANCE,modernVersion,unitDefinition,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,rankedOpponentAdaptive,rivalDeckVariant,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {BALANCE,CURRENT_BALANCE,modernVersion,unitDefinition,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,rankedOpponentAdaptive,rivalDeckVariant,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyCurrentLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
