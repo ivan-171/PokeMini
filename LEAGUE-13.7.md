@@ -1,0 +1,9 @@
+# Liga 13.7 — auditoría y navegación
+
+13.6 verificada exacta antes del cambio. Jugué una temporada Normal real en Chrome con perfil de prueba aislado: 7 victorias, 2 derrotas, 21 puntos, 2.º, Elo de liga 1110. Recargué tras comprar Breloom en jornada 2: 2/6 y 4 cristales conservados. Detecté un fallo reproducible: si consultaba la jornada 9 antes de jugar la 1, «VER JORNADA» al acabar el duelo volvía al calendario de la jornada 9 pendiente en lugar de su resultado. El calendario de siempre tenía el detalle al final, lejos del próximo duelo.
+
+13.7: «VER JORNADA» abre exactamente los cinco resultados de esa jornada, arriba en el calendario; la jornada actual se distingue de la consultada, y «VER TEMPORADA» abre clasificación. Etiquetas Resultados/En juego/Pendiente, V/E/D y puntos junto al próximo rival; banner de puesto compartido si hay empate total. Explica límite de 9 rondas y puntos 3/1. No modifica reglas, motor, estadísticas ni claves.
+
+Pruebas: 36 temporadas completas (12 por nivel), 1620 fixtures únicos por temporada, 324 duelos del jugador y 1226 rondas de jugador, 389 posiciones compartidas en jornadas, reintentos de registro idempotentes, reinicio de temporada, Elo/copas rápidos 1040/100 intactos. Son jugadores simulados, ningún empate en los duelos de esta muestra; suite league-test.cjs conserva caso explícito de empate.
+
+Chrome sobre preview exacta 2d552ffaf5737086fa9a8b81b9262da7435bcb01: segunda temporada Normal completa de 9 jornadas (8 V, 1 D, 24 puntos, 1.º, Elo 1142). Consulté J9 pendiente antes de J1, al terminar las ocho jornadas previas a la final se abrió la jornada exacta con sus 5 resultados; en 320x568 botón siguiente y resultados completos visibles (CTA 276–328 y detalle 393–568). 393x852 y 900x850 durante la misma temporada. Recarga: 9 registros, no duplicados, título y palmarés intactos; inicié nueva liga Difícil, Elo 1142 y título 1. Perfil rápido 1040/100 intacto. 51 suites aprobadas. No iPhone físico.

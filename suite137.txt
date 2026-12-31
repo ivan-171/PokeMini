@@ -1,0 +1,1413 @@
+=== replay-controls-test.cjs
+PASS 14553 resume cursor cases, frozen per-turn plan, clarity/speed changes and impact timing
+=== vfx-test.cjs
+PASS 32 basic/special routes, 29 sprite atlases, animated and paused renders
+=== quick90-test.cjs
+{
+  "legalRandomDecks": 476,
+  "uniqueSampled": 474,
+  "bo3Sequences": 243,
+  "preservedLegacyMatches": 2100
+}
+=== fx-test.cjs
+PASS 16 specials, 26 distinct visual types, 11378 cues mapped to visual styles
+=== budget-completion-test.cjs
+PASS { legalSubsets: 381, deadEnds: 107, completed: 156 }
+=== academy-quick-test.cjs
+PASS 3072 lesson simulations, quick/classic/scoring/profile/Cup isolation [{"title":"Protege a tus tiradores","correct":0,"wins":[256,0],"losses":[0,256]},{"title":"¿Una estrella o un refuerzo?","correct":1,"wins":[0,256],"losses":[256,0]},{"title":"Alcance frente a curación","correct":0,"wins":[256,0],"losses":[0,256]},{"title":"Gana el primer choque","correct":1,"wins":[0,256],"losses":[256,0]},{"title":"Evita el daño de área","correct":0,"wins":[256,0],"losses":[0,256]},{"title":"Controla el ritmo","correct":1,"wins":[0,256],"losses":[256,0]}]
+=== league-test.cjs
+PASS 45 unique fixtures, 9 opponents, 5 matches per week; standings, Elo conservation, duplicate guard, serialization and next season
+=== report-test.cjs
+{ matches: 600, events: 22898, dam: 87154, heal: 9250 }
+PASS immutable per-Pokemon report, exact nominal event totals, final PS
+=== replay-test.cjs
+{
+  seedMatches: 500,
+  events: 18742,
+  grouped: 18391,
+  heals: 1424,
+  ko: 3361,
+  special: 4831,
+  multiple: 5350
+}
+PASS unchanged V4.0 battle frames and exact grouped event data
+=== playback-test.cjs
+{
+  matches: 600,
+  frames: 12987,
+  groups: 25677,
+  events: 22506,
+  multi: 6627,
+  shared: 55,
+  maxMs: 4000
+}
+PASS no lost or duplicated cue; multi-target moves kept together; 3x bypass
+=== roster-power-test.cjs
+PASS new special abilities and 500 legacy match equivalence {
+  Arcanine: { triggers: 648, attack: 2253, heal: 0 },
+  Crobat: { triggers: 1084, attack: 3624, heal: 0 },
+  Lapras: { triggers: 751, attack: 2674, heal: 0 },
+  Umbreon: { triggers: 330, attack: 1437, heal: 330 }
+}
+=== ranked-test.cjs
+{
+  "out": [
+    {
+      "cups": 0,
+      "arena": "Pradera",
+      "style": [
+        1000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rating": 950.267,
+      "mean": 0
+    },
+    {
+      "cups": 100,
+      "arena": "Cantera",
+      "style": [
+        251,
+        749,
+        0,
+        0,
+        0
+      ],
+      "rating": 1054.267,
+      "mean": 0.749
+    },
+    {
+      "cups": 250,
+      "arena": "Volcán",
+      "style": [
+        0,
+        731,
+        269,
+        0,
+        0
+      ],
+      "rating": 1210.267,
+      "mean": 1.269
+    },
+    {
+      "cups": 450,
+      "arena": "Cala",
+      "style": [
+        0,
+        123,
+        857,
+        20,
+        0
+      ],
+      "rating": 1418.267,
+      "mean": 1.897
+    },
+    {
+      "cups": 700,
+      "arena": "Noche",
+      "style": [
+        0,
+        0,
+        241,
+        759,
+        0
+      ],
+      "rating": 1678.267,
+      "mean": 2.759
+    },
+    {
+      "cups": 1000,
+      "arena": "Maestros",
+      "style": [
+        0,
+        0,
+        0,
+        208,
+        792
+      ],
+      "rating": 1990.267,
+      "mean": 3.792
+    },
+    {
+      "cups": 1600,
+      "arena": "Maestros",
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        1000
+      ],
+      "rating": 2220,
+      "mean": 4
+    }
+  ],
+  "regression": 900,
+  "idempotent": true,
+  "legacyProfile": true
+}
+=== deck-test.cjs
+{
+  'balanced/balanced': [ 93, 104, 3 ],
+  'balanced/assault': [ 115, 85, 0 ],
+  'balanced/control': [ 70, 130, 0 ],
+  'balanced/elemental': [ 85, 115, 0 ],
+  'assault/balanced': [ 85, 115, 0 ],
+  'assault/assault': [ 98, 98, 4 ],
+  'assault/control': [ 50, 150, 0 ],
+  'assault/elemental': [ 60, 140, 0 ],
+  'control/balanced': [ 108, 92, 0 ],
+  'control/assault': [ 142, 58, 0 ],
+  'control/control': [ 93, 106, 1 ],
+  'control/elemental': [ 85, 115, 0 ],
+  'elemental/balanced': [ 111, 89, 0 ],
+  'elemental/assault': [ 151, 49, 0 ],
+  'elemental/control': [ 99, 101, 0 ],
+  'elemental/elemental': [ 88, 110, 2 ]
+}
+PASS 3200 deck matches; all shop/round/roster restrictions verified
+=== cup-test.cjs
+[{"level":0,"wins":55,"reached":[152,160,163,144,132],"stages":[120,116,110,85,55]},{"level":1,"wins":33,"reached":[152,160,207,122,72],"stages":[120,116,78,50,33]},{"level":2,"wins":5,"reached":[251,154,78,45,23],"stages":[92,54,31,16,5]}]
+PASS 360 cups, full five-match idempotency, defeat, save/reload
+=== test.cjs
+Lucario Lucario 1 1 400 197/200/3
+Lucario Gardevoir 1 1 400 182/218/0
+Gardevoir Swampert 1 1 400 244/156/0
+Swampert Lucario 1 1 400 161/239/0
+Lucario Lucario 0 1 250 66/184/0
+Lucario Lucario 1 2 100 18/82/0
+PASS 1,950 matches and 99 frame audits
+=== realtime-test.cjs
+PASS direct & clear contact HP, simultaneous lethal groups, final HP unchanged {
+  matches: 4000,
+  turns: 100465,
+  groups: 313177,
+  merged: 15755,
+  contacts: 437598,
+  ko: 49418,
+  unsafe: 0
+}
+=== daily-test.cjs
+{
+  "battles": 14160,
+  "winningDates": 120,
+  "perfectDates": 120,
+  "uniqueChallenges": 112,
+  "average": 0.49915254237288165,
+  "lowest": 0.0847457627118644,
+  "rates": [
+    {
+      "day": "2026-11-01",
+      "win": 77,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-02",
+      "win": 87,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-03",
+      "win": 42,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-04",
+      "win": 45,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-05",
+      "win": 32,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-06",
+      "win": 64,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-07",
+      "win": 49,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-08",
+      "win": 45,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-09",
+      "win": 35,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-10",
+      "win": 46,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-11",
+      "win": 25,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-12",
+      "win": 59,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-13",
+      "win": 43,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-14",
+      "win": 62,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-15",
+      "win": 65,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-16",
+      "win": 68,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-17",
+      "win": 90,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-18",
+      "win": 72,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-19",
+      "win": 44,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-20",
+      "win": 21,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-21",
+      "win": 52,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-22",
+      "win": 102,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-23",
+      "win": 53,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-24",
+      "win": 89,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-25",
+      "win": 25,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-26",
+      "win": 81,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-27",
+      "win": 101,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-28",
+      "win": 63,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-29",
+      "win": 17,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-11-30",
+      "win": 56,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-01",
+      "win": 86,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-02",
+      "win": 95,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-03",
+      "win": 33,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-04",
+      "win": 67,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-05",
+      "win": 94,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-06",
+      "win": 90,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-07",
+      "win": 41,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-08",
+      "win": 44,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-09",
+      "win": 110,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-10",
+      "win": 72,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-11",
+      "win": 45,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-12",
+      "win": 79,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-13",
+      "win": 99,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-14",
+      "win": 45,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-15",
+      "win": 77,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-16",
+      "win": 80,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-17",
+      "win": 77,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-18",
+      "win": 17,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-19",
+      "win": 33,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-20",
+      "win": 95,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-21",
+      "win": 62,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-22",
+      "win": 12,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-23",
+      "win": 50,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-24",
+      "win": 39,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-25",
+      "win": 10,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-26",
+      "win": 57,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-27",
+      "win": 79,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-28",
+      "win": 66,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-29",
+      "win": 36,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-30",
+      "win": 74,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2026-12-31",
+      "win": 65,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-01",
+      "win": 28,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-02",
+      "win": 87,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-03",
+      "win": 35,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-04",
+      "win": 58,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-05",
+      "win": 50,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-06",
+      "win": 43,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-07",
+      "win": 67,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-08",
+      "win": 82,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-09",
+      "win": 36,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-10",
+      "win": 67,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-11",
+      "win": 51,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-12",
+      "win": 56,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-13",
+      "win": 67,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-14",
+      "win": 80,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-15",
+      "win": 38,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-16",
+      "win": 55,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-17",
+      "win": 88,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-18",
+      "win": 76,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-19",
+      "win": 74,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-20",
+      "win": 68,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-21",
+      "win": 42,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-22",
+      "win": 49,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-23",
+      "win": 36,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-24",
+      "win": 86,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-25",
+      "win": 101,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-26",
+      "win": 100,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-27",
+      "win": 67,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-28",
+      "win": 61,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-29",
+      "win": 10,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-30",
+      "win": 46,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-01-31",
+      "win": 42,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-01",
+      "win": 74,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-02",
+      "win": 89,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-03",
+      "win": 38,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-04",
+      "win": 53,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-05",
+      "win": 21,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-06",
+      "win": 87,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-07",
+      "win": 58,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-08",
+      "win": 66,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-09",
+      "win": 31,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-10",
+      "win": 51,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-11",
+      "win": 23,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-12",
+      "win": 63,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-13",
+      "win": 81,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-14",
+      "win": 101,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-15",
+      "win": 46,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-16",
+      "win": 65,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-17",
+      "win": 60,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-18",
+      "win": 29,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-19",
+      "win": 32,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-20",
+      "win": 56,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-21",
+      "win": 82,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-22",
+      "win": 63,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-23",
+      "win": 86,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-24",
+      "win": 51,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-25",
+      "win": 66,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-26",
+      "win": 52,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-27",
+      "win": 19,
+      "rosters": 118,
+      "best": 3
+    },
+    {
+      "day": "2027-02-28",
+      "win": 40,
+      "rosters": 118,
+      "best": 3
+    }
+  ]
+}
+=== ko-test.cjs
+PASS 4.6 rules unchanged, prior-alive target/attacker, before/after separation, all cues {
+  matches: 5000,
+  turns: 110862,
+  events: 253172,
+  casualties: 28539,
+  multipleHits: 12176,
+  simultaneousKOAttackers: 14919,
+  priorDead: 0
+}
+=== budget-test.cjs
+{
+  "base": 2783851569,
+  "legalRosters": 118,
+  "pairedBattles": 16992,
+  "meanOrientationDifference": -0.0010004708097928437,
+  "swings": 241,
+  "scoreVsAi": {
+    "0": 0.6816666666666666,
+    "1": 0.51,
+    "2": 0.1875
+  },
+  "top": [
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Breloom",
+        "Magneton",
+        "Arcanine",
+        "Umbreon"
+      ],
+      "score": 0.9583333333333334
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Mamoswine",
+        "Arcanine",
+        "Crobat"
+      ],
+      "score": 0.9375
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Snorlax",
+        "Sylveon",
+        "Arcanine"
+      ],
+      "score": 0.8958333333333334
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Greninja",
+        "Breloom",
+        "Magneton",
+        "Umbreon"
+      ],
+      "score": 0.8958333333333334
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Greninja",
+        "Breloom",
+        "Magneton",
+        "Umbreon"
+      ],
+      "score": 0.8958333333333334
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Scyther",
+        "Snorlax",
+        "Greninja"
+      ],
+      "score": 0.875
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Scyther",
+        "Breloom",
+        "Magneton",
+        "Arcanine"
+      ],
+      "score": 0.875
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Snorlax",
+        "Arcanine",
+        "Crobat"
+      ],
+      "score": 0.875
+    }
+  ],
+  "bottom": [
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Scyther",
+        "Mamoswine",
+        "Absol"
+      ],
+      "score": 0.10416666666666667
+    },
+    {
+      "hero": "Lucario",
+      "roster": [
+        "Ampharos",
+        "Lapras",
+        "Umbreon"
+      ],
+      "score": 0.10416666666666667
+    },
+    {
+      "hero": "Gardevoir",
+      "roster": [
+        "Scyther",
+        "Snorlax",
+        "Ampharos"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Scyther",
+        "Snorlax",
+        "Sylveon"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Snorlax",
+        "Ampharos",
+        "Umbreon"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Gardevoir",
+      "roster": [
+        "Snorlax",
+        "Absol",
+        "Umbreon"
+      ],
+      "score": 0.08333333333333333
+    },
+    {
+      "hero": "Swampert",
+      "roster": [
+        "Mamoswine",
+        "Absol",
+        "Umbreon"
+      ],
+      "score": 0.0625
+    },
+    {
+      "hero": "Gardevoir",
+      "roster": [
+        "Snorlax",
+        "Ampharos",
+        "Umbreon"
+      ],
+      "score": 0.041666666666666664
+    }
+  ]
+}
+=== daily-future-test.cjs
+{
+  "start": "2026-12-30",
+  "n": 730,
+  "battles": 86140,
+  "zero": [],
+  "extreme": [
+    {
+      "day": "2027-10-17",
+      "wins": 4,
+      "best": 13,
+      "silver": 7,
+      "gold": 11
+    },
+    {
+      "day": "2027-11-21",
+      "wins": 5,
+      "best": 32,
+      "silver": 19,
+      "gold": 28
+    },
+    {
+      "day": "2028-04-11",
+      "wins": 3,
+      "best": 13,
+      "silver": 7,
+      "gold": 11
+    },
+    {
+      "day": "2028-11-05",
+      "wins": 4,
+      "best": 20,
+      "silver": 12,
+      "gold": 18
+    }
+  ],
+  "goldMin": 11,
+  "goldMax": 75,
+  "average": 0.4933828651033208
+}
+=== release100-test.cjs
+classic-ai 180 113 67 0 671
+classic-local 180 113 67 0 671
+quick-local 180 107 73 0 186
+budget-ai 180 77 101 2 488
+budget-local 180 77 101 2 488
+ranked-own 180 144 36 0 429
+ranked-random 180 146 34 0 424
+cup 180 126 54 0 662
+daily 180 98 78 4 180
+league 180 104 76 0 702
+{
+  "base": 1554591617,
+  "count": 180,
+  "matches": 1800,
+  "allRounds": 4901,
+  "allFrames": 108866,
+  "events": 262175,
+  "legacyCompared": 801,
+  "report": [
+    {
+      "kind": "classic-ai",
+      "count": 180,
+      "won": 113,
+      "lost": 67,
+      "ties": 0,
+      "totalRounds": 671
+    },
+    {
+      "kind": "classic-local",
+      "count": 180,
+      "won": 113,
+      "lost": 67,
+      "ties": 0,
+      "totalRounds": 671
+    },
+    {
+      "kind": "quick-local",
+      "count": 180,
+      "won": 107,
+      "lost": 73,
+      "ties": 0,
+      "totalRounds": 186
+    },
+    {
+      "kind": "budget-ai",
+      "count": 180,
+      "won": 77,
+      "lost": 101,
+      "ties": 2,
+      "totalRounds": 488
+    },
+    {
+      "kind": "budget-local",
+      "count": 180,
+      "won": 77,
+      "lost": 101,
+      "ties": 2,
+      "totalRounds": 488
+    },
+    {
+      "kind": "ranked-own",
+      "count": 180,
+      "won": 144,
+      "lost": 36,
+      "ties": 0,
+      "totalRounds": 429
+    },
+    {
+      "kind": "ranked-random",
+      "count": 180,
+      "won": 146,
+      "lost": 34,
+      "ties": 0,
+      "totalRounds": 424
+    },
+    {
+      "kind": "cup",
+      "count": 180,
+      "won": 126,
+      "lost": 54,
+      "ties": 0,
+      "totalRounds": 662
+    },
+    {
+      "kind": "daily",
+      "count": 180,
+      "won": 98,
+      "lost": 78,
+      "ties": 4,
+      "totalRounds": 180
+    },
+    {
+      "kind": "league",
+      "count": 180,
+      "won": 104,
+      "lost": 76,
+      "ties": 0,
+      "totalRounds": 702
+    }
+  ]
+}
+=== tactical110-unit.cjs
+PASS 240 range/upgrade layouts; 120 scout perspectives, no revealed current team, no first-round scouting
+=== feedback111-test.cjs
+PASS { matches: 500, byKO: 447, byRatio: 9, ties: 44, deckCases: 12 }
+=== persistence101-test.cjs
+PASS 10.0 → 10.1 migration, lost profile, newer genuine loss, stale profile, match-only recovery, portable restore, reject older restore
+=== storage100-test.cjs
+PASS quota warning (match + deck), stale result recovery, phase guard, invalid outcome rejected.
+=== ui-state90-test.cjs
+PASS isolated UI state: legacy cup migration, classic ranked preservation, custom/local save, league save, daily/academy/decks retained, 9.0 random deck isolated, rival hidden and resume/reload.
+=== academy112-test.cjs
+PASS 3072 independent holdout simulations, same-cost options; prior 3 marks retained; wrong/correct/replay saves isolated [{"title":"Gana el primer choque","counts":[{"wins":0,"losses":512},{"wins":512,"losses":0}]},{"title":"Evita el daño de área","counts":[{"wins":512,"losses":0},{"wins":0,"losses":512}]},{"title":"Controla el ritmo","counts":[{"wins":0,"losses":512},{"wins":512,"losses":0}]}]
+=== replay113-test.cjs
+PASS { matches: 600, ko: 600, special: 1200, ties: 50 }
+=== prep114-test.cjs
+PASS 4800 offer checks, 2399 placements/swaps and exact formation undo
+=== rank115-test.cjs
+PASS { matches: 6000, up: 324, down: 84, partialAndGap: true }
+=== art116-test.cjs
+PASS six unique self-contained scenes, 6 arena mappings, no engine terrain changes
+=== cards117-test.cjs
+PASS 16 factual ability profiles, 96 stats with 3 star levels, filter roles, exact range cells, save keys unchanged and scripts compile
+=== nav118-test.cjs
+PASS 14 exact routes, 40 context-specific rule cases, 100 last-result eligibility fixtures, unchanged save keys and script syntax
+=== feedback119-test.cjs
+PASS exact net PS, KO, control cues and timing for both playback modes at three speeds {
+  matches: 1200,
+  frames: 26225,
+  groups: 217212,
+  targets: 286364,
+  kos: 42672,
+  control: 17856,
+  heal: 26810,
+  mixed: 12004,
+  zero: 3486,
+  overkill: 35388
+}
+=== onboarding120-test.cjs
+PASS 1000 first match paths, 1000 placement hints, 1000 combat-ready hints; veteran and dismiss gates
+=== shop121-test.cjs
+{
+  checked: 24000,
+  upgrades: 4434,
+  recruits: 12950,
+  blocked: 6616,
+  rolls: 6000,
+  deadRoll: 500,
+  possibleRoll: 3194,
+  fullTeams: 1000
+}
+=== stats122-test.cjs
+PASS { matches: 200, rounds: 555 } filters, deduplication, 500 row retention, partial records, old keys
+=== stats123-test.cjs
+PASS comparable groups, exact deck availability, no cross-mode/difficulty/rules/captain contamination, insufficient sample, filters, export and detail scaffolding
+=== balance124-test.cjs
+{
+  matches: 1200,
+  rounds: 2921,
+  buys: 78,
+  legacyCandidateExact: true,
+  seasons: 28,
+  legacyDailyAcademy: true
+}
+=== progression124-test.cjs
+{
+  quick: 120,
+  cupFights: 30,
+  leagueFixtures: 270,
+  eloFormulaUnchanged: true,
+  duplicateScores: 0
+}
+=== coach125-test.cjs
+{
+  states: 6000,
+  plans: 3000,
+  choices: 9191,
+  reroll: 858,
+  legacy: 3000,
+  versionFilters: true,
+  coachExact: true
+}
+=== formation126-test.cjs
+{
+  checks: 9000,
+  modern: 4500,
+  legacy: 4500,
+  battles: 1125,
+  hiddenIndependent: true,
+  rollback: true
+}
+=== mini-balance128-version-test.cjs
+{
+  matches: 1500,
+  rounds: 3601,
+  fixtures: 42,
+  shops: 78,
+  daily: 3,
+  legacyAndV2Exact: true,
+  v3EqualsMutatedEngine: true,
+  deckPoolUnchanged: true
+}
+=== deck129-test.cjs
+PASS {
+  decks: 1287,
+  openingSets: 6435,
+  swaps: 51480,
+  storage: 'only explicit save'
+}
+=== learn130-test.cjs
+PASS {
+  cases: 1600,
+  rounds: 3719,
+  allLoss: 2212,
+  koCases: 6815,
+  both: 3719,
+  hidden: 2212,
+  prep: 2212,
+  simultaneous: 3587,
+  coverage: {
+    ko: 853,
+    spend: 638,
+    numbers: 373,
+    position: 294,
+    front: 53,
+    ratio: 1,
+    noHit: 1
+  }
+}
+=== rank132-test.cjs
+{
+  profiles: 5000,
+  legacy: 10000,
+  modern: 5000,
+  oldMatches: 400,
+  rounds: 1015,
+  records: 1000,
+  malformedHistory: true
+}
+=== rank133-test.cjs
+{
+  created: 20000,
+  heroDecks: 96,
+  distinctDecks: 32,
+  oldMatches: 400,
+  rounds: 1020,
+  records: 1000
+}
+=== hud134-test.cjs
+PASS team PS, projected rounds and exact simultaneous impacts {
+  matches: 800,
+  turns: 19154,
+  projections: 167214,
+  kos: 5103,
+  heals: 4201,
+  simultaneousKO: 505
+}
+=== academy135-test.cjs
+PASS 24,576 independent simulations (six lessons, two choices, two sides, 1024 seeds); legacy exact; equal modern total cost; stars, quake and control facts verified
+=== stats136-test.cjs
+PASS 13,440 filter contexts (four sizes), older aggregation exact, 20-vs-20 equal contexts, no Simpson shift, no cross-scheme/deck/level/rules and insufficient samples [
+  { n: 0, rows: 0 },
+  { n: 5, rows: 5 },
+  { n: 30, rows: 30 },
+  { n: 500, rows: 500 }
+]
+=== league137-test.cjs
+{
+  seasons: 36,
+  fixtures: 1620,
+  playerRounds: 1226,
+  playerDraws: 0,
+  tiedPositions: 389,
+  rankPreserved: true
+}
