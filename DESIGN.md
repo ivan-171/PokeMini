@@ -174,3 +174,6 @@ Las estrellas cuestan 1 cristal, +8 PS/+2 daño por mejora, dos estrellas máxim
 
 ## 12.5 · Plan táctico y separación de reglas
 El consejo nuevo usa únicamente tienda/escuadrón propios, enumeración de subconjuntos visibles, valor aproximado de PS/daño por pulso/apoyo/roles y reserva; elegible solo en estrellas V2. No observa enemigo oculto, semillas de renovación ni garantiza ganar. El consejo de reglas clásicas es exacto al anterior. Validación 18.000 partidas simuladas, candidato seleccionado en calibración y contrastado con 360 semillas nuevas y dos orientaciones; mejoras de 6–11 pp sin renovar. Estadísticas pueden filtrar balance y cada duelo del histórico indica reglas; los datos antiguos sin etiqueta son legacy y no se migran de forma destructiva. Se exporta todo el historial local como antes.
+
+### 12.6 · Formación de jugador
+La opción Ordenar formación en reglas V2 coloca los luchadores de mayor PS en el frente y los aliados a distancia en la fila inmediata posterior, en vez de enviarlos todos hasta el fondo. No se toca la IA ni el combate. Los modos clásicos mantienen el orden antiguo. Se eligió por rendimiento medible en simulaciones; no garantiza ganar una partida. La colocación manual y Deshacer siguen intactos. El estudio y los resultados se documentan en formation126.cjs y los dos JSON de calibración/holdout.

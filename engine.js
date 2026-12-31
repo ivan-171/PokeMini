@@ -206,6 +206,19 @@ function arrangeTeam(p){
  for(let u of formation){let available=slots.filter(([x,y])=>!formation.slice(0,formation.indexOf(u)).some(v=>v.x===x&&v.y===y));let [x,y]=available.sort((a,b)=>{let s=v=>units[u.name].range>1?(2-v[1])*10+Math.abs(v[0]-2):v[1]*10+Math.abs(v[0]-2);return s(a)-s(b)})[0];move(p,u.name,x,y)}
  return p;
 }
+// Optional player-only arrangement: put the toughest melee units in front and
+// ranged allies one row behind so they acquire targets sooner. This uses only
+// visible own roster and stars. Legacy modes and opponents keep arrangeTeam.
+function playerFormation(p){
+ if(!upgradedRules(p))return arrangeTeam(p);
+ const hp=(a,b)=>unitStats(b.name,b.star,p).hp-unitStats(a.name,a.star,p).hp;
+ const melee=p.team.filter(u=>units[u.name].range===1).sort(hp);
+ const ranged=p.team.filter(u=>units[u.name].range>1).sort((a,b)=>units[a.name].range-units[b.name].range||hp(a,b));
+ const front=[[2,0],[1,0],[3,0],[0,0],[4,0],[2,1]],middle=[[2,1],[1,1],[3,1],[0,1],[4,1],[2,2]];
+ if(melee.length+ranged.length>6)return arrangeTeam(p);
+ for(const [team,slots] of [[melee,front],[ranged,middle]])team.forEach((u,i)=>{[u.x,u.y]=slots[i]});
+ return p;
+}
 function cpuBuy(p,seed,jitter,rerolls,flavor=0,limit=8){
  const rnd=rng(seed);let attempts=0,bought=0;
  while(attempts++<8&&bought<limit){let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length){if(p.rerolls<rerolls&&p.energy>=3&&reroll(p))continue;break}
@@ -594,5 +607,5 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||!validOutcome(g))return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {BALANCE,starBonus,unitStats,enableBalance,coachPlan,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {BALANCE,starBonus,unitStats,enableBalance,coachPlan,playerFormation,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });
