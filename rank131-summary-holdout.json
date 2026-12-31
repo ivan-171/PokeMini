@@ -1,0 +1,2663 @@
+{
+  "seed": 8451900,
+  "grid": [
+    {
+      "policy": "beginner",
+      "t": 0,
+      "rating": 900,
+      "n": 60,
+      "win": 76.67,
+      "expected": 49.19,
+      "opponent": 905.65,
+      "trophyDelta": 16.38,
+      "ratingDelta": 8.77,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 53
+    },
+    {
+      "policy": "beginner",
+      "t": 0,
+      "rating": 1100,
+      "n": 60,
+      "win": 78.33,
+      "expected": 62.61,
+      "opponent": 1009.65,
+      "trophyDelta": 13.83,
+      "ratingDelta": 5.03,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 0,
+      "rating": 1500,
+      "n": 60,
+      "win": 78.33,
+      "expected": 83.4,
+      "opponent": 1217.65,
+      "trophyDelta": 9.6,
+      "ratingDelta": -1.65,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 50,
+      "rating": 900,
+      "n": 60,
+      "win": 55,
+      "expected": 41.84,
+      "opponent": 957.65,
+      "trophyDelta": 6.43,
+      "ratingDelta": 4.23,
+      "style": [
+        36,
+        24,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 50,
+      "rating": 1100,
+      "n": 60,
+      "win": 33.33,
+      "expected": 55.45,
+      "opponent": 1061.65,
+      "trophyDelta": -4.1,
+      "ratingDelta": -7.13,
+      "style": [
+        14,
+        46,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 50,
+      "rating": 1500,
+      "n": 60,
+      "win": 15,
+      "expected": 78.85,
+      "opponent": 1269.65,
+      "trophyDelta": -14.25,
+      "ratingDelta": -20.4,
+      "style": [
+        0,
+        35,
+        25,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 100,
+      "rating": 900,
+      "n": 60,
+      "win": 43.33,
+      "expected": 34.84,
+      "opponent": 1009.65,
+      "trophyDelta": 3.4,
+      "ratingDelta": 2.73,
+      "style": [
+        24,
+        36,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 100,
+      "rating": 1100,
+      "n": 60,
+      "win": 25,
+      "expected": 48.05,
+      "opponent": 1113.65,
+      "trophyDelta": -5.77,
+      "ratingDelta": -7.38,
+      "style": [
+        6,
+        51,
+        3,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 100,
+      "rating": 1500,
+      "n": 60,
+      "win": 15,
+      "expected": 73.47,
+      "opponent": 1321.65,
+      "trophyDelta": -13.37,
+      "ratingDelta": -18.75,
+      "style": [
+        0,
+        24,
+        36,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 250,
+      "rating": 900,
+      "n": 60,
+      "win": 20,
+      "expected": 17.97,
+      "opponent": 1165.65,
+      "trophyDelta": -4.27,
+      "ratingDelta": 0.6,
+      "style": [
+        1,
+        50,
+        9,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 250,
+      "rating": 1100,
+      "n": 60,
+      "win": 15,
+      "expected": 27.51,
+      "opponent": 1269.65,
+      "trophyDelta": -8.63,
+      "ratingDelta": -3.95,
+      "style": [
+        0,
+        35,
+        25,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 250,
+      "rating": 1500,
+      "n": 60,
+      "win": 10,
+      "expected": 53.18,
+      "opponent": 1477.65,
+      "trophyDelta": -16.72,
+      "ratingDelta": -13.8,
+      "style": [
+        0,
+        1,
+        53,
+        6,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 450,
+      "rating": 900,
+      "n": 60,
+      "win": 15,
+      "expected": 6.23,
+      "opponent": 1373.65,
+      "trophyDelta": -3.4,
+      "ratingDelta": 2.73,
+      "style": [
+        0,
+        14,
+        46,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 450,
+      "rating": 1100,
+      "n": 60,
+      "win": 10,
+      "expected": 10.34,
+      "opponent": 1477.65,
+      "trophyDelta": -6.43,
+      "ratingDelta": -0.15,
+      "style": [
+        0,
+        1,
+        53,
+        6,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 450,
+      "rating": 1500,
+      "n": 60,
+      "win": 5,
+      "expected": 25.72,
+      "opponent": 1685.65,
+      "trophyDelta": -12.13,
+      "ratingDelta": -6.63,
+      "style": [
+        0,
+        0,
+        14,
+        46,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 700,
+      "rating": 900,
+      "n": 60,
+      "win": 6.67,
+      "expected": 1.47,
+      "opponent": 1633.65,
+      "trophyDelta": -5.38,
+      "ratingDelta": 1.82,
+      "style": [
+        0,
+        0,
+        23,
+        37,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 700,
+      "rating": 1100,
+      "n": 60,
+      "win": 5,
+      "expected": 2.52,
+      "opponent": 1737.65,
+      "trophyDelta": -6.82,
+      "ratingDelta": 0.6,
+      "style": [
+        0,
+        0,
+        6,
+        52,
+        2
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 700,
+      "rating": 1500,
+      "n": 60,
+      "win": 5,
+      "expected": 7.24,
+      "opponent": 1945.65,
+      "trophyDelta": -7.77,
+      "ratingDelta": -0.67,
+      "style": [
+        0,
+        0,
+        0,
+        20,
+        40
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 1000,
+      "rating": 900,
+      "n": 60,
+      "win": 5,
+      "expected": 0.25,
+      "opponent": 1945.65,
+      "trophyDelta": -6,
+      "ratingDelta": 1.6,
+      "style": [
+        0,
+        0,
+        0,
+        20,
+        40
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "beginner",
+      "t": 1000,
+      "rating": 1100,
+      "n": 60,
+      "win": 5,
+      "expected": 0.43,
+      "opponent": 2049.65,
+      "trophyDelta": -6,
+      "ratingDelta": 1.6,
+      "style": [
+        0,
+        0,
+        0,
+        3,
+        57
+      ],
+      "name": 11,
+      "deck": 4,
+      "hero": 3,
+      "combos": 45
+    },
+    {
+      "policy": "beginner",
+      "t": 1000,
+      "rating": 1500,
+      "n": 60,
+      "win": 3.33,
+      "expected": 1.58,
+      "opponent": 2217.62,
+      "trophyDelta": -6.67,
+      "ratingDelta": 0.92,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "beginner",
+      "t": 1500,
+      "rating": 900,
+      "n": 60,
+      "win": 3.33,
+      "expected": 0.05,
+      "opponent": 2220,
+      "trophyDelta": -6.67,
+      "ratingDelta": 1.07,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "beginner",
+      "t": 1500,
+      "rating": 1100,
+      "n": 60,
+      "win": 3.33,
+      "expected": 0.16,
+      "opponent": 2220,
+      "trophyDelta": -6.67,
+      "ratingDelta": 1.07,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "beginner",
+      "t": 1500,
+      "rating": 1500,
+      "n": 60,
+      "win": 3.33,
+      "expected": 1.56,
+      "opponent": 2220,
+      "trophyDelta": -6.67,
+      "ratingDelta": 1.07,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "simple",
+      "t": 0,
+      "rating": 900,
+      "n": 60,
+      "win": 100,
+      "expected": 49.19,
+      "opponent": 905.65,
+      "trophyDelta": 21.3,
+      "ratingDelta": 16.23,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 53
+    },
+    {
+      "policy": "simple",
+      "t": 0,
+      "rating": 1100,
+      "n": 60,
+      "win": 100,
+      "expected": 62.61,
+      "opponent": 1009.65,
+      "trophyDelta": 17.63,
+      "ratingDelta": 11.97,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 0,
+      "rating": 1500,
+      "n": 60,
+      "win": 100,
+      "expected": 83.4,
+      "opponent": 1217.65,
+      "trophyDelta": 12.28,
+      "ratingDelta": 5.28,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 50,
+      "rating": 900,
+      "n": 60,
+      "win": 85,
+      "expected": 41.84,
+      "opponent": 957.65,
+      "trophyDelta": 17.58,
+      "ratingDelta": 13.83,
+      "style": [
+        36,
+        24,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 50,
+      "rating": 1100,
+      "n": 60,
+      "win": 70,
+      "expected": 55.45,
+      "opponent": 1061.65,
+      "trophyDelta": 8.92,
+      "ratingDelta": 4.6,
+      "style": [
+        14,
+        46,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 50,
+      "rating": 1500,
+      "n": 60,
+      "win": 55,
+      "expected": 78.85,
+      "opponent": 1269.65,
+      "trophyDelta": -1.22,
+      "ratingDelta": -7.6,
+      "style": [
+        0,
+        35,
+        25,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 100,
+      "rating": 900,
+      "n": 60,
+      "win": 73.33,
+      "expected": 34.84,
+      "opponent": 1009.65,
+      "trophyDelta": 14.78,
+      "ratingDelta": 12.33,
+      "style": [
+        24,
+        36,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 100,
+      "rating": 1100,
+      "n": 60,
+      "win": 58.33,
+      "expected": 48.05,
+      "opponent": 1113.65,
+      "trophyDelta": 6.32,
+      "ratingDelta": 3.28,
+      "style": [
+        6,
+        51,
+        3,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 100,
+      "rating": 1500,
+      "n": 60,
+      "win": 48.33,
+      "expected": 73.47,
+      "opponent": 1321.65,
+      "trophyDelta": -2.27,
+      "ratingDelta": -8.08,
+      "style": [
+        0,
+        24,
+        36,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 250,
+      "rating": 900,
+      "n": 60,
+      "win": 53.33,
+      "expected": 17.97,
+      "opponent": 1165.65,
+      "trophyDelta": 9.07,
+      "ratingDelta": 11.27,
+      "style": [
+        1,
+        50,
+        9,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 250,
+      "rating": 1100,
+      "n": 60,
+      "win": 55,
+      "expected": 27.51,
+      "opponent": 1269.65,
+      "trophyDelta": 7.37,
+      "ratingDelta": 8.85,
+      "style": [
+        0,
+        35,
+        25,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 250,
+      "rating": 1500,
+      "n": 60,
+      "win": 43.33,
+      "expected": 53.18,
+      "opponent": 1477.65,
+      "trophyDelta": -3.38,
+      "ratingDelta": -3.13,
+      "style": [
+        0,
+        1,
+        53,
+        6,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 450,
+      "rating": 900,
+      "n": 60,
+      "win": 41.67,
+      "expected": 6.23,
+      "opponent": 1373.65,
+      "trophyDelta": 7.27,
+      "ratingDelta": 11.27,
+      "style": [
+        0,
+        14,
+        46,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 450,
+      "rating": 1100,
+      "n": 60,
+      "win": 43.33,
+      "expected": 10.34,
+      "opponent": 1477.65,
+      "trophyDelta": 6.9,
+      "ratingDelta": 10.52,
+      "style": [
+        0,
+        1,
+        53,
+        6,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 450,
+      "rating": 1500,
+      "n": 60,
+      "win": 30,
+      "expected": 25.72,
+      "opponent": 1685.65,
+      "trophyDelta": -2.13,
+      "ratingDelta": 1.37,
+      "style": [
+        0,
+        0,
+        14,
+        46,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 700,
+      "rating": 900,
+      "n": 60,
+      "win": 31.67,
+      "expected": 1.47,
+      "opponent": 1633.65,
+      "trophyDelta": 4.62,
+      "ratingDelta": 9.82,
+      "style": [
+        0,
+        0,
+        23,
+        37,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 700,
+      "rating": 1100,
+      "n": 60,
+      "win": 25,
+      "expected": 2.52,
+      "opponent": 1737.65,
+      "trophyDelta": 1.18,
+      "ratingDelta": 7,
+      "style": [
+        0,
+        0,
+        6,
+        52,
+        2
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 700,
+      "rating": 1500,
+      "n": 60,
+      "win": 35,
+      "expected": 7.24,
+      "opponent": 1945.65,
+      "trophyDelta": 4.23,
+      "ratingDelta": 8.93,
+      "style": [
+        0,
+        0,
+        0,
+        20,
+        40
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 1000,
+      "rating": 900,
+      "n": 60,
+      "win": 35,
+      "expected": 0.25,
+      "opponent": 1945.65,
+      "trophyDelta": 6,
+      "ratingDelta": 11.2,
+      "style": [
+        0,
+        0,
+        0,
+        20,
+        40
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "simple",
+      "t": 1000,
+      "rating": 1100,
+      "n": 60,
+      "win": 33.33,
+      "expected": 0.43,
+      "opponent": 2049.65,
+      "trophyDelta": 5.33,
+      "ratingDelta": 10.67,
+      "style": [
+        0,
+        0,
+        0,
+        3,
+        57
+      ],
+      "name": 11,
+      "deck": 4,
+      "hero": 3,
+      "combos": 45
+    },
+    {
+      "policy": "simple",
+      "t": 1000,
+      "rating": 1500,
+      "n": 60,
+      "win": 35,
+      "expected": 1.58,
+      "opponent": 2217.62,
+      "trophyDelta": 6,
+      "ratingDelta": 11.05,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "simple",
+      "t": 1500,
+      "rating": 900,
+      "n": 60,
+      "win": 35,
+      "expected": 0.05,
+      "opponent": 2220,
+      "trophyDelta": 6,
+      "ratingDelta": 11.2,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "simple",
+      "t": 1500,
+      "rating": 1100,
+      "n": 60,
+      "win": 35,
+      "expected": 0.16,
+      "opponent": 2220,
+      "trophyDelta": 6,
+      "ratingDelta": 11.2,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "simple",
+      "t": 1500,
+      "rating": 1500,
+      "n": 60,
+      "win": 35,
+      "expected": 1.56,
+      "opponent": 2220,
+      "trophyDelta": 6,
+      "ratingDelta": 11.2,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "coach",
+      "t": 0,
+      "rating": 900,
+      "n": 60,
+      "win": 100,
+      "expected": 49.19,
+      "opponent": 905.65,
+      "trophyDelta": 21.3,
+      "ratingDelta": 16.23,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 53
+    },
+    {
+      "policy": "coach",
+      "t": 0,
+      "rating": 1100,
+      "n": 60,
+      "win": 100,
+      "expected": 62.61,
+      "opponent": 1009.65,
+      "trophyDelta": 17.63,
+      "ratingDelta": 11.97,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 0,
+      "rating": 1500,
+      "n": 60,
+      "win": 100,
+      "expected": 83.4,
+      "opponent": 1217.65,
+      "trophyDelta": 12.28,
+      "ratingDelta": 5.28,
+      "style": [
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 50,
+      "rating": 900,
+      "n": 60,
+      "win": 95,
+      "expected": 41.84,
+      "opponent": 957.65,
+      "trophyDelta": 21.27,
+      "ratingDelta": 17.03,
+      "style": [
+        36,
+        24,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 50,
+      "rating": 1100,
+      "n": 60,
+      "win": 88.33,
+      "expected": 55.45,
+      "opponent": 1061.65,
+      "trophyDelta": 15.42,
+      "ratingDelta": 10.47,
+      "style": [
+        14,
+        46,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 50,
+      "rating": 1500,
+      "n": 60,
+      "win": 78.33,
+      "expected": 78.85,
+      "opponent": 1269.65,
+      "trophyDelta": 6.4,
+      "ratingDelta": -0.13,
+      "style": [
+        0,
+        35,
+        25,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 100,
+      "rating": 900,
+      "n": 60,
+      "win": 91.67,
+      "expected": 34.84,
+      "opponent": 1009.65,
+      "trophyDelta": 21.72,
+      "ratingDelta": 18.2,
+      "style": [
+        24,
+        36,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 100,
+      "rating": 1100,
+      "n": 60,
+      "win": 85,
+      "expected": 48.05,
+      "opponent": 1113.65,
+      "trophyDelta": 16.02,
+      "ratingDelta": 11.82,
+      "style": [
+        6,
+        51,
+        3,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 100,
+      "rating": 1500,
+      "n": 60,
+      "win": 73.33,
+      "expected": 73.47,
+      "opponent": 1321.65,
+      "trophyDelta": 6.02,
+      "ratingDelta": -0.08,
+      "style": [
+        0,
+        24,
+        36,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 250,
+      "rating": 900,
+      "n": 60,
+      "win": 83.33,
+      "expected": 17.97,
+      "opponent": 1165.65,
+      "trophyDelta": 21.07,
+      "ratingDelta": 20.87,
+      "style": [
+        1,
+        50,
+        9,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 250,
+      "rating": 1100,
+      "n": 60,
+      "win": 78.33,
+      "expected": 27.51,
+      "opponent": 1269.65,
+      "trophyDelta": 16.7,
+      "ratingDelta": 16.32,
+      "style": [
+        0,
+        35,
+        25,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 250,
+      "rating": 1500,
+      "n": 60,
+      "win": 73.33,
+      "expected": 53.18,
+      "opponent": 1477.65,
+      "trophyDelta": 8.62,
+      "ratingDelta": 6.47,
+      "style": [
+        0,
+        1,
+        53,
+        6,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 450,
+      "rating": 900,
+      "n": 60,
+      "win": 73.33,
+      "expected": 6.23,
+      "opponent": 1373.65,
+      "trophyDelta": 19.93,
+      "ratingDelta": 21.4,
+      "style": [
+        0,
+        14,
+        46,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 450,
+      "rating": 1100,
+      "n": 60,
+      "win": 73.33,
+      "expected": 10.34,
+      "opponent": 1477.65,
+      "trophyDelta": 18.9,
+      "ratingDelta": 20.12,
+      "style": [
+        0,
+        1,
+        53,
+        6,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 450,
+      "rating": 1500,
+      "n": 60,
+      "win": 65,
+      "expected": 25.72,
+      "opponent": 1685.65,
+      "trophyDelta": 11.87,
+      "ratingDelta": 12.57,
+      "style": [
+        0,
+        0,
+        14,
+        46,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 700,
+      "rating": 900,
+      "n": 60,
+      "win": 68.33,
+      "expected": 1.47,
+      "opponent": 1633.65,
+      "trophyDelta": 19.28,
+      "ratingDelta": 21.55,
+      "style": [
+        0,
+        0,
+        23,
+        37,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 700,
+      "rating": 1100,
+      "n": 60,
+      "win": 63.33,
+      "expected": 2.52,
+      "opponent": 1737.65,
+      "trophyDelta": 16.52,
+      "ratingDelta": 19.27,
+      "style": [
+        0,
+        0,
+        6,
+        52,
+        2
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 700,
+      "rating": 1500,
+      "n": 60,
+      "win": 63.33,
+      "expected": 7.24,
+      "opponent": 1945.65,
+      "trophyDelta": 15.57,
+      "ratingDelta": 18,
+      "style": [
+        0,
+        0,
+        0,
+        20,
+        40
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 1000,
+      "rating": 900,
+      "n": 60,
+      "win": 63.33,
+      "expected": 0.25,
+      "opponent": 1945.65,
+      "trophyDelta": 17.33,
+      "ratingDelta": 20.27,
+      "style": [
+        0,
+        0,
+        0,
+        20,
+        40
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 52
+    },
+    {
+      "policy": "coach",
+      "t": 1000,
+      "rating": 1100,
+      "n": 60,
+      "win": 60,
+      "expected": 0.43,
+      "opponent": 2049.65,
+      "trophyDelta": 16,
+      "ratingDelta": 19.2,
+      "style": [
+        0,
+        0,
+        0,
+        3,
+        57
+      ],
+      "name": 11,
+      "deck": 4,
+      "hero": 3,
+      "combos": 45
+    },
+    {
+      "policy": "coach",
+      "t": 1000,
+      "rating": 1500,
+      "n": 60,
+      "win": 60,
+      "expected": 1.58,
+      "opponent": 2217.62,
+      "trophyDelta": 16,
+      "ratingDelta": 19.05,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "coach",
+      "t": 1500,
+      "rating": 900,
+      "n": 60,
+      "win": 60,
+      "expected": 0.05,
+      "opponent": 2220,
+      "trophyDelta": 16,
+      "ratingDelta": 19.2,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "coach",
+      "t": 1500,
+      "rating": 1100,
+      "n": 60,
+      "win": 60,
+      "expected": 0.16,
+      "opponent": 2220,
+      "trophyDelta": 16,
+      "ratingDelta": 19.2,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    },
+    {
+      "policy": "coach",
+      "t": 1500,
+      "rating": 1500,
+      "n": 60,
+      "win": 60,
+      "expected": 1.56,
+      "opponent": 2220,
+      "trophyDelta": 16,
+      "ratingDelta": 19.2,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        60
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 50
+    }
+  ],
+  "seasons": [
+    {
+      "policy": "beginner",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 720,
+      "win": 41.67,
+      "expected": 44.27,
+      "opponent": 1011.85,
+      "trophyDelta": 1.19,
+      "ratingDelta": -0.83,
+      "style": [
+        360,
+        360,
+        0,
+        0,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 144,
+      "first": {
+        "n": 180,
+        "win": 50,
+        "expected": 50.49,
+        "opponent": 1000.26,
+        "trophyDelta": 3.59,
+        "ratingDelta": -0.17,
+        "style": [
+          123,
+          57,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 95
+      },
+      "last": {
+        "n": 180,
+        "win": 37.78,
+        "expected": 40.21,
+        "opponent": 1009.07,
+        "trophyDelta": 0.33,
+        "ratingDelta": -0.77,
+        "style": [
+          80,
+          100,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 104
+      },
+      "finalT": [
+        59,
+        70,
+        91,
+        114,
+        138
+      ],
+      "finalR": [
+        898,
+        919,
+        932,
+        952,
+        966
+      ],
+      "streak": [
+        5,
+        6,
+        9
+      ],
+      "five": 9,
+      "repeat": 8.16,
+      "repeatCombo": 0.42
+    },
+    {
+      "policy": "beginner",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 720,
+      "win": 24.58,
+      "expected": 36.51,
+      "opponent": 1173.66,
+      "trophyDelta": -4.62,
+      "ratingDelta": -3.8,
+      "style": [
+        156,
+        371,
+        168,
+        25,
+        0
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 144,
+      "first": {
+        "n": 180,
+        "win": 8.89,
+        "expected": 22.59,
+        "opponent": 1434.14,
+        "trophyDelta": -9.72,
+        "ratingDelta": -4.35,
+        "style": [
+          0,
+          34,
+          121,
+          25,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 95
+      },
+      "last": {
+        "n": 180,
+        "win": 36.67,
+        "expected": 42.85,
+        "opponent": 1012.44,
+        "trophyDelta": -0.57,
+        "ratingDelta": -1.97,
+        "style": [
+          80,
+          99,
+          1,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 104
+      },
+      "finalT": [
+        47,
+        62,
+        84,
+        90,
+        132
+      ],
+      "finalR": [
+        910,
+        923,
+        954,
+        965,
+        986
+      ],
+      "streak": [
+        11,
+        13,
+        24
+      ],
+      "five": 9,
+      "repeat": 8.16,
+      "repeatCombo": 0.42
+    },
+    {
+      "policy": "beginner",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 720,
+      "win": 3.61,
+      "expected": 15.6,
+      "opponent": 1901.43,
+      "trophyDelta": -10.02,
+      "ratingDelta": -3.84,
+      "style": [
+        1,
+        29,
+        113,
+        157,
+        420
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 142,
+      "first": {
+        "n": 180,
+        "win": 3.33,
+        "expected": 3.22,
+        "opponent": 2194.06,
+        "trophyDelta": -7.67,
+        "ratingDelta": 0,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          180
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 100
+      },
+      "last": {
+        "n": 180,
+        "win": 4.44,
+        "expected": 36.04,
+        "opponent": 1517.41,
+        "trophyDelta": -13.57,
+        "ratingDelta": -10.1,
+        "style": [
+          1,
+          29,
+          98,
+          37,
+          15
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 103
+      },
+      "finalT": [
+        58,
+        123,
+        140,
+        237,
+        509
+      ],
+      "finalR": [
+        1119,
+        1202,
+        1236,
+        1352,
+        1637
+      ],
+      "streak": [
+        18,
+        54,
+        80
+      ],
+      "five": 9,
+      "repeat": 7.59,
+      "repeatCombo": 0.84
+    },
+    {
+      "policy": "simple",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 720,
+      "win": 49.72,
+      "expected": 34.7,
+      "opponent": 1343.12,
+      "trophyDelta": 4.67,
+      "ratingDelta": 4.81,
+      "style": [
+        52,
+        262,
+        304,
+        91,
+        11
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 144,
+      "first": {
+        "n": 180,
+        "win": 70,
+        "expected": 45.55,
+        "opponent": 1109.98,
+        "trophyDelta": 11.03,
+        "ratingDelta": 7.81,
+        "style": [
+          51,
+          114,
+          15,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 95
+      },
+      "last": {
+        "n": 180,
+        "win": 41.94,
+        "expected": 30.57,
+        "opponent": 1491.58,
+        "trophyDelta": 1.99,
+        "ratingDelta": 3.62,
+        "style": [
+          0,
+          36,
+          93,
+          44,
+          7
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 104
+      },
+      "finalT": [
+        192,
+        279,
+        328,
+        466,
+        622
+      ],
+      "finalR": [
+        1159,
+        1264,
+        1292,
+        1552,
+        1697
+      ],
+      "streak": [
+        5,
+        6,
+        9
+      ],
+      "five": 9,
+      "repeat": 8.16,
+      "repeatCombo": 0.42
+    },
+    {
+      "policy": "simple",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 720,
+      "win": 35.69,
+      "expected": 20.8,
+      "opponent": 1741.59,
+      "trophyDelta": 1.35,
+      "ratingDelta": 4.77,
+      "style": [
+        0,
+        20,
+        219,
+        308,
+        173
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 143,
+      "first": {
+        "n": 180,
+        "win": 41.67,
+        "expected": 14.44,
+        "opponent": 1653.6,
+        "trophyDelta": 5.2,
+        "ratingDelta": 8.69,
+        "style": [
+          0,
+          1,
+          65,
+          105,
+          9
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 95
+      },
+      "last": {
+        "n": 180,
+        "win": 38.89,
+        "expected": 30.4,
+        "opponent": 1753.95,
+        "trophyDelta": 0.51,
+        "ratingDelta": 2.72,
+        "style": [
+          0,
+          16,
+          51,
+          55,
+          58
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 100
+      },
+      "finalT": [
+        238,
+        296,
+        482,
+        726,
+        1188
+      ],
+      "finalR": [
+        1320,
+        1340,
+        1587,
+        1832,
+        2171
+      ],
+      "streak": [
+        5,
+        9,
+        17
+      ],
+      "five": 9,
+      "repeat": 8.3,
+      "repeatCombo": 0.56
+    },
+    {
+      "policy": "simple",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 720,
+      "win": 28.33,
+      "expected": 13.99,
+      "opponent": 2208.52,
+      "trophyDelta": -0.04,
+      "ratingDelta": 4.6,
+      "style": [
+        0,
+        0,
+        0,
+        4,
+        716
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 144,
+      "first": {
+        "n": 180,
+        "win": 29.44,
+        "expected": 4.58,
+        "opponent": 2219.19,
+        "trophyDelta": 2.63,
+        "ratingDelta": 8.01,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          180
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 100
+      },
+      "last": {
+        "n": 180,
+        "win": 26.11,
+        "expected": 23.33,
+        "opponent": 2186.61,
+        "trophyDelta": -3.18,
+        "ratingDelta": 0.91,
+        "style": [
+          0,
+          0,
+          0,
+          4,
+          176
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 107
+      },
+      "finalT": [
+        517,
+        791,
+        951,
+        1161,
+        1499
+      ],
+      "finalR": [
+        1637,
+        1858,
+        1981,
+        2071,
+        2225
+      ],
+      "streak": [
+        6,
+        10,
+        21
+      ],
+      "five": 9,
+      "repeat": 7.45,
+      "repeatCombo": 0.56
+    },
+    {
+      "policy": "coach",
+      "initial": [
+        0,
+        1000
+      ],
+      "n": 720,
+      "win": 66.81,
+      "expected": 25.15,
+      "opponent": 1779.56,
+      "trophyDelta": 12.95,
+      "ratingDelta": 13.31,
+      "style": [
+        40,
+        81,
+        140,
+        124,
+        335
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 143,
+      "first": {
+        "n": 180,
+        "win": 83.33,
+        "expected": 41.42,
+        "opponent": 1191.13,
+        "trophyDelta": 16.45,
+        "ratingDelta": 13.37,
+        "style": [
+          40,
+          79,
+          60,
+          1,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 95
+      },
+      "last": {
+        "n": 180,
+        "win": 55.56,
+        "expected": 25.21,
+        "opponent": 2180.22,
+        "trophyDelta": 8.17,
+        "ratingDelta": 9.69,
+        "style": [
+          0,
+          0,
+          0,
+          11,
+          169
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 105
+      },
+      "finalT": [
+        667,
+        944,
+        1039,
+        1175,
+        1365
+      ],
+      "finalR": [
+        1749,
+        2013,
+        2077,
+        2174,
+        2286
+      ],
+      "streak": [
+        3,
+        4,
+        6
+      ],
+      "five": 2,
+      "repeat": 7.88,
+      "repeatCombo": 0.42
+    },
+    {
+      "policy": "coach",
+      "initial": [
+        450,
+        1250
+      ],
+      "n": 720,
+      "win": 59.44,
+      "expected": 22.49,
+      "opponent": 2091.95,
+      "trophyDelta": 10.38,
+      "ratingDelta": 11.81,
+      "style": [
+        0,
+        0,
+        33,
+        110,
+        577
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 142,
+      "first": {
+        "n": 180,
+        "win": 62.78,
+        "expected": 11.09,
+        "opponent": 1783.3,
+        "trophyDelta": 14.44,
+        "ratingDelta": 16.54,
+        "style": [
+          0,
+          0,
+          33,
+          97,
+          50
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 97
+      },
+      "last": {
+        "n": 180,
+        "win": 55,
+        "expected": 42.65,
+        "opponent": 2220,
+        "trophyDelta": 3.76,
+        "ratingDelta": 3.92,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          180
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 107
+      },
+      "finalT": [
+        1053,
+        1120,
+        1309,
+        1409,
+        1508
+      ],
+      "finalR": [
+        2076,
+        2115,
+        2198,
+        2255,
+        2322
+      ],
+      "streak": [
+        3,
+        4,
+        6
+      ],
+      "five": 1,
+      "repeat": 7.74,
+      "repeatCombo": 0.28
+    },
+    {
+      "policy": "coach",
+      "initial": [
+        1000,
+        1600
+      ],
+      "n": 720,
+      "win": 57.5,
+      "expected": 32.7,
+      "opponent": 2219.98,
+      "trophyDelta": 7.13,
+      "ratingDelta": 7.94,
+      "style": [
+        0,
+        0,
+        0,
+        0,
+        720
+      ],
+      "name": 12,
+      "deck": 4,
+      "hero": 3,
+      "combos": 144,
+      "first": {
+        "n": 180,
+        "win": 57.78,
+        "expected": 7.6,
+        "opponent": 2219.93,
+        "trophyDelta": 13.23,
+        "ratingDelta": 16.09,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          180
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 100
+      },
+      "last": {
+        "n": 180,
+        "win": 55,
+        "expected": 51.76,
+        "opponent": 2220,
+        "trophyDelta": 1.56,
+        "ratingDelta": 1.07,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          180
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 107
+      },
+      "finalT": [
+        1239,
+        1469,
+        1601,
+        1705,
+        1818
+      ],
+      "finalR": [
+        2116,
+        2186,
+        2235,
+        2297,
+        2355
+      ],
+      "streak": [
+        3,
+        4,
+        7
+      ],
+      "five": 4,
+      "repeat": 7.45,
+      "repeatCombo": 0.56
+    }
+  ],
+  "style": {
+    "beginner": [
+      {
+        "n": 261,
+        "win": 79.69,
+        "expected": 58.38,
+        "opponent": 1029.32,
+        "trophyDelta": 14.33,
+        "ratingDelta": 6.8,
+        "style": [
+          261,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 54
+      },
+      {
+        "n": 317,
+        "win": 20.5,
+        "expected": 43.47,
+        "opponent": 1154.12,
+        "trophyDelta": -7.21,
+        "ratingDelta": -7.34,
+        "style": [
+          0,
+          317,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 293,
+        "win": 7.17,
+        "expected": 32.88,
+        "opponent": 1421.38,
+        "trophyDelta": -11.45,
+        "ratingDelta": -8.25,
+        "style": [
+          0,
+          0,
+          293,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 190,
+        "win": 5.26,
+        "expected": 9.79,
+        "opponent": 1738.86,
+        "trophyDelta": -8.23,
+        "ratingDelta": -1.45,
+        "style": [
+          0,
+          0,
+          0,
+          190,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 379,
+        "win": 4.49,
+        "expected": 1.38,
+        "opponent": 2134.67,
+        "trophyDelta": -6.39,
+        "ratingDelta": 1.17,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          379
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 76
+      }
+    ],
+    "simple": [
+      {
+        "n": 261,
+        "win": 100,
+        "expected": 58.38,
+        "opponent": 1029.32,
+        "trophyDelta": 18.8,
+        "ratingDelta": 13.3,
+        "style": [
+          261,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 54
+      },
+      {
+        "n": 317,
+        "win": 58.68,
+        "expected": 43.47,
+        "opponent": 1154.12,
+        "trophyDelta": 6.85,
+        "ratingDelta": 4.87,
+        "style": [
+          0,
+          317,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 293,
+        "win": 42.32,
+        "expected": 32.88,
+        "opponent": 1421.38,
+        "trophyDelta": 2.1,
+        "ratingDelta": 3,
+        "style": [
+          0,
+          0,
+          293,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 190,
+        "win": 28.95,
+        "expected": 9.79,
+        "opponent": 1738.86,
+        "trophyDelta": 1.24,
+        "ratingDelta": 6.13,
+        "style": [
+          0,
+          0,
+          0,
+          190,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 379,
+        "win": 33.77,
+        "expected": 1.38,
+        "opponent": 2134.67,
+        "trophyDelta": 5.32,
+        "ratingDelta": 10.54,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          379
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 76
+      }
+    ],
+    "coach": [
+      {
+        "n": 261,
+        "win": 100,
+        "expected": 58.38,
+        "opponent": 1029.32,
+        "trophyDelta": 18.8,
+        "ratingDelta": 13.3,
+        "style": [
+          261,
+          0,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 54
+      },
+      {
+        "n": 317,
+        "win": 82.97,
+        "expected": 43.47,
+        "opponent": 1154.12,
+        "trophyDelta": 15.87,
+        "ratingDelta": 12.64,
+        "style": [
+          0,
+          317,
+          0,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 293,
+        "win": 74.06,
+        "expected": 32.88,
+        "opponent": 1421.38,
+        "trophyDelta": 14.32,
+        "ratingDelta": 13.16,
+        "style": [
+          0,
+          0,
+          293,
+          0,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 190,
+        "win": 64.74,
+        "expected": 9.79,
+        "opponent": 1738.86,
+        "trophyDelta": 15.56,
+        "ratingDelta": 17.58,
+        "style": [
+          0,
+          0,
+          0,
+          190,
+          0
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 52
+      },
+      {
+        "n": 379,
+        "win": 59.63,
+        "expected": 1.38,
+        "opponent": 2134.67,
+        "trophyDelta": 15.67,
+        "ratingDelta": 18.82,
+        "style": [
+          0,
+          0,
+          0,
+          0,
+          379
+        ],
+        "name": 12,
+        "deck": 4,
+        "hero": 3,
+        "combos": 76
+      }
+    ]
+  },
+  "cliff": {
+    "beginner": {
+      "difference": -45,
+      "ci": [
+        -58.33,
+        -31.67
+      ]
+    },
+    "simple": {
+      "difference": -30,
+      "ci": [
+        -41.67,
+        -18.33
+      ]
+    },
+    "coach": {
+      "difference": -11.67,
+      "ci": [
+        -20,
+        -3.33
+      ]
+    }
+  }
+}
