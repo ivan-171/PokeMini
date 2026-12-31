@@ -1,0 +1,11 @@
+PASS {
+  n: 7776,
+  overlap: 1002,
+  cases: [
+    { size: 0, total: 0, full: 0, w: 0, l: 0, d: 0 },
+    { size: 5, total: 4, full: 3, w: 1, l: 2, d: 1 },
+    { size: 30, total: 10, full: 9, w: 3, l: 4, d: 3 },
+    { size: 500, total: 60, full: 52, w: 18, l: 24, d: 18 }
+  ],
+  immutable: true
+}
