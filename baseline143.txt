@@ -1,0 +1,3 @@
+PASS terminal-state cutoff recovery 150 cases, two reloads each
+retry before rematch { profile: 0, stats: 1, blocked: false } { profile: 1, stats: 0, blocked: false }
+same-sequence restore after backup error 1040 1040

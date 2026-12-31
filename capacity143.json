@@ -1,0 +1,71 @@
+{
+  "matches": 2400,
+  "byMode": {
+    "ranked": {
+      "states": 1194,
+      "median": 39274,
+      "p95": 67564,
+      "max": 117334
+    },
+    "classic": {
+      "states": 1982,
+      "median": 45234,
+      "p95": 67850,
+      "max": 106696
+    },
+    "local": {
+      "states": 1980,
+      "median": 44534,
+      "p95": 67892,
+      "max": 106214
+    },
+    "budget": {
+      "states": 940,
+      "median": 46838,
+      "p95": 65686,
+      "max": 87152
+    },
+    "quick": {
+      "states": 318,
+      "median": 28078,
+      "p95": 42702,
+      "max": 55098
+    },
+    "daily": {
+      "states": 300,
+      "median": 46966,
+      "p95": 67010,
+      "max": 90346
+    },
+    "league": {
+      "states": 1974,
+      "median": 44918,
+      "p95": 72382,
+      "max": 106912
+    },
+    "cup": {
+      "states": 2006,
+      "median": 44906,
+      "p95": 72078,
+      "max": 109596
+    }
+  },
+  "latest500": 509380,
+  "highRound500": 1309620,
+  "totalRecorded": 2400,
+  "profile": 99202,
+  "profileIds": 1500,
+  "days": 300,
+  "rankBackup": 9014,
+  "cup": 768,
+  "fiveWorst": [
+    117334,
+    90346,
+    106912,
+    109596,
+    106696
+  ],
+  "sumWorst": 1160310,
+  "worstTraceCombined": 1960550,
+  "quotaModel": 5242880
+}
