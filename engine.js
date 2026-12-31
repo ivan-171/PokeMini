@@ -256,8 +256,38 @@ function coachReason(p,n){
  if(u.range>1)return 'Colócalo detrás de un luchador o tanque.';
  return 'Amplía el equipo: más objetivos para el rival.';
 }
+const COACH_WEIGHTS={hp:.28,dps:3,front:3,back:1,reserve:.5,special:1.2};
+const coachExtras={Lucario:1.4,Gardevoir:2,Swampert:1.6,Scyther:1,Snorlax:2.4,Greninja:1.5,Ampharos:1.5,Mamoswine:1.2,Sylveon:2,Breloom:1,Magneton:1.5,Absol:1.3,Arcanine:1.4,Crobat:1.4,Lapras:1.8,Umbreon:1.6};
+function coachValue(p,w){
+ let v=0,front=0,back=0;
+ for(let u of p.team){const d=unitStats(u.name,u.star,p);v+=d.hp*w.hp+d.atk/d.rate*w.dps+(coachExtras[u.name]||0)*w.special+(d.range>1?1.5:0);if(d.range===1)front++;else back++;}
+ return v+(front?Math.min(front,2)*w.front: -w.front*2)+(back?Math.min(back,2)*w.back: -w.back)+p.energy*w.reserve;
+}
+function coachPlan(p,w=COACH_WEIGHTS){
+ let best={score:coachValue(p,w),path:[],energy:p.energy};
+ // 4 visible offers, 16 subsets; order identical in value, so choose the first
+ // useful action from best legal path, no prediction of hidden rolls.
+ function visit(q,path,start){
+  const s=coachValue(q,w);
+  if(s>best.score+1e-8||Math.abs(s-best.score)<=1e-8&&q.energy>best.energy)best={score:s,path:[...path],energy:q.energy};
+  // Visit offers by original position to enumerate each subset once.
+  for(let i=start;i<p.offers.length;i++){let n=p.offers[i];if(canBuy(q,n)){let x=clone(q);buy(x,n);visit(x,[...path,n],i+1)}}
+ }
+ visit(p,[],0);
+ // A legal offer always has positive value for practical weights, but avoid
+ // accidentally recommending an empty plan when player still can buy.
+ if(!best.path.length){const n=p.offers.find(n=>canBuy(p,n));return n?[n]:[]}
+ return best.path.sort((a,b)=>{let existing=n=>p.team.some(t=>t.name===n),v=n=>{let x=clone(p);buy(x,n);return coachValue(x,w)-coachValue(p,w)};
+  return v(b)-v(a)||price(p,a)-price(p,b)||p.offers.indexOf(a)-p.offers.indexOf(b);
+ });
+}
+
 function tacticalAdvice(p){
  let opts=p.offers.filter(n=>canBuy(p,n));if(!opts.length)return {name:null,reason:p.energy<2?'Guarda cristales para la próxima ronda.':'Renueva la tienda o prepara tu formación.'};
+ if(upgradedRules(p)){
+  const plan=coachPlan(p),n=plan[0]||opts[0],cost=plan.reduce((sum,key)=>sum+price(p,key),0);
+  return {name:n,reason:coachReason(p,n),plan,cost,remaining:p.energy-cost};
+ }
  let seed=(p.seed^Math.imul(p.energy+1,81239)^Math.imul(p.team.length+1,10103))>>>0;
  let c=clone(p);cpuBuy(c,seed,2,0,0,1);let n=opts.find(v=>!c.offers.includes(v))||opts[0];return {name:n,reason:coachReason(p,n)}
 }
@@ -564,5 +594,5 @@ function leagueRecord(p,g){
 }
 function profile(){return {ids:[],matches:0,wins:0,losses:0,draws:0,local:0,cups:0,quickMatches:0,quickWins:0,quickLocal:0,budgetMatches:0,budgetWins:0,budgetLocal:0,history:[]}}
 function recordMatch(p,g){if(!p||!g||g.academy||g.daily||g.ranked||g.league||!validOutcome(g))return false;let id=(g.mode||'ai')+':'+g.seed+':'+(g.cup?.id||'')+':'+(g.cup?.stage??'');if(p.ids.includes(id))return false;p.ids.push(id);if(g.matchType==='budget'&&!g.cup){if(g.mode==='local')p.budgetLocal=(p.budgetLocal||0)+1;else{p.budgetMatches=(p.budgetMatches||0)+1;if(g.winner===0)p.budgetWins=(p.budgetWins||0)+1}}else if(g.matchType==='quick'&&!g.cup){if(g.mode==='local')p.quickLocal=(p.quickLocal||0)+1;else{p.quickMatches=(p.quickMatches||0)+1;if(g.winner===0)p.quickWins=(p.quickWins||0)+1}}else if(g.mode==='local')p.local++;else{p.matches++;if(g.winner===0)p.wins++;else if(g.winner===1)p.losses++;else p.draws++;if(g.cup?.stage===4&&g.winner===0){p.cups++;if(g.cup.rules===8&&[0,1,2].includes(g.cup.level)){p.cupLevels||=[0,0,0];p.cupLevels[g.cup.level]++}}}p.history.unshift({id,mode:g.mode,hero:g.teams[0].hero,rival:g.rival||g.teams[1].hero,score:[...g.score],winner:g.winner,cup:!!g.cup,format:!g.cup&&['quick','budget'].includes(g.matchType)?g.matchType:'classic'});p.history=p.history.slice(0,20);return true}
-return {BALANCE,starBonus,unitStats,enableBalance,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
+return {BALANCE,starBonus,unitStats,enableBalance,coachPlan,matchLimits,validOutcome,randomDeckPool,randomDeck,newRankedQuick,leagueLevels,leagueProfile,leagueCalendar,leagueTable,leagueNew,leagueNext,leagueGame,leagueSimFixture,leagueRecord,rankArenas,rankStyles,rankedProfile,rankArena,rankExpected,rankedOpponent,newRanked,rankedAI,rankedDelta,recordRanked,dailyKey,validDailyKey,dailySpec,newDaily,dailyBenchmark,dailyStars,dailyProgress,recordDaily,dailySummary,BUDGET,budgetRosters,budgetCost,initBudgetGame,budgetCanAdd,budgetAdd,budgetRemove,budgetReady,budgetAdvice,budgetCompletion,budgetComplete,aiBudget,academyLessons,academyBattle,tacticalAdvice,arrangeTeam,presentationPlan,projectedVitals,resumeReplayCursor,battleScene,battleReport,playbackPlan,moveStyle,fxProfiles,combatCues,units,heroes,minis,decks,validDeck,rivals,cupRivals,cupDifficulty,newCup,cupGame,cupRecord,profile,recordMatch,clone,rng,offer,side,price,canBuy,buy,move,reroll,nextRound,fresh,battle,ai,settle,coords}
 });

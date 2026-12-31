@@ -20,8 +20,8 @@
   db.rows.push(row);db.rows.sort((a,b)=>b.at-a.at);db.total=Math.max(db.total||0,db.rows.length-1)+1;db.rows=db.rows.slice(0,MAX);return true;
  }
  function wilson(w,n){if(!n)return 0;let z=1.96,p=w/n;return (p+z*z/(2*n)-z*Math.sqrt((p*(1-p)+z*z/(4*n))/n))/(1+z*z/n)}
- function aggregate(rows,filter='all',difficulty='all'){
-  const history=rows.filter(x=>(filter==='all'?x.mode!=='local':x.mode===filter)&&(difficulty==='all'||x.mode!=='local'&&Number.isInteger(x.difficulty)&&x.difficulty===Number(difficulty)));const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
+ function aggregate(rows,filter='all',difficulty='all',balance='all'){
+  const scoped=rows.filter(x=>(filter==='all'?x.mode!=='local':x.mode===filter)&&(difficulty==='all'||x.mode!=='local'&&Number.isInteger(x.difficulty)&&x.difficulty===Number(difficulty)));const balanceCounts={all:scoped.length,legacy:scoped.filter(x=>(x.balanceVersion??'legacy')==='legacy').length,'stars-v2':scoped.filter(x=>x.balanceVersion==='stars-v2').length};const history=scoped.filter(x=>balance==='all'||(x.balanceVersion??'legacy')===balance);const full=history.filter(x=>x.complete),maps={decks:new Map(),pairs:new Map(),units:new Map(),purchases:new Map(),stars:new Map()};
   const add=(map,key,row,label)=>{let v=map.get(key);if(!v)map.set(key,v={key,label,n:0,w:0,l:0,d:0});v.n++;if(row.win===0)v.w++;else if(row.win===1)v.l++;else v.d++};
   for(let row of full){
    if(row.deck?.length===5)add(maps.decks,row.hero+'|'+row.deck.slice().sort().join(','),row,[row.hero,...row.deck.slice().sort()]);
@@ -37,7 +37,7 @@
   }
   const finalize=map=>[...map.values()].map(v=>({...v,rate:v.w/v.n,lower:wilson(v.w,v.n)})).sort((a,b)=>(b.n>=5)-(a.n>=5)||b.lower-a.lower||b.n-a.n||a.key.localeCompare(b.key));
   const purchases=finalize(maps.purchases).map(r=>({...r,comparison:comparePurchase(full,r.key)}));
-  return {history,full,win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
+  return {history,full,balanceCounts,win:history.filter(r=>r.win===0).length,loss:history.filter(r=>r.win===1).length,draw:history.filter(r=>r.win===-1).length,...Object.fromEntries(Object.entries(maps).filter(([k])=>k!=='purchases').map(([k,v])=>[k,finalize(v)])),purchases};
  }
  // Compare only completed accumulative-shop AI matches with the same mode,
  // difficulty, captain and offered deck. Both groups must have the Pokémon
