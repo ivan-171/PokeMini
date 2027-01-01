@@ -56,7 +56,11 @@ for(const mode of ['battle','prep','result'])for(const playing of [false,true])f
 }
 for(const name of ['roundLearning','learningFacts','verifiedPriorSide','learningHTML','roundFacts','save','fight','syncOutcome','guardProgress','writeStore','jumpMoment','setAttackFocus','applyContact']){
  const get=s=>{let i=s.indexOf('function '+name+'('),j=s.indexOf('\nfunction ',i+1);return s.slice(i,j)};
- A.equal(get(src),get(ref),name);
+ const before=get(ref),after=get(src);
+ if(name==='applyContact'){
+  const old="u.name+' ('+cueSideLabel(u.side,g?.mode==='local')+') '+u.hp+' de '+u.max+' PS · '+feedbackText(impact)";
+  A(before.includes(old));A.equal(after,before.replace(old,'boardCellLabel165(u,u.x,u.y,false,impact)'),name+' (label only)');
+ }else A.equal(after,before,name);
 }
 A(src.includes('aria-label="Cerrar informe"'));A(src.includes('aria-label="Pista de la última ronda"><small>ÚLTIMA RONDA</small>'));
 console.log('PASS report guidance only on own non-winning finished round; no mutation, confirmed action guards, old game rules exact',n);

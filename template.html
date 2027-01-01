@@ -818,6 +818,10 @@ button[data-act="mode"],button[data-act="difficulty"],button[data-act="leagueLev
 .dailyBody .dailyPending{margin:4px 0 7px;min-height:44px;background:#58472f;color:#fff4d8;border-color:#392d20}
 .dailyBody .dailySwitch{min-height:44px;padding:8px 10px;background:#e4d7be;color:#352b30;border:1px solid #aa977a;border-bottom:3px solid #aa977a}
 @media(max-width:350px){.dailyHero{padding-top:10px;padding-bottom:6px}.dailyBody{padding-top:6px}.dailyHero p{margin-bottom:5px}.dailyTotals{padding-top:8px}.dailyVs img{height:51px}.dailyGoals span{padding-block:3px}}
+
+/* Accessible keyboard focus without changing the tactile board geometry. */
+.cell[data-act="cell"]:focus-visible{outline:3px solid #fff4d8;outline-offset:-3px;box-shadow:inset 0 0 0 6px #312638;z-index:4}
+.battleControls button:focus-visible,.momentReview button:focus-visible{outline:3px solid #30283a;outline-offset:2px;box-shadow:0 0 0 2px #fff4d8}
 </style>
 <body><main id="app"></main><div id="saveConflict" hidden role="alertdialog" aria-modal="true" aria-labelledby="saveConflictTitle" aria-describedby="saveConflictText"><article><h2 id="saveConflictTitle">Tu progreso ha cambiado</h2><p id="saveConflictText">El progreso guardado cambió en otra pestaña o volvió a estar disponible. Esta pestaña se ha detenido para no sobrescribirlo.</p><small>Recarga para continuar desde la última partida guardada. Los cambios que no se guardaron no se recuperarán.</small><button type="button" class="action" data-save-reload>ACTUALIZAR PARTIDA</button></article></div><script>/*ENGINE*/;
 /*STATS*/</script><script>
@@ -1028,7 +1032,7 @@ function menu(){
  const stageHero=activeLoadout?.hero||h1,stageDeck=activeLoadout?.deck||deck1,stageLabel=activeLoadout?'Capitán en partida: ':'Tu capitán ';
  const featured=stageDeck.filter(n=>n!==stageHero).slice(0,2);
  const modes='<div class="lobbyModes"><button class="lobbyMode leagueMode" data-act="league">'+lobbyIcon('league')+'<span><b>Liga</b><small>'+(lc?.state==='active'?'Jornada '+(lc.week+1)+'/9':'9 jornadas')+'</small></span><i>›</i></button><button class="lobbyMode cupMode" data-act="cup">'+trophyIcon()+'<span><b>Copa</b><small>'+(cup?.state==='active'?'Rival '+(cup.stage+1)+'/5':'5 rivales')+'</small></span><i>›</i></button></div>';
- app.innerHTML='<header class="lobbyTop"><div class="brand"><i class="pokeMark" aria-hidden="true"></i>POKÉ<span>MINI</span></div><button data-act="help" aria-label="Cómo jugar">?</button></header>'+storageNotice()+'<section class="lobby"><button class="lobbyRank" data-act="ranked" aria-label="Progreso de copas, '+q.trophies+' copas, Elo '+q.rating+'">'+trophyIcon()+'<span><strong>'+q.trophies+' <small>copas</small></strong><span>'+esc(a.name)+'</span></span><span class="rankMiniElo"><b>Elo '+q.rating+'</b><small>Progreso ›</small></span></button><section class="lobbyStage '+sceneTheme+'" aria-label="'+esc(stageLabel+stageHero)+'"><div class="stageName"><small>ARENA '+String(a.index+1).padStart(2,'0')+'</small><b>'+esc(a.name)+'</b></div>' +arenaArt(sceneTheme)+ '<span class="stageHalo"></span>'+img(featured[0]||'Scyther','stageFighter left')+img(featured[1]||'Greninja','stageFighter right')+img(stageHero,'stageFighter captain')+'<div class="stageBase"><b>'+esc(stageHero)+'</b><small>'+(activeLoadout?'En curso':'Tu capitán')+'</small></div></section><section class="lobbyPlay"><div class="lobbyPlayHeading"><div><h1>'+label+'</h1><p>'+style+'</p></div><small>IA local</small></div>'+(active?'<button class="lobbyBattle" data-act="rankStart" data-n="own">'+lobbyIcon('play')+'<span><b>Continuar partida</b><small>'+(pendingWrites.has(gameSaveKeys[1])?'Guardado pendiente':'Tu progreso está guardado')+'</small></span><i>›</i></button>':'<div class="lobbyActions"><button class="lobbyBattle" data-act="rankStart" data-n="own" aria-label="Jugar partida rápida con mi mazo">'+lobbyIcon('play')+'<span><b>Mi mazo</b><small>Jugar</small></span></button><button class="lobbyRandom" data-act="rankStart" data-n="random" aria-label="Jugar partida rápida con mazo aleatorio">'+lobbyIcon('shuffle')+'<span><b>Aleatorio</b><small>Jugar</small></span></button></div>')+'</section><div class="lobbyDeckSwitch"><button class="lobbyDeck" data-act="deck" data-n="1" aria-label="Editar mi mazo y capitán"><div><b>'+esc(savedCurrentName())+'</b><small>'+(activeLoadout?'Próximo ›':'Editar ›')+'</small></div><span class="lobbyMiniRow">'+deck1.map(n=>img(n)).join('')+'</span></button><button class="lobbyDeckLibrary" data-act="libraryOpen" aria-label="Mazos guardados">Mis mazos<small>'+(deckLibrary?deckLibrary.items.length:'—')+' '+(deckLibrary?.items.length===1?'guardado':'guardados')+'</small></button></div>'+modes+'<div class="lobbyUtility"><button data-act="daily">'+lobbyIcon('calendar')+'<span><b>Reto diario</b><small data-daily-lobby>'+esc(dailyLobbyLabel(E.dailyKey(),dailyGame,profile))+'</small></span><i>›</i></button><button data-act="custom">'+lobbyIcon('swords')+'<span><b>Combate personalizado</b><small>'+(customActive?'Ronda '+g.round+' guardada':'Reglas y rival a elegir')+'</small></span><i>›</i></button></div><nav class="lobbyTools" aria-label="Más opciones"><button data-act="academy">'+lobbyIcon('book')+'<b>Academia</b><small>'+academyDone.length+'/'+E.academyLessons.length+'</small></button><button data-act="dex">'+lobbyIcon('cards')+'<b>Pokédex</b><small>16 Pokémon</small></button><button data-act="stats">'+lobbyIcon('medal')+'<b>Estadísticas</b><small>Tu trayectoria</small></button></nav><p class="footnote">Proyecto fan no oficial · Versión 16.4</p></section>';window.scrollTo(0,0)
+ app.innerHTML='<header class="lobbyTop"><div class="brand"><i class="pokeMark" aria-hidden="true"></i>POKÉ<span>MINI</span></div><button data-act="help" aria-label="Cómo jugar">?</button></header>'+storageNotice()+'<section class="lobby"><button class="lobbyRank" data-act="ranked" aria-label="Progreso de copas, '+q.trophies+' copas, Elo '+q.rating+'">'+trophyIcon()+'<span><strong>'+q.trophies+' <small>copas</small></strong><span>'+esc(a.name)+'</span></span><span class="rankMiniElo"><b>Elo '+q.rating+'</b><small>Progreso ›</small></span></button><section class="lobbyStage '+sceneTheme+'" aria-label="'+esc(stageLabel+stageHero)+'"><div class="stageName"><small>ARENA '+String(a.index+1).padStart(2,'0')+'</small><b>'+esc(a.name)+'</b></div>' +arenaArt(sceneTheme)+ '<span class="stageHalo"></span>'+img(featured[0]||'Scyther','stageFighter left')+img(featured[1]||'Greninja','stageFighter right')+img(stageHero,'stageFighter captain')+'<div class="stageBase"><b>'+esc(stageHero)+'</b><small>'+(activeLoadout?'En curso':'Tu capitán')+'</small></div></section><section class="lobbyPlay"><div class="lobbyPlayHeading"><div><h1>'+label+'</h1><p>'+style+'</p></div><small>IA local</small></div>'+(active?'<button class="lobbyBattle" data-act="rankStart" data-n="own">'+lobbyIcon('play')+'<span><b>Continuar partida</b><small>'+(pendingWrites.has(gameSaveKeys[1])?'Guardado pendiente':'Tu progreso está guardado')+'</small></span><i>›</i></button>':'<div class="lobbyActions"><button class="lobbyBattle" data-act="rankStart" data-n="own" aria-label="Jugar partida rápida con mi mazo">'+lobbyIcon('play')+'<span><b>Mi mazo</b><small>Jugar</small></span></button><button class="lobbyRandom" data-act="rankStart" data-n="random" aria-label="Jugar partida rápida con mazo aleatorio">'+lobbyIcon('shuffle')+'<span><b>Aleatorio</b><small>Jugar</small></span></button></div>')+'</section><div class="lobbyDeckSwitch"><button class="lobbyDeck" data-act="deck" data-n="1" aria-label="Editar mi mazo y capitán"><div><b>'+esc(savedCurrentName())+'</b><small>'+(activeLoadout?'Próximo ›':'Editar ›')+'</small></div><span class="lobbyMiniRow">'+deck1.map(n=>img(n)).join('')+'</span></button><button class="lobbyDeckLibrary" data-act="libraryOpen" aria-label="Mazos guardados">Mis mazos<small>'+(deckLibrary?deckLibrary.items.length:'—')+' '+(deckLibrary?.items.length===1?'guardado':'guardados')+'</small></button></div>'+modes+'<div class="lobbyUtility"><button data-act="daily">'+lobbyIcon('calendar')+'<span><b>Reto diario</b><small data-daily-lobby>'+esc(dailyLobbyLabel(E.dailyKey(),dailyGame,profile))+'</small></span><i>›</i></button><button data-act="custom">'+lobbyIcon('swords')+'<span><b>Combate personalizado</b><small>'+(customActive?'Ronda '+g.round+' guardada':'Reglas y rival a elegir')+'</small></span><i>›</i></button></div><nav class="lobbyTools" aria-label="Más opciones"><button data-act="academy">'+lobbyIcon('book')+'<b>Academia</b><small>'+academyDone.length+'/'+E.academyLessons.length+'</small></button><button data-act="dex">'+lobbyIcon('cards')+'<b>Pokédex</b><small>16 Pokémon</small></button><button data-act="stats">'+lobbyIcon('medal')+'<b>Estadísticas</b><small>Tu trayectoria</small></button></nav><p class="footnote">Proyecto fan no oficial · Versión 16.5</p></section>';window.scrollTo(0,0)
 }
 function customPage(scroll=true){
  syncOutcome();screen='custom';stopTimers();playing=false;
@@ -1385,12 +1389,20 @@ function feedbackFrame(scene,prefix,part,isStage,isReview,afterContact,playing){
  return impactFeedback(scene,[],scene.cues.map((_,i)=>i))
 }
 
+function boardCellLabel165(u,x,y,prep,impact){
+ const pos='Casilla '+(x+1)+','+(y+1);
+ if(!u)return pos+(prep&&y>=3?(selected?' · libre, mover aquí':' · libre'):'');
+ const side=prep?(g?.mode==='local'?'Jugador '+(g.active+1):'Tu equipo'):cueSideLabel(u.side,g?.mode==='local');
+ const rank=E.units[u.name].cost===0?'Capitán':(u.star||0)+' estrellas';
+ const stats=prep?E.unitStats(u.name,u.star||0,g?.teams?.[g.active]):null;
+ return u.name+' · '+side+' · '+pos+' · '+rank+(prep?(stats?' · '+stats.hp+' PS máximos · '+stats.atk+' daño':'')+(selected===u.name?' · seleccionado':selected?' · intercambiar':''):' · '+u.hp+' de '+u.max+' PS'+(impact?' · '+feedbackText(impact):''));
+}
 function board(units,prep,events=[],cues=[],visualEvents=events,spotlight=false,sceneMs=delay,feedback=new Map()){
  let visible=units.filter(u=>u.hp===undefined||u.hp>0);
  let knocked=prep?[]:units.filter(u=>u.hp===0&&events.some(e=>e.from===u.uid||e.to===u.uid));
  let map=new Map([...knocked,...visible].map(u=>[u.x+','+u.y,u]));
  let chosen=prep?visible.find(u=>u.name===selected):null;
- let s='<div class="board '+(prep?'':'battleboard'+(playing?' isPlaying':''))+'" aria-label="Tablero 5 por 6" style="--fx:'+sceneMs+'ms">';
+ let s='<div class="board '+(prep?'':'battleboard'+(playing?' isPlaying':''))+'" role="group" aria-label="Tablero 5 por 6" style="--fx:'+sceneMs+'ms">';
  for(let y=0;y<6;y++)for(let x=0;x<5;x++){
  let u=map.get(x+','+y),friendly=prep?y>=3:u?.side===0,cls='cell '+((x+y)%2?'alt ':'')+(y>=3?'home ':'')+(y===2?'mid ':'')+(prep&&selected&&y>=3&&!u?'valid ':'')+(prep&&selected&&u?.name===selected?'sel':'');
  if(chosen&&u&&u!==chosen&&y>=3)cls+=' swapTarget';
@@ -1399,7 +1411,7 @@ function board(units,prep,events=[],cues=[],visualEvents=events,spotlight=false,
  let impact=u&&!prep?feedback.get(u.uid):null;
  let incoming=u?cues.filter(c=>c.to===u.uid):[],impactWait=incoming.length?contactAt(sceneMs):0;
  if(spotlight&&u&&(hits.length||attacker))cls+=' currentCell';
- s+='<button class="'+cls+'" '+(prep&&y>=3?'data-act="cell" data-x="'+x+'" data-y="'+(y-3)+'"':'disabled data-bx="'+x+'" data-by="'+y+'"')+' aria-label="'+(u?u.name+(u.hp===undefined?'':' ('+cueSideLabel(u.side,g?.mode==='local')+') '+u.hp+' de '+u.max+' PS'+(impact?' · '+feedbackText(impact):'')):'Casilla '+(x+1)+','+(y+1))+'">'+(u?'<div data-uid="'+(u.uid||u.name)+'" class="mon '+(!friendly?'foe ':'')+(hit?'hit ':'')+(heal?'heal ':'')+(attacker?'attacker ':'')+(spotlight?(hits.length||attacker?'current ':'quiet '):'')+(u.hp===0?'ko':'')+'" style="--impact-delay:'+impactWait+'ms">'+img(u.name)+(u.star?'<span class="star">'+(prep?'★'.repeat(u.star):u.star>1?'★'+u.star:'★')+'</span>':E.units[u.name].cost===0?'<span class="star">♛</span>':'')+(u.hp!==undefined?'<span class="sideMark"></span><span class="hpval">'+u.hp+'/'+u.max+'</span><div class="hpbar"><i style="width:'+100*u.hp/u.max+'%"></i></div>':'')+'</div>'+feedbackBadge(impact):'')+'</button>'
+ s+='<button class="'+cls+'" '+(prep&&y>=3?'data-act="cell" data-x="'+x+'" data-y="'+(y-3)+'"':'disabled data-bx="'+x+'" data-by="'+y+'"')+(prep&&y>=3&&u?' aria-pressed="'+(u.name===selected)+'"':'')+(!u&&(!prep||y<3)?' aria-hidden="true"':'')+' aria-label="'+esc(boardCellLabel165(u,x,y,prep,impact))+'">'+(u?'<div data-uid="'+(u.uid||u.name)+'" class="mon '+(!friendly?'foe ':'')+(hit?'hit ':'')+(heal?'heal ':'')+(attacker?'attacker ':'')+(spotlight?(hits.length||attacker?'current ':'quiet '):'')+(u.hp===0?'ko':'')+'" style="--impact-delay:'+impactWait+'ms">'+img(u.name)+(u.star?'<span class="star">'+(prep?'★'.repeat(u.star):u.star>1?'★'+u.star:'★')+'</span>':E.units[u.name].cost===0?'<span class="star">♛</span>':'')+(u.hp!==undefined?'<span class="sideMark"></span><span class="hpval">'+u.hp+'/'+u.max+'</span><div class="hpbar"><i style="width:'+100*u.hp/u.max+'%"></i></div>':'')+'</div>'+feedbackBadge(impact):'')+'</button>'
  }
  return s+(prep?'':combatFX(cues,{ms:sceneMs}))+'</div>'
 }
@@ -1554,6 +1566,44 @@ function jumpPreparation(){
  window.scrollTo(0,toBoard?0:Math.max(0,prepScrollY()+shop.getBoundingClientRect().top-4));
  target.focus?.({preventScroll:true});updatePrepNav();
 }
+function keyboardAnchor165(){
+ const el=document.activeElement;
+ if(!el?.dataset?.act||!el.matches?.(':focus-visible')||!app.contains?.(el))return null;
+ const d=el.dataset;
+ return {act:d.act,n:d.n??null,x:d.x??null,y:d.y??null,guide:d.guide??null};
+}
+function keyboardControl165(anchor,scope){
+ if(!anchor)return null;
+ const controls=[...(app.querySelectorAll?.('button[data-act]:not([disabled])')||[])];
+ const act=a=>controls.find(b=>b.dataset.act===a);
+ const exact=controls.find(b=>b.dataset.act===anchor.act&&
+   (b.dataset.n??null)===anchor.n&&(b.dataset.x??null)===anchor.x&&
+   (b.dataset.y??null)===anchor.y&&(b.dataset.guide??null)===anchor.guide);
+ if(scope==='prep'){
+  if(anchor.act==='buy'&&selected){const p=g?.teams?.[g.active],u=p?.team.find(v=>v.name===selected);if(u){const dest=controls.find(b=>b.dataset.act==='cell'&&+b.dataset.x===u.x&&+b.dataset.y===u.y);if(dest)return dest}}
+  if(!exact&&!['buy','budgetPick','reroll','budgetComplete','undoFormation','arrangeTeam','cell'].includes(anchor.act)){const own=controls.find(b=>b.dataset.act==='cell'&&b.getAttribute('aria-pressed')!==null);if(own)return own;}
+  return exact||(['buy','budgetPick','reroll','budgetComplete'].includes(anchor.act)?act('buy')||act('budgetPick')||act('reroll'):null)||act('arrangeTeam')||act('cell')||act('fight');
+ }
+ return exact||act('next')||act('finish')||act('pause')||act('stepBack')||act('replay');
+}
+function restoreKeyboard165(anchor,scope){
+ const target=keyboardControl165(anchor,scope);
+ if(!target)return;
+ const r=target.getBoundingClientRect?.(),h=window.innerHeight;
+ const visible=!r||!Number.isFinite(h)||r.top>=0&&r.bottom<=h;
+ target.focus?.({preventScroll:visible});
+}
+function boardKeys165(ev){
+ if(screen!=='prep'||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.defaultPrevented)return;
+ const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
+ const b=ev.target.closest?.('.cell[data-act="cell"]');
+ if(!delta||!b||b.disabled)return;
+ ev.preventDefault();
+ const x=+b.dataset.x+delta[0],y=+b.dataset.y+delta[1];
+ if(x<0||x>=5||y<0||y>=3)return;
+ const target=[...(app.querySelectorAll?.('.cell[data-act="cell"]:not([disabled])')||[])].find(e=>+e.dataset.x===x&&+e.dataset.y===y);
+ target?.focus?.();
+}
 function finishPrepRender(y){window.scrollTo(0,y);updatePrepNav()}
 // Optional purchases from visible offers only; no rival, reroll or auto-spend.
 function reinforcementPlan(p){
@@ -1665,7 +1715,7 @@ function applyContact(scene,p,ms){
   const hp=el.querySelector('.hpval'),bar=el.querySelector('.hpbar i');
   if(hp)hp.textContent=u.hp+'/'+u.max;
   if(bar)bar.style.width=100*u.hp/u.max+'%';
-  const cell=el.closest('.cell');if(cell){cell.querySelector('.impactTag')?.remove();cell.insertAdjacentHTML('beforeend',feedbackBadge(impact));cell.setAttribute('aria-label',u.name+' ('+cueSideLabel(u.side,g?.mode==='local')+') '+u.hp+' de '+u.max+' PS · '+feedbackText(impact));}
+  const cell=el.closest('.cell');if(cell){cell.querySelector('.impactTag')?.remove();cell.insertAdjacentHTML('beforeend',feedbackBadge(impact));cell.setAttribute('aria-label',boardCellLabel165(u,u.x,u.y,false,impact));}
   if(u.hp===0)knocked.push(el);
  }
  // Contact is the single point where numbers and HP change. A short flash
@@ -2282,7 +2332,13 @@ app.addEventListener('click',ev=>{let b=ev.target.closest('[data-act]');if(!b||b
  if(step.frame!==frame){playbackCache=null;hitStamp=null;}
  frame=step.frame;autoSlice=step.slice;playing=step.playing;focusCue=-1;
  }viewBattle(true);schedule()}else if(a==='skip'&&screen==='battle'){playing=false;stopTimers();frame=g.last.frames.length-1;focusCue=-1;autoSlice=-1;playbackCache=null;hitStamp=null;viewBattle(true)}else if(a==='next'){if(E.nextRound(g)){selected=null;preview=null;save();prep();window.scrollTo(0,0)}}else if(a==='finish')result();else if(a==='rematch'){let previous=g,seed=Math.floor(Math.random()*4294967296);g=E.fresh(previous.teams[0].hero,previous.teams[1].hero,seed,previous.teams[0].deck,previous.teams[1].deck);g.mode=previous.mode;g.matchType=['quick','budget'].includes(previous.matchType)?previous.matchType:'classic';g.difficulty=previous.difficulty;if(g.matchType==='budget'){E.initBudgetGame(g);if(g.mode==='ai'&&g.difficulty===2)g.budgetAI='diverse-v1'}else E.enableBalance(g,E.CURRENT_BALANCE);selected=null;preview=null;save();prep();}});
+// Re-rendering never changes the decision made by the player; only restore focus
+// for an active keyboard control. Existing render paths and timer logic stay intact.
+const prepRender165=prep,battleRender165=viewBattle;
+prep=function(...args){const anchor=keyboardAnchor165();const result=prepRender165(...args);restoreKeyboard165(anchor,'prep');return result};
+viewBattle=function(...args){const anchor=keyboardAnchor165();const result=battleRender165(...args);restoreKeyboard165(anchor,'battle');return result};
 app.addEventListener('keydown',sheetKeys);
+app.addEventListener('keydown',boardKeys165);
 app.addEventListener('toggle',ev=>{if(ev.target.matches?.('.statAdvanced'))statsAdvancedOpen=ev.target.open;if(ev.target.matches?.('.statFilterPanel'))statsFiltersOpen=ev.target.open},true);
 app.addEventListener('change',ev=>{if(!guardProgress())return;if(pendingWrites.size){retryPendingWrites();if(saveConflict)return;refreshSaveNotice()}if(ev.target.matches?.('[data-replay-seek]'))jumpMoment(+ev.target.value,true);if(ev.target.matches?.('[data-stats-mode]')){statsFiltersOpen=true;statsFilter=Object.hasOwn(PMStats.MODE,ev.target.value)?ev.target.value:'all';statsScheme='all';statsDeck=pinnedStatsDeck();if(statsFilter==='local')statsDifficulty='all';statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-mode]')?.focus({preventScroll:true})}if(ev.target.matches?.('[data-stats-difficulty]')){statsFiltersOpen=true;statsDifficulty=['0','1','2','3','4'].includes(ev.target.value)?ev.target.value:'all';statsDeck=pinnedStatsDeck();statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-difficulty]')?.focus({preventScroll:true})}if(ev.target.matches?.('[data-stats-balance]')){statsFiltersOpen=true;statsBalance=['legacy','stars-v2','roster-v3'].includes(ev.target.value)?ev.target.value:'all';statsDeck=pinnedStatsDeck();statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-balance]')?.focus({preventScroll:true})}if(ev.target.matches?.('[data-stats-scheme]')){statsFiltersOpen=true;statsScheme=(statsFilter==='budget'?['other','budget-diverse-v1']:['classic','adaptive-v1','adaptive-v2']).includes(ev.target.value)?ev.target.value:'all';statsDeck=pinnedStatsDeck();statsAdvancedOpen=true;statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-scheme]')?.focus({preventScroll:true})}if(ev.target.matches?.('[data-stats-deck]')){statsFiltersOpen=true;statsDeck=statsLibraryOrigin?.key||ev.target.value;statsAdvancedOpen=true;statsHistoryLimit=30;statsPage(false);app.querySelector('[data-stats-deck]')?.focus({preventScroll:true})}});
 saveUIReady=true;
